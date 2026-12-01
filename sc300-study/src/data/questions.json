@@ -1,0 +1,2571 @@
+[
+  {
+    "id": "GC-001",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Easy",
+    "question": "ユーザー一覧を取得する Microsoft Graph PowerShell コマンドはどれですか？",
+    "choices": [
+      "Get-MgUser",
+      "Get-MgGroup",
+      "Get-MgApplication",
+      "Get-MgDirectoryRole"
+    ],
+    "answer": 0,
+    "explanation": "Get-MgUser は /users エンドポイントに対応し、ユーザーを取得します。Get-MgGroup はグループ、Get-MgApplication はアプリ登録、Get-MgDirectoryRole は有効化済みディレクトリロールを返します。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview",
+    "tags": [
+      "Get-MgUser"
+    ]
+  },
+  {
+    "id": "GC-002",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Easy",
+    "question": "新しいユーザーを作成するコマンドはどれですか？",
+    "choices": [
+      "Add-MgUser",
+      "Update-MgUser",
+      "New-MgUser",
+      "Set-MgUser"
+    ],
+    "answer": 2,
+    "explanation": "Graph PowerShell SDK の作成系は New-Mg* 動詞です。New-MgUser では DisplayName / UserPrincipalName / MailNickname / AccountEnabled / PasswordProfile の指定が必要です。Add-MgUser や Set-MgUser は存在しません。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview",
+    "tags": [
+      "New-MgUser"
+    ]
+  },
+  {
+    "id": "GC-003",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Easy",
+    "question": "既存ユーザーの部署 (Department) 属性を変更するコマンドはどれですか？",
+    "choices": [
+      "New-MgUser",
+      "Update-MgUser",
+      "Set-MgUserProperty",
+      "Edit-MgUser"
+    ],
+    "answer": 1,
+    "explanation": "更新 (PATCH) は Update-Mg* 動詞です。例: Update-MgUser -UserId user@contoso.com -Department \"Sales\"。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview",
+    "tags": [
+      "Update-MgUser"
+    ]
+  },
+  {
+    "id": "GC-004",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Easy",
+    "question": "ユーザーを削除するコマンドはどれですか？",
+    "choices": [
+      "Remove-MgUser",
+      "Delete-MgUser",
+      "Disable-MgUser",
+      "Clear-MgUser"
+    ],
+    "answer": 0,
+    "explanation": "削除 (DELETE) は Remove-Mg* 動詞です。削除されたユーザーは「削除済みユーザー」に移り、30 日以内であれば復元できます（ソフト削除）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/users-restore",
+    "tags": [
+      "Remove-MgUser"
+    ]
+  },
+  {
+    "id": "GC-005",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Easy",
+    "question": "テナント内のグループ一覧を取得するコマンドはどれですか？",
+    "choices": [
+      "Get-MgUserMemberOf",
+      "Get-MgGroup",
+      "Get-MgTeam",
+      "Get-MgDirectoryObject"
+    ],
+    "answer": 1,
+    "explanation": "Get-MgGroup は /groups に対応します。Get-MgUserMemberOf は「特定ユーザーが所属するグループ」を返すので用途が異なります。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview",
+    "tags": [
+      "Get-MgGroup"
+    ]
+  },
+  {
+    "id": "GC-006",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "メール無効のセキュリティグループを作成するとき、正しいパラメーターの組み合わせはどれですか？",
+    "choices": [
+      "New-MgGroup -MailEnabled:$true -SecurityEnabled:$false -GroupTypes \"Unified\"",
+      "New-MgGroup -MailEnabled:$false -SecurityEnabled:$true -MailNickname \"sg-sales\"",
+      "New-MgUser -SecurityEnabled:$true",
+      "New-MgGroup -GroupTypes \"Security\""
+    ],
+    "answer": 1,
+    "explanation": "セキュリティグループは MailEnabled=$false / SecurityEnabled=$true。MailNickname は必須です。GroupTypes \"Unified\" を指定すると Microsoft 365 グループになります。\"Security\" という GroupTypes 値はありません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups",
+    "tags": [
+      "New-MgGroup",
+      "Security Group"
+    ]
+  },
+  {
+    "id": "GC-007",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Easy",
+    "question": "Microsoft Graph PowerShell でテナントに接続し、User.Read.All スコープを要求するコマンドはどれですか？",
+    "choices": [
+      "Connect-AzureAD",
+      "Connect-MgGraph -Scopes \"User.Read.All\"",
+      "Login-MgGraph -Permission User.Read.All",
+      "Connect-MsolService"
+    ],
+    "answer": 1,
+    "explanation": "Connect-MgGraph -Scopes で委任されたアクセス許可を要求します。Connect-AzureAD / Connect-MsolService は廃止された旧モジュールです。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands",
+    "tags": [
+      "Connect-MgGraph"
+    ]
+  },
+  {
+    "id": "GC-008",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "現在のセッションの接続先テナント・認証種別・付与済みスコープを確認するコマンドはどれですか？",
+    "choices": [
+      "Get-MgOrganization",
+      "Get-MgContext",
+      "Get-MgProfile",
+      "Get-MgSession"
+    ],
+    "answer": 1,
+    "explanation": "Get-MgContext は TenantId / ClientId / Scopes / AuthType などの接続情報を返します。Get-MgOrganization はテナントの組織情報で、接続状態ではありません。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands",
+    "tags": [
+      "Get-MgContext"
+    ]
+  },
+  {
+    "id": "GC-009",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "Entra 管理センターの「アプリの登録」に表示されるオブジェクトを取得するコマンドはどれですか？",
+    "choices": [
+      "Get-MgServicePrincipal",
+      "Get-MgApplication",
+      "Get-MgEnterpriseApplication",
+      "Get-MgOauth2PermissionGrant"
+    ],
+    "answer": 1,
+    "explanation": "「アプリの登録」= アプリケーションオブジェクト = Get-MgApplication。「エンタープライズアプリケーション」はサービスプリンシパルで Get-MgServicePrincipal です。Get-MgEnterpriseApplication は存在しません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals",
+    "tags": [
+      "Get-MgApplication"
+    ]
+  },
+  {
+    "id": "GC-010",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Easy",
+    "question": "Enterprise Application（エンタープライズアプリケーション）を取得するコマンドはどれですか？",
+    "choices": [
+      "Get-MgApplication",
+      "Get-MgServicePrincipal",
+      "Get-MgDirectoryRole",
+      "Get-MgDevice"
+    ],
+    "answer": 1,
+    "explanation": "エンタープライズアプリケーションの実体はサービスプリンシパルです。Application = 設計図、Service Principal = テナント内の実体、と覚えましょう。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals",
+    "tags": [
+      "Get-MgServicePrincipal"
+    ]
+  },
+  {
+    "id": "GC-011",
+    "category": "Graph Commands",
+    "type": "scenario",
+    "difficulty": "Easy",
+    "question": "あなたは Entra 管理者です。ユーザーのサインインログを確認する必要があります。利用するコマンドはどれですか？",
+    "choices": [
+      "Get-MgApplication",
+      "Get-MgServicePrincipal",
+      "Get-MgAuditLogSignIn",
+      "Get-MgGroup"
+    ],
+    "answer": 2,
+    "explanation": "サインインログは /auditLogs/signIns で、Get-MgAuditLogSignIn で取得します。AuditLog.Read.All 権限が必要で、API でのサインインログ取得には Entra ID P1 以上のライセンスが必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins",
+    "tags": [
+      "Get-MgAuditLogSignIn"
+    ]
+  },
+  {
+    "id": "GC-012",
+    "category": "Graph Commands",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "誰がいつロールの割り当てを変更したか（ディレクトリの変更履歴）を調べる必要があります。最適なコマンドはどれですか？",
+    "choices": [
+      "Get-MgAuditLogSignIn",
+      "Get-MgAuditLogDirectoryAudit",
+      "Get-MgRiskDetection",
+      "Get-MgReportAuthenticationMethodUserRegistrationDetail"
+    ],
+    "answer": 1,
+    "explanation": "変更操作の履歴は監査ログ (directoryAudits) です。サインインログは「誰がサインインしたか」であり、変更履歴ではありません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-audit-logs",
+    "tags": [
+      "Get-MgAuditLogDirectoryAudit"
+    ]
+  },
+  {
+    "id": "GC-013",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "Get-MgDirectoryRole の説明として正しいものはどれですか？",
+    "choices": [
+      "すべての組み込みロール定義を返す",
+      "テナントで有効化（アクティブ化）されたディレクトリロールのみを返す",
+      "PIM の資格のある割り当てを返す",
+      "カスタムロールのみを返す"
+    ],
+    "answer": 1,
+    "explanation": "/directoryRoles は「テナントで有効化されたロール」だけを返す旧来の API です。すべてのロール定義を見るには Get-MgRoleManagementDirectoryRoleDefinition（統合 RBAC API）を使います。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+    "tags": [
+      "Get-MgDirectoryRole"
+    ]
+  },
+  {
+    "id": "GC-014",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "統合 RBAC API (roleManagement/directory) で、ディレクトリロールの割り当て一覧を取得するコマンドはどれですか？",
+    "choices": [
+      "Get-MgDirectoryRoleMember",
+      "Get-MgRoleManagementDirectoryRoleAssignment",
+      "Get-MgRoleManagementDirectoryRoleDefinition",
+      "Get-MgUserAppRoleAssignment"
+    ],
+    "answer": 1,
+    "explanation": "roleAssignments は principalId・roleDefinitionId・directoryScopeId を持ち、管理単位スコープの割り当ても表現できます。RoleDefinition はロールの定義、UserAppRoleAssignment はアプリロールの割り当てです。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview",
+    "tags": [
+      "Get-MgRoleManagementDirectoryRoleAssignment"
+    ]
+  },
+  {
+    "id": "GC-015",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "特定グループのメンバー一覧を取得するコマンドはどれですか？",
+    "choices": [
+      "Get-MgGroupMember",
+      "Get-MgUserMemberOf",
+      "Get-MgGroupOwner",
+      "Get-MgGroup -ExpandProperty owners"
+    ],
+    "answer": 0,
+    "explanation": "Get-MgGroupMember -GroupId <id> でメンバーを取得します。Get-MgGroupOwner は所有者、Get-MgUserMemberOf は逆方向（ユーザー→所属グループ）です。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview",
+    "tags": [
+      "Get-MgGroupMember"
+    ]
+  },
+  {
+    "id": "GC-016",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "既存のグループにユーザーをメンバーとして追加するコマンドはどれですか？",
+    "choices": [
+      "Update-MgGroup -Members",
+      "New-MgGroupMember -GroupId <gid> -DirectoryObjectId <uid>",
+      "New-MgGroup -Member <uid>",
+      "Set-MgGroupOwner"
+    ],
+    "answer": 1,
+    "explanation": "メンバー追加は New-MgGroupMember で、-DirectoryObjectId に追加するユーザー等のオブジェクト ID を指定します。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview",
+    "tags": [
+      "New-MgGroupMember"
+    ]
+  },
+  {
+    "id": "GC-017",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "Get-MgUser を実行するために必要な Graph 権限を調べたいです。使うべきコマンドはどれですか？",
+    "choices": [
+      "Get-MgContext",
+      "Find-MgGraphCommand -Command Get-MgUser",
+      "Get-Help Get-MgUser -Permissions",
+      "Test-MgPermission"
+    ],
+    "answer": 1,
+    "explanation": "Find-MgGraphCommand はコマンドと API の対応および必要な Permissions を表示します。キーワードで権限を検索する場合は Find-MgGraphPermission を使います。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/find-mg-graph-command",
+    "tags": [
+      "Find-MgGraphCommand"
+    ]
+  },
+  {
+    "id": "GC-018",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "Microsoft Graph PowerShell SDK v2 で beta エンドポイントのユーザー情報を取得する正しい方法はどれですか？",
+    "choices": [
+      "Select-MgProfile -Name beta の後に Get-MgUser",
+      "Microsoft.Graph.Beta モジュールの Get-MgBetaUser を使う",
+      "Get-MgUser -ApiVersion beta",
+      "Connect-MgGraph -Beta"
+    ],
+    "answer": 1,
+    "explanation": "SDK v2 では Select-MgProfile が廃止され、v1.0 は Microsoft.Graph、beta は Microsoft.Graph.Beta モジュール（コマンドは *-MgBeta*）に分離されました。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/upgrade-to-v2",
+    "tags": [
+      "SDK v2",
+      "beta"
+    ]
+  },
+  {
+    "id": "GC-019",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "無人のスクリプト（ユーザー操作なし）から証明書を使ってアプリ専用認証で接続する正しいコマンドはどれですか？",
+    "choices": [
+      "Connect-MgGraph -Scopes \"User.Read.All\" -UseDeviceCode",
+      "Connect-MgGraph -ClientId <appId> -TenantId <tenantId> -CertificateThumbprint <thumbprint>",
+      "Connect-MgGraph -Credential (Get-Credential)",
+      "Connect-MgGraph -Identity -Scopes \".default\""
+    ],
+    "answer": 1,
+    "explanation": "アプリ専用認証は ClientId + TenantId + 証明書（またはクライアントシークレット資格情報）で接続します。この場合 -Scopes は使わず、アプリに事前付与されたアプリケーション許可が使われます。-Identity はマネージド ID 用でスコープ指定は不要です。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands",
+    "tags": [
+      "Connect-MgGraph",
+      "App-only"
+    ]
+  },
+  {
+    "id": "GC-020",
+    "category": "Graph Commands",
+    "type": "scenario",
+    "difficulty": "Hard",
+    "question": "ユーザーにライセンスを割り当てようとしたところエラーになりました。Set-MgUserLicense を成功させるためにユーザーに事前設定が必要な属性はどれですか？",
+    "choices": [
+      "Department",
+      "UsageLocation",
+      "JobTitle",
+      "EmployeeId"
+    ],
+    "answer": 1,
+    "explanation": "サービスの提供可否は国/地域で異なるため、直接ライセンス割り当てには UsageLocation が必要です。Set-MgUserLicense は -AddLicenses と -RemoveLicenses を（空配列でも）両方指定します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign",
+    "tags": [
+      "Set-MgUserLicense"
+    ]
+  },
+  {
+    "id": "GC-021",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "テナントが購入しているライセンス (SKU) と消費数を確認するコマンドはどれですか？",
+    "choices": [
+      "Get-MgUserLicenseDetail",
+      "Get-MgSubscribedSku",
+      "Get-MgOrganization",
+      "Get-MgDomain"
+    ],
+    "answer": 1,
+    "explanation": "Get-MgSubscribedSku は SkuPartNumber / ConsumedUnits / PrepaidUnits を返します。Get-MgUserLicenseDetail は特定ユーザーのライセンスです。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview",
+    "tags": [
+      "Get-MgSubscribedSku"
+    ]
+  },
+  {
+    "id": "GC-022",
+    "category": "Graph Commands",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "退職者のアカウントが侵害された疑いがあります。発行済みのリフレッシュトークンとセッションを無効化するコマンドはどれですか？",
+    "choices": [
+      "Update-MgUser -AccountEnabled:$false",
+      "Revoke-MgUserSignInSession",
+      "Remove-MgUserAuthenticationMethod",
+      "Reset-MgUserPassword"
+    ],
+    "answer": 1,
+    "explanation": "Revoke-MgUserSignInSession は signInSessionsValidFromDateTime を更新し、リフレッシュトークン等を無効化します。アカウント無効化と併用するのが実務的です。既に発行済みのアクセストークンは有効期限まで使える点に注意してください。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access",
+    "tags": [
+      "Revoke-MgUserSignInSession"
+    ]
+  },
+  {
+    "id": "GC-023",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "外部パートナーをゲスト (B2B) として招待するコマンドはどれですか？",
+    "choices": [
+      "New-MgUser -UserType Guest",
+      "New-MgInvitation",
+      "Add-MgGuestUser",
+      "New-MgExternalUser"
+    ],
+    "answer": 1,
+    "explanation": "B2B 招待は /invitations で New-MgInvitation -InvitedUserEmailAddress -InviteRedirectUrl を使います。必要な権限は User.Invite.All です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/external-id/what-is-b2b",
+    "tags": [
+      "New-MgInvitation",
+      "Guest"
+    ]
+  },
+  {
+    "id": "GC-024",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "Get-MgUser -Filter \"endsWith(mail,'@contoso.com')\" がエラーになりました。追加すべきパラメーターはどれですか？",
+    "choices": [
+      "-All",
+      "-ConsistencyLevel eventual -CountVariable c",
+      "-Top 999",
+      "-Property mail"
+    ],
+    "answer": 1,
+    "explanation": "endsWith などの高度なクエリには ConsistencyLevel: eventual ヘッダーと $count が必要です。PowerShell では -ConsistencyLevel eventual と -CountVariable を指定します。",
+    "reference": "https://learn.microsoft.com/en-us/graph/aad-advanced-queries",
+    "tags": [
+      "Advanced queries"
+    ]
+  },
+  {
+    "id": "GC-025",
+    "category": "Graph Commands",
+    "type": "command",
+    "difficulty": "Easy",
+    "question": "Get-MgUser でテナント内の「全」ユーザーを取得するのに必要なパラメーターはどれですか？",
+    "choices": [
+      "-All",
+      "-Everything",
+      "-Recurse",
+      "-NoPaging"
+    ],
+    "answer": 0,
+    "explanation": "Graph はページングで結果を返すため、既定では 1 ページ分しか返りません。-All を付けると SDK が全ページを自動で取得します。",
+    "reference": "https://learn.microsoft.com/en-us/graph/paging",
+    "tags": [
+      "Paging"
+    ]
+  },
+  {
+    "id": "PM-001",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Easy",
+    "question": "Get-MgUser（全ユーザーのプロファイル読み取り）に必要な権限はどれですか？",
+    "choices": [
+      "User.Read.All",
+      "Mail.Send",
+      "Files.ReadWrite.All",
+      "Group.Delete.All"
+    ],
+    "answer": 0,
+    "explanation": "全ユーザーの読み取りは User.Read.All です。Mail.Send はメール送信、Files.ReadWrite.All は OneDrive/SharePoint のファイル操作です。Group.Delete.All という権限は存在しません。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+    "tags": [
+      "User.Read.All"
+    ]
+  },
+  {
+    "id": "PM-002",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Medium",
+    "question": "New-MgUser でユーザーを作成するために必要な権限はどれですか？",
+    "choices": [
+      "User.Read.All",
+      "User.ReadWrite.All",
+      "Directory.Read.All",
+      "User.Invite.All"
+    ],
+    "answer": 1,
+    "explanation": "ユーザーの作成・更新には User.ReadWrite.All が必要です。Read 系では書き込めず、User.Invite.All はゲスト招待用です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+    "tags": [
+      "User.ReadWrite.All"
+    ]
+  },
+  {
+    "id": "PM-003",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Medium",
+    "question": "Get-MgAuditLogSignIn でサインインログを読むために必要な権限はどれですか？",
+    "choices": [
+      "AuditLog.Read.All",
+      "Reports.Read.All",
+      "SecurityEvents.Read.All",
+      "Directory.AccessAsUser.All"
+    ],
+    "answer": 0,
+    "explanation": "サインインログ・監査ログは AuditLog.Read.All（ドキュメント上は Directory.Read.All との併用が記載）です。Reports.Read.All は Microsoft 365 利用状況レポート用です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+    "tags": [
+      "AuditLog.Read.All"
+    ]
+  },
+  {
+    "id": "PM-004",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Easy",
+    "question": "Get-MgGroup でグループを読み取る権限として適切なものはどれですか？",
+    "choices": [
+      "Group.Read.All",
+      "User.Read",
+      "Mail.Read",
+      "Sites.Read.All"
+    ],
+    "answer": 0,
+    "explanation": "グループの読み取りは Group.Read.All（または GroupMember.Read.All、Directory.Read.All など）です。User.Read はサインインユーザー自身のプロファイルのみです。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+    "tags": [
+      "Group.Read.All"
+    ]
+  },
+  {
+    "id": "PM-005",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Medium",
+    "question": "Get-MgApplication / Get-MgServicePrincipal に必要な最小権限はどれですか？",
+    "choices": [
+      "Application.Read.All",
+      "Application.ReadWrite.All",
+      "AppRoleAssignment.ReadWrite.All",
+      "Directory.ReadWrite.All"
+    ],
+    "answer": 0,
+    "explanation": "読み取りだけなら Application.Read.All が最小権限です。ReadWrite や Directory.ReadWrite.All は過剰付与になります。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+    "tags": [
+      "Application.Read.All"
+    ]
+  },
+  {
+    "id": "PM-006",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Hard",
+    "question": "New-MgRoleManagementDirectoryRoleAssignment でディレクトリロールを割り当てるのに必要な権限はどれですか？",
+    "choices": [
+      "RoleManagement.Read.Directory",
+      "RoleManagement.ReadWrite.Directory",
+      "Directory.Read.All",
+      "Policy.ReadWrite.ConditionalAccess"
+    ],
+    "answer": 1,
+    "explanation": "ロール割り当ての作成は RoleManagement.ReadWrite.Directory です。非常に強力な権限なので付与先は厳格に管理します。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+    "tags": [
+      "RoleManagement.ReadWrite.Directory"
+    ]
+  },
+  {
+    "id": "PM-007",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Medium",
+    "question": "Get-MgIdentityConditionalAccessPolicy で条件付きアクセスポリシーを読み取る権限はどれですか？",
+    "choices": [
+      "Policy.Read.All",
+      "Policy.ReadWrite.ConditionalAccess",
+      "Directory.Read.All",
+      "IdentityRiskyUser.Read.All"
+    ],
+    "answer": 0,
+    "explanation": "読み取りは Policy.Read.All、作成・更新は Policy.ReadWrite.ConditionalAccess（＋Policy.Read.All）です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy",
+    "tags": [
+      "Policy.Read.All"
+    ]
+  },
+  {
+    "id": "PM-008",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Hard",
+    "question": "条件付きアクセスポリシーを Graph で作成するために必要な権限はどれですか？",
+    "choices": [
+      "Policy.Read.All",
+      "Policy.ReadWrite.ConditionalAccess",
+      "Directory.ReadWrite.All のみ",
+      "Application.ReadWrite.All"
+    ],
+    "answer": 1,
+    "explanation": "CA ポリシーの作成・更新には Policy.ReadWrite.ConditionalAccess が必要です（読み取りのため Policy.Read.All も併用）。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy",
+    "tags": [
+      "Policy.ReadWrite.ConditionalAccess"
+    ]
+  },
+  {
+    "id": "PM-009",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Medium",
+    "question": "アクセスレビュー定義を作成するのに必要な権限はどれですか？",
+    "choices": [
+      "AccessReview.Read.All",
+      "AccessReview.ReadWrite.All",
+      "RoleManagement.ReadWrite.Directory",
+      "Group.ReadWrite.All"
+    ],
+    "answer": 1,
+    "explanation": "アクセスレビュー定義の作成・更新は AccessReview.ReadWrite.All です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/accessreviewsv2-overview",
+    "tags": [
+      "AccessReview.ReadWrite.All"
+    ]
+  },
+  {
+    "id": "PM-010",
+    "category": "Permissions",
+    "type": "comparison",
+    "difficulty": "Easy",
+    "question": "【Delegated vs Application】サインインしているユーザーの代理として API を呼び出すアプリに付与するのはどちらですか？",
+    "choices": [
+      "委任されたアクセス許可 (Delegated)",
+      "アプリケーションのアクセス許可 (Application)",
+      "アプリロール割り当てのみ",
+      "マネージド ID"
+    ],
+    "answer": 0,
+    "explanation": "Delegated = ユーザーの代理 (signed-in user)。Application = ユーザーなしでアプリ自身の ID として動作（デーモン等）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview",
+    "tags": [
+      "Delegated",
+      "Application"
+    ]
+  },
+  {
+    "id": "PM-011",
+    "category": "Permissions",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【Delegated vs Application】夜間に全メールボックスを処理するバックグラウンドサービス（サインインユーザーなし）に付与すべき権限の種類はどれですか？",
+    "choices": [
+      "Delegated permission",
+      "Application permission",
+      "User consent のみ",
+      "OpenID Connect スコープ"
+    ],
+    "answer": 1,
+    "explanation": "サインインユーザーがいないデーモン/サービスは Application permission（アプリ専用アクセス）を使い、クライアント資格情報フローで認証します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview",
+    "tags": [
+      "Delegated",
+      "Application"
+    ]
+  },
+  {
+    "id": "PM-012",
+    "category": "Permissions",
+    "type": "comparison",
+    "difficulty": "Hard",
+    "question": "【Delegated vs Application】委任されたアクセス許可で動作するアプリが実際に実行できる操作の範囲はどれですか？",
+    "choices": [
+      "アプリに付与された権限のすべて",
+      "サインインユーザーの権限のすべて",
+      "アプリに付与された権限とサインインユーザーの権限の重なり（共通部分）",
+      "テナント全体のすべての操作"
+    ],
+    "answer": 2,
+    "explanation": "委任アクセスでは「アプリに同意されたスコープ」と「ユーザー自身が持つ権限」の両方を満たす操作のみ可能です。User.ReadWrite.All を委任されても、一般ユーザーは他人を編集できません。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-overview",
+    "tags": [
+      "Delegated"
+    ]
+  },
+  {
+    "id": "PM-013",
+    "category": "Permissions",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【Delegated vs Application】アプリケーションのアクセス許可 (Application permission) の同意について正しい説明はどれですか？",
+    "choices": [
+      "一般ユーザーが同意できる",
+      "常に管理者の同意が必要",
+      "同意は不要",
+      "アプリ所有者が同意できる"
+    ],
+    "answer": 1,
+    "explanation": "Application permission はテナント全体に影響するため、常に管理者の同意が必要です。Delegated の一部（低リスク）はユーザー同意が可能です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview",
+    "tags": [
+      "Admin consent"
+    ]
+  },
+  {
+    "id": "PM-014",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Medium",
+    "question": "User.Read と User.Read.All の違いとして正しいものはどれですか？",
+    "choices": [
+      "違いはない",
+      "User.Read はサインインユーザー自身のプロファイル、User.Read.All は全ユーザーのプロファイル",
+      "User.Read は書き込み可能",
+      "User.Read.All はゲストのみ"
+    ],
+    "answer": 1,
+    "explanation": "User.Read はサインインユーザー自身の情報を読む委任権限（サインインにも利用）。User.Read.All は組織内全ユーザーが対象で、管理者の同意が必要です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+    "tags": [
+      "User.Read"
+    ]
+  },
+  {
+    "id": "PM-015",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Hard",
+    "question": "委任アクセスで「全ユーザーの基本プロファイル（表示名・メール・写真など）だけ」を読みたい場合の最小権限はどれですか？",
+    "choices": [
+      "User.Read",
+      "User.ReadBasic.All",
+      "User.Read.All",
+      "Directory.Read.All"
+    ],
+    "answer": 1,
+    "explanation": "User.ReadBasic.All は基本プロパティのみを読める最小権限で、ユーザー同意が可能です。User.Read.All はすべてのプロパティを読めるため過剰です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+    "tags": [
+      "Least privilege"
+    ]
+  },
+  {
+    "id": "PM-016",
+    "category": "Permissions",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【Delegated vs Application】Connect-MgGraph -Scopes \"Group.Read.All\" が要求しているものはどれですか？",
+    "choices": [
+      "アプリケーションのアクセス許可",
+      "委任されたアクセス許可（サインインユーザーの代理）",
+      "Entra ID ロール",
+      "Azure RBAC ロール"
+    ],
+    "answer": 1,
+    "explanation": "-Scopes は対話型サインインでの委任されたアクセス許可を要求します。アプリ専用認証ではスコープを指定せず、事前付与されたアプリケーション許可が使われます。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands",
+    "tags": [
+      "Connect-MgGraph"
+    ]
+  },
+  {
+    "id": "PM-017",
+    "category": "Permissions",
+    "type": "permission",
+    "difficulty": "Hard",
+    "question": "クライアント資格情報フローで Microsoft Graph のトークンを取得するとき、指定するスコープはどれですか？",
+    "choices": [
+      "User.Read.All",
+      "https://graph.microsoft.com/.default",
+      "openid profile",
+      "offline_access"
+    ],
+    "answer": 1,
+    "explanation": "クライアント資格情報フローでは個別スコープを要求できず、{resource}/.default を指定して事前に同意されたアプリケーション許可をまとめて取得します。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-overview",
+    "tags": [
+      ".default"
+    ]
+  },
+  {
+    "id": "PM-018",
+    "category": "Permissions",
+    "type": "comparison",
+    "difficulty": "Easy",
+    "question": "【Authentication vs Authorization】「権限 (Permission) があるかどうか」を判定するのはどちらですか？",
+    "choices": [
+      "Authentication（認証）",
+      "Authorization（承認/認可）",
+      "Federation",
+      "Provisioning"
+    ],
+    "answer": 1,
+    "explanation": "Authentication = あなたは誰か（本人確認）、Authorization = 何をしてよいか（アクセス可否）。権限チェックは Authorization です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization",
+    "tags": [
+      "AuthN",
+      "AuthZ"
+    ]
+  },
+  {
+    "id": "PM-019",
+    "category": "Permissions",
+    "type": "comparison",
+    "difficulty": "Easy",
+    "question": "【Authentication vs Authorization】Authentication（認証）の説明として正しいものはどれですか？",
+    "choices": [
+      "リソースへのアクセス可否を決める",
+      "ユーザーやアプリが主張する ID が本物であることを証明する",
+      "ロールを割り当てる",
+      "ライセンスを付与する"
+    ],
+    "answer": 1,
+    "explanation": "認証は ID の証明（パスワード、MFA、証明書など）。アクセス可否の判断は認可です。認証が先、認可が後です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization",
+    "tags": [
+      "AuthN"
+    ]
+  },
+  {
+    "id": "PM-020",
+    "category": "Permissions",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【Authentication vs Authorization】Graph API 呼び出しで「トークンは有効だが権限が不足」している場合に返る HTTP ステータスはどれですか？",
+    "choices": [
+      "401 Unauthorized",
+      "403 Forbidden",
+      "404 Not Found",
+      "500 Internal Server Error"
+    ],
+    "answer": 1,
+    "explanation": "401 は認証失敗（トークンなし・無効）。403 は認証済みだが認可されていない（権限不足）です。名前に反して 401 は「認証」の問題である点がよく問われます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization",
+    "tags": [
+      "401",
+      "403"
+    ]
+  },
+  {
+    "id": "PM-021",
+    "category": "Permissions",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【Authentication vs Authorization】OpenID Connect と OAuth 2.0 の役割の組み合わせとして正しいものはどれですか？",
+    "choices": [
+      "OIDC=認可、OAuth 2.0=認証",
+      "OIDC=認証（ID トークン）、OAuth 2.0=認可（アクセストークン）",
+      "どちらも認証のみ",
+      "どちらも認可のみ"
+    ],
+    "answer": 1,
+    "explanation": "OIDC は OAuth 2.0 の上に認証レイヤーを追加し ID トークンを発行します。OAuth 2.0 はリソースへの委任アクセス（認可）でアクセストークンを発行します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/security-tokens",
+    "tags": [
+      "OIDC",
+      "OAuth"
+    ]
+  },
+  {
+    "id": "PIM-001",
+    "category": "PIM",
+    "type": "concept",
+    "difficulty": "Easy",
+    "question": "Privileged Identity Management (PIM) の主な目的はどれですか？",
+    "choices": [
+      "ユーザーのパスワードを定期変更する",
+      "特権ロールを Just-In-Time・期限付き・承認付きで提供し常時特権を減らす",
+      "デバイスを Intune に登録する",
+      "ゲストユーザーを招待する"
+    ],
+    "answer": 1,
+    "explanation": "PIM は特権アクセスを「必要なときだけ」「期限付き」で付与し、承認・MFA・理由入力・通知・監査で統制します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure",
+    "tags": [
+      "PIM",
+      "JIT"
+    ]
+  },
+  {
+    "id": "PIM-002",
+    "category": "PIM",
+    "type": "concept",
+    "difficulty": "Easy",
+    "question": "PIM を利用するために必要なライセンスはどれですか？",
+    "choices": [
+      "Microsoft Entra ID Free",
+      "Microsoft Entra ID P1",
+      "Microsoft Entra ID P2 または Microsoft Entra ID Governance",
+      "Microsoft 365 Business Basic"
+    ],
+    "answer": 2,
+    "explanation": "PIM は Entra ID P2（または Entra ID Governance）の機能です。P1 では使えない点が頻出です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/licensing",
+    "tags": [
+      "License"
+    ]
+  },
+  {
+    "id": "PIM-003",
+    "category": "PIM",
+    "type": "comparison",
+    "difficulty": "Easy",
+    "question": "【RBAC vs PIM】両者の関係として正しい説明はどれですか？",
+    "choices": [
+      "PIM は RBAC を置き換えるため RBAC は不要",
+      "RBAC は「誰に何のロールを与えるか」、PIM はそのロール割り当てを JIT・期限付き・承認付きで管理する仕組み",
+      "RBAC は Azure 専用、PIM は Entra 専用",
+      "両者は同じ機能の別名"
+    ],
+    "answer": 1,
+    "explanation": "PIM は RBAC の上に乗る「割り当ての統制」機能です。ロールの定義・権限は RBAC、割り当てのライフサイクル管理が PIM です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure",
+    "tags": [
+      "RBAC",
+      "PIM"
+    ]
+  },
+  {
+    "id": "PIM-004",
+    "category": "PIM",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【RBAC vs PIM】PIM における「資格のある (Eligible)」割り当てと「アクティブ (Active)」割り当ての違いはどれですか？",
+    "choices": [
+      "Eligible はロールを即座に常時使える",
+      "Eligible は使用前にアクティブ化が必要、Active はアクティブ化不要で常に権限を持つ",
+      "Active は承認が必要",
+      "違いはない"
+    ],
+    "answer": 1,
+    "explanation": "Eligible のユーザーは必要時にアクティブ化（MFA・理由・承認などの要件を満たす）して一時的に権限を得ます。Active は割り当て期間中ずっと権限を持ちます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure",
+    "tags": [
+      "Eligible",
+      "Active"
+    ]
+  },
+  {
+    "id": "PIM-005",
+    "category": "PIM",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "PIM のロール設定で「アクティブ化時の要件」として構成できるものはどれですか？",
+    "choices": [
+      "Azure MFA の要求・理由の入力・承認の要求",
+      "ユーザーのパスワードリセット",
+      "デバイスのワイプ",
+      "ライセンスの自動付与"
+    ],
+    "answer": 0,
+    "explanation": "アクティブ化時に MFA（または CA 認証コンテキスト）、理由の入力、チケット情報、承認を要求できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings",
+    "tags": [
+      "Activation"
+    ]
+  },
+  {
+    "id": "PIM-006",
+    "category": "PIM",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "PIM でロールのアクティブ化の最大期間として設定可能な範囲はどれですか？",
+    "choices": [
+      "15 分〜1 時間",
+      "1〜24 時間",
+      "1〜7 日",
+      "無制限"
+    ],
+    "answer": 1,
+    "explanation": "アクティブ化の最大期間は 1〜24 時間で設定でき、既定値は 8 時間です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings",
+    "tags": [
+      "Activation duration"
+    ]
+  },
+  {
+    "id": "PIM-007",
+    "category": "PIM",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "Microsoft Entra ロールの PIM 設定（ロール設定）を変更できる最小権限のロールはどれですか？",
+    "choices": [
+      "User Administrator",
+      "Privileged Role Administrator",
+      "Security Reader",
+      "Helpdesk Administrator"
+    ],
+    "answer": 1,
+    "explanation": "Entra ロールの割り当てと PIM の構成は Privileged Role Administrator（または Global Administrator）が行えます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+    "tags": [
+      "Privileged Role Administrator"
+    ]
+  },
+  {
+    "id": "PIM-008",
+    "category": "PIM",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "Graph PowerShell で、ユーザーに Entra ロールの「資格のある割り当て」を作成するコマンドはどれですか？",
+    "choices": [
+      "New-MgRoleManagementDirectoryRoleAssignment",
+      "New-MgRoleManagementDirectoryRoleEligibilityScheduleRequest",
+      "New-MgDirectoryRoleMemberByRef",
+      "New-MgRoleManagementDirectoryRoleAssignmentScheduleRequest -Action selfActivate"
+    ],
+    "answer": 1,
+    "explanation": "PIM の Eligible 割り当ては roleEligibilityScheduleRequests（Action: adminAssign）で作成します。RoleAssignment は Active（常時）割り当てです。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview",
+    "tags": [
+      "Eligibility"
+    ]
+  },
+  {
+    "id": "PIM-009",
+    "category": "PIM",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "資格のあるユーザーが自分のロールを Graph PowerShell でアクティブ化するコマンドはどれですか？",
+    "choices": [
+      "New-MgRoleManagementDirectoryRoleAssignmentScheduleRequest（Action = selfActivate）",
+      "New-MgRoleManagementDirectoryRoleEligibilityScheduleRequest（Action = adminAssign）",
+      "Update-MgDirectoryRole",
+      "Enable-MgDirectoryRole"
+    ],
+    "answer": 0,
+    "explanation": "アクティブ化は roleAssignmentScheduleRequests に Action = selfActivate、Justification、ScheduleInfo を指定して送信します。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview",
+    "tags": [
+      "Activation"
+    ]
+  },
+  {
+    "id": "PIM-010",
+    "category": "PIM",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "PIM for Groups で実現できることはどれですか？",
+    "choices": [
+      "グループのメンバーシップ・所有権を JIT で付与する",
+      "グループのメールボックスを作成する",
+      "グループの有効期限を設定する",
+      "動的メンバーシップルールを作成する"
+    ],
+    "answer": 0,
+    "explanation": "PIM for Groups はグループのメンバー/所有者を Eligible にし、必要時にアクティブ化できます。ロール割り当て可能グループと組み合わせると複数ロールをまとめて JIT 化できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/concept-pim-for-groups",
+    "tags": [
+      "PIM for Groups"
+    ]
+  },
+  {
+    "id": "PIM-011",
+    "category": "PIM",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "監査要件で「Global Administrator を常時割り当てしない。使用時は別の管理者の承認を必須とする」と決まりました。最適な構成はどれですか？",
+    "choices": [
+      "Global Administrator を Active 割り当てし CA で MFA を要求",
+      "PIM で Eligible 割り当てとし、アクティブ化に承認を要求",
+      "カスタムロールを作成",
+      "管理単位にユーザーを配置"
+    ],
+    "answer": 1,
+    "explanation": "常時特権をなくし承認を必須にするのは PIM の Eligible 割り当て＋承認設定です。CA の MFA だけでは常時特権が残ります。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings",
+    "tags": [
+      "Approval"
+    ]
+  },
+  {
+    "id": "PIM-012",
+    "category": "PIM",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "PIM のセキュリティアラートとして実際に検出されるものはどれですか？",
+    "choices": [
+      "グローバル管理者が多すぎる",
+      "ユーザーのパスワードが短い",
+      "デバイスが非準拠",
+      "メールボックス容量超過"
+    ],
+    "answer": 0,
+    "explanation": "PIM は「グローバル管理者が多すぎる」「PIM の外部でロールが割り当てられている」「ロールのアクティブ化に MFA が不要」などのアラートを出します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts",
+    "tags": [
+      "Alerts"
+    ]
+  },
+  {
+    "id": "PIM-013",
+    "category": "PIM",
+    "type": "scenario",
+    "difficulty": "Hard",
+    "question": "四半期ごとに、Entra ロールの Eligible 割り当てがまだ必要かを各管理者の上長に確認させたいです。何を使いますか？",
+    "choices": [
+      "Microsoft Entra ロールのアクセスレビュー（PIM/Identity Governance）",
+      "条件付きアクセスの What If",
+      "エンタイトルメント管理の接続済み組織",
+      "動的グループ"
+    ],
+    "answer": 0,
+    "explanation": "PIM 対象ロール（Entra ロール/Azure リソースロール）にアクセスレビューを作成し、定期的に割り当ての継続可否を確認できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview",
+    "tags": [
+      "Access Reviews",
+      "PIM"
+    ]
+  },
+  {
+    "id": "PIM-014",
+    "category": "PIM",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "PIM で管理できる対象の組み合わせとして正しいものはどれですか？",
+    "choices": [
+      "Microsoft Entra ロール、Azure リソースロール、グループ（PIM for Groups）",
+      "Intune ポリシーのみ",
+      "Exchange のメールフロールールのみ",
+      "オンプレミス AD のみ"
+    ],
+    "answer": 0,
+    "explanation": "PIM は Entra ロール、Azure リソース（サブスクリプション等）のロール、グループのメンバーシップ/所有権を対象にします。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure",
+    "tags": [
+      "Scope"
+    ]
+  },
+  {
+    "id": "PIM-015",
+    "category": "PIM",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "PIM の「資格のある割り当て」の一覧を取得する Graph PowerShell コマンドはどれですか？",
+    "choices": [
+      "Get-MgRoleManagementDirectoryRoleEligibilitySchedule",
+      "Get-MgDirectoryRole",
+      "Get-MgRoleManagementDirectoryRoleDefinition",
+      "Get-MgUserMemberOf"
+    ],
+    "answer": 0,
+    "explanation": "roleEligibilitySchedules が Eligible 割り当てを表します。現在アクティブな割り当てのインスタンスは roleAssignmentScheduleInstances です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview",
+    "tags": [
+      "Eligibility"
+    ]
+  },
+  {
+    "id": "CA-001",
+    "category": "Conditional Access",
+    "type": "concept",
+    "difficulty": "Easy",
+    "question": "条件付きアクセス (Conditional Access) を利用するための最低ライセンスはどれですか？",
+    "choices": [
+      "Microsoft Entra ID Free",
+      "Microsoft Entra ID P1",
+      "Microsoft Entra ID P2 のみ",
+      "Microsoft Defender for Office 365"
+    ],
+    "answer": 1,
+    "explanation": "条件付きアクセスは P1 から利用できます。ただしサインインリスク/ユーザーリスク条件（ID Protection）は P2 が必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+    "tags": [
+      "License"
+    ]
+  },
+  {
+    "id": "CA-002",
+    "category": "Conditional Access",
+    "type": "concept",
+    "difficulty": "Easy",
+    "question": "条件付きアクセスの基本的な考え方として正しいものはどれですか？",
+    "choices": [
+      "シグナル（If）を評価し、判定（Then）として許可・ブロック・追加要件を適用する",
+      "すべてのアクセスを常にブロックする",
+      "パスワードのみで制御する",
+      "オンプレミスのファイアウォール規則"
+    ],
+    "answer": 0,
+    "explanation": "CA は「ユーザー/グループ・場所・デバイス・アプリ・リスクなどのシグナル」→「ブロック/許可（MFA・準拠デバイス等を要求）」という If-Then のポリシーエンジンです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+    "tags": [
+      "Basics"
+    ]
+  },
+  {
+    "id": "CA-003",
+    "category": "Conditional Access",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "新しい CA ポリシーの影響を、実際に適用せずに評価したい場合に使う状態はどれですか？",
+    "choices": [
+      "オン",
+      "オフ",
+      "レポート専用 (Report-only)",
+      "監査モード"
+    ],
+    "answer": 2,
+    "explanation": "Report-only はポリシーを評価してサインインログに結果を記録しますが強制しません。Graph では state = enabledForReportingButNotEnforced です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only",
+    "tags": [
+      "Report-only"
+    ]
+  },
+  {
+    "id": "CA-004",
+    "category": "Conditional Access",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "特定ユーザーが特定の条件でサインインした場合にどの CA ポリシーが適用されるかを事前に確認するツールはどれですか？",
+    "choices": [
+      "What If ツール",
+      "サインインログ",
+      "アクセスレビュー",
+      "Secure Score"
+    ],
+    "answer": 0,
+    "explanation": "What If ツールは仮想的なサインイン条件を指定して、適用される/されないポリシーを確認できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/what-if-tool",
+    "tags": [
+      "What If"
+    ]
+  },
+  {
+    "id": "CA-005",
+    "category": "Conditional Access",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "全ユーザーに MFA を要求する CA ポリシーを作成します。ロックアウトを防ぐためのベストプラクティスはどれですか？",
+    "choices": [
+      "全管理者を除外する",
+      "緊急アクセス用 (Break-glass) アカウントを除外する",
+      "ゲストを除外する",
+      "ポリシーを常に Report-only のままにする"
+    ],
+    "answer": 1,
+    "explanation": "CA の設定ミスによるテナントロックアウトに備え、緊急アクセスアカウントを除外し、その使用を監視します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+    "tags": [
+      "Break-glass"
+    ]
+  },
+  {
+    "id": "CA-006",
+    "category": "Conditional Access",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "レガシー認証（基本認証）をブロックしたいです。CA ポリシーで構成すべき条件はどれですか？",
+    "choices": [
+      "条件「クライアントアプリ」で Exchange ActiveSync クライアントとその他のクライアントを選択しブロック",
+      "条件「場所」で日本以外をブロック",
+      "条件「デバイスプラットフォーム」で Windows をブロック",
+      "許可で MFA を要求"
+    ],
+    "answer": 0,
+    "explanation": "レガシー認証は MFA を実行できないため、クライアントアプリ条件の「Exchange ActiveSync」と「その他のクライアント」を対象にブロックします。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication",
+    "tags": [
+      "Legacy auth"
+    ]
+  },
+  {
+    "id": "CA-007",
+    "category": "Conditional Access",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "本社の IP アドレス範囲を「信頼できる場所」として定義する機能はどれですか？",
+    "choices": [
+      "名前付きの場所 (Named locations)",
+      "管理単位",
+      "動的グループ",
+      "認証コンテキスト"
+    ],
+    "answer": 0,
+    "explanation": "名前付きの場所では IP 範囲や国/地域を定義し、信頼済みとしてマークできます。CA の「場所」条件で使用します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-assignment-network",
+    "tags": [
+      "Named locations"
+    ]
+  },
+  {
+    "id": "CA-008",
+    "category": "Conditional Access",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "「8 時間ごとに再認証を求める」制御はどれに分類されますか？",
+    "choices": [
+      "許可コントロール",
+      "セッションコントロール（サインインの頻度）",
+      "割り当て条件",
+      "ID Protection ポリシー"
+    ],
+    "answer": 1,
+    "explanation": "サインインの頻度・永続的なブラウザーセッション・アプリによる制限などはセッションコントロールです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-session",
+    "tags": [
+      "Session controls"
+    ]
+  },
+  {
+    "id": "CA-009",
+    "category": "Conditional Access",
+    "type": "comparison",
+    "difficulty": "Easy",
+    "question": "次のうち「許可 (Grant) コントロール」に該当するものはどれですか？",
+    "choices": [
+      "多要素認証を要求する",
+      "サインインの頻度",
+      "永続的なブラウザーセッション",
+      "アプリによって適用される制限"
+    ],
+    "answer": 0,
+    "explanation": "許可コントロール: ブロック、MFA、認証強度、準拠デバイス、Hybrid 参加デバイス、承認済みクライアントアプリ、アプリ保護ポリシー、パスワード変更、利用規約など。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant",
+    "tags": [
+      "Grant controls"
+    ]
+  },
+  {
+    "id": "CA-010",
+    "category": "Conditional Access",
+    "type": "concept",
+    "difficulty": "Hard",
+    "question": "「サインインリスクが高い場合に MFA を要求」する CA ポリシーに必要なライセンスはどれですか？",
+    "choices": [
+      "Free",
+      "P1",
+      "P2（Microsoft Entra ID Protection）",
+      "Microsoft 365 Apps"
+    ],
+    "answer": 2,
+    "explanation": "サインインリスク/ユーザーリスクの条件は ID Protection の機能で P2 が必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-policies",
+    "tags": [
+      "Risk",
+      "P2"
+    ]
+  },
+  {
+    "id": "CA-011",
+    "category": "Conditional Access",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "小規模組織でセキュリティの既定値群を使っていますが、場所ごとに細かいアクセス制御をしたくなりました。正しい対応はどれですか？",
+    "choices": [
+      "セキュリティの既定値群と CA を併用する",
+      "セキュリティの既定値群を無効化し、同等以上の CA ポリシーを構成する",
+      "PIM を有効化する",
+      "アクセスレビューを作成する"
+    ],
+    "answer": 1,
+    "explanation": "セキュリティの既定値群は細かい制御ができず、CA ポリシーとは併用しない設計です。CA に移行する場合は既定値群を無効化し、MFA 等の保護を CA で再現します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+    "tags": [
+      "Security defaults"
+    ]
+  },
+  {
+    "id": "CA-012",
+    "category": "Conditional Access",
+    "type": "scenario",
+    "difficulty": "Hard",
+    "question": "管理者ロールのサインインにはフィッシング耐性のある MFA（FIDO2 など）のみを許可したいです。CA で使う許可コントロールはどれですか？",
+    "choices": [
+      "多要素認証を要求する",
+      "認証強度 (Authentication strength) を要求する",
+      "準拠デバイスを要求する",
+      "利用規約を要求する"
+    ],
+    "answer": 1,
+    "explanation": "認証強度では「フィッシング耐性のある MFA」など許可する認証方法の組み合わせを指定できます。通常の「MFA を要求」では SMS 等も許可されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths",
+    "tags": [
+      "Authentication strength"
+    ]
+  },
+  {
+    "id": "CA-013",
+    "category": "Conditional Access",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "テナントの条件付きアクセスポリシー一覧を取得する Graph PowerShell コマンドはどれですか？",
+    "choices": [
+      "Get-MgIdentityConditionalAccessPolicy",
+      "Get-MgPolicyConditionalAccess",
+      "Get-MgConditionalAccess",
+      "Get-MgPolicyAuthorizationPolicy"
+    ],
+    "answer": 0,
+    "explanation": "CA ポリシーは /identity/conditionalAccess/policies で Get-MgIdentityConditionalAccessPolicy です。名前付きの場所は Get-MgIdentityConditionalAccessNamedLocation。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy",
+    "tags": [
+      "Get-MgIdentityConditionalAccessPolicy"
+    ]
+  },
+  {
+    "id": "CA-014",
+    "category": "Conditional Access",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "Graph で CA ポリシーを「レポート専用」で作成する際の state の値はどれですか？",
+    "choices": [
+      "reportOnly",
+      "enabledForReportingButNotEnforced",
+      "auditMode",
+      "disabled"
+    ],
+    "answer": 1,
+    "explanation": "conditionalAccessPolicy の state は enabled / disabled / enabledForReportingButNotEnforced の 3 つです。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy",
+    "tags": [
+      "Report-only"
+    ]
+  },
+  {
+    "id": "CA-015",
+    "category": "Conditional Access",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【Authentication vs Authorization】条件付きアクセスポリシーが適用されるタイミングとして正しいものはどれですか？",
+    "choices": [
+      "第一要素の認証が完了した後",
+      "パスワード入力より前",
+      "トークンの有効期限切れ後のみ",
+      "管理者がログを確認したとき"
+    ],
+    "answer": 0,
+    "explanation": "CA は第一要素の認証完了後に評価されます。そのため CA は「認証済みの主体にアクセスを許可するか」を判断する認可寄りの仕組みであり、DoS 対策のような最前線の防御ではありません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+    "tags": [
+      "AuthN",
+      "AuthZ"
+    ]
+  },
+  {
+    "id": "CA-016",
+    "category": "Conditional Access",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "あるサインインに複数の CA ポリシーが該当した場合の動作はどれですか？",
+    "choices": [
+      "最も新しいポリシーだけ適用",
+      "該当するすべてのポリシーが適用され、ブロックが 1 つでもあればブロックが優先",
+      "最も緩いポリシーが優先",
+      "優先度番号の小さいものだけ適用"
+    ],
+    "answer": 1,
+    "explanation": "該当ポリシーはすべて評価され、すべての要件を満たす必要があります。ブロックは常に優先されます。CA に優先順位の概念はありません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+    "tags": [
+      "Policy evaluation"
+    ]
+  },
+  {
+    "id": "CA-017",
+    "category": "Conditional Access",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "許可コントロールで「MFA」と「準拠デバイス」を選び「選択したコントロールのいずれかが必要」とした場合の動作はどれですか？",
+    "choices": [
+      "両方を満たす必要がある",
+      "どちらか一方を満たせばアクセス許可",
+      "常にブロック",
+      "MFA のみ評価される"
+    ],
+    "answer": 1,
+    "explanation": "「すべて必要 (AND)」と「いずれか 1 つ (OR)」を選択できます。OR の場合は準拠デバイスであれば MFA なしで許可されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant",
+    "tags": [
+      "Grant controls"
+    ]
+  },
+  {
+    "id": "AR-001",
+    "category": "Access Reviews",
+    "type": "concept",
+    "difficulty": "Easy",
+    "question": "アクセスレビューの目的として正しいものはどれですか？",
+    "choices": [
+      "グループメンバーシップ・アプリへのアクセス・ロール割り当てが引き続き必要かを定期的に確認する",
+      "パスワードの強度を確認する",
+      "デバイスのコンプライアンスを確認する",
+      "メールの監査を行う"
+    ],
+    "answer": 0,
+    "explanation": "アクセスレビューは不要なアクセスの蓄積（権限のクリープ）を防ぐためのガバナンス機能です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview",
+    "tags": [
+      "Access Reviews"
+    ]
+  },
+  {
+    "id": "AR-002",
+    "category": "Access Reviews",
+    "type": "concept",
+    "difficulty": "Easy",
+    "question": "アクセスレビューの利用に必要なライセンスはどれですか？",
+    "choices": [
+      "Free",
+      "P1",
+      "P2 または Microsoft Entra ID Governance",
+      "Microsoft 365 E3 のみ"
+    ],
+    "answer": 2,
+    "explanation": "アクセスレビューは Entra ID P2 / ID Governance の機能です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/licensing",
+    "tags": [
+      "License"
+    ]
+  },
+  {
+    "id": "AR-003",
+    "category": "Access Reviews",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "アクセスレビューのレビュー担当者として選択「できない」ものはどれですか？",
+    "choices": [
+      "グループ所有者",
+      "選択したユーザーまたはグループ",
+      "ユーザーのマネージャー",
+      "Microsoft サポート担当者"
+    ],
+    "answer": 3,
+    "explanation": "レビュー担当者はグループ所有者、指定ユーザー、マネージャー、ユーザー自身（セルフレビュー）などから選べます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review",
+    "tags": [
+      "Reviewers"
+    ]
+  },
+  {
+    "id": "AR-004",
+    "category": "Access Reviews",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "「レビュー担当者が応答しない場合」の設定として選べるものはどれですか？",
+    "choices": [
+      "変更なし・アクセスの削除・アクセスの承認・推奨事項を適用",
+      "ユーザーの削除",
+      "テナントのロック",
+      "ライセンスの削除"
+    ],
+    "answer": 0,
+    "explanation": "未応答時の動作は No change / Remove access / Approve access / Take recommendations から選びます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review",
+    "tags": [
+      "Settings"
+    ]
+  },
+  {
+    "id": "AR-005",
+    "category": "Access Reviews",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "レビュー完了後、拒否されたユーザーを自動的にグループから削除したいです。有効にする設定はどれですか？",
+    "choices": [
+      "結果をリソースに自動適用する (Auto apply results)",
+      "レビュー担当者に通知する",
+      "正当な理由を必須にする",
+      "推奨事項を表示する"
+    ],
+    "answer": 0,
+    "explanation": "Auto apply results を有効にすると、レビュー終了時に拒否されたアクセスが自動的に削除されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review",
+    "tags": [
+      "Auto apply"
+    ]
+  },
+  {
+    "id": "AR-006",
+    "category": "Access Reviews",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "アクセスレビューの「推奨事項 (Recommendations)」は主に何に基づいて提示されますか？",
+    "choices": [
+      "ユーザーの一定期間（既定 30 日）のサインインアクティビティ",
+      "ユーザーの役職",
+      "パスワードの有効期限",
+      "メールボックスサイズ"
+    ],
+    "answer": 0,
+    "explanation": "一定期間サインインしていないユーザーには「拒否」が推奨されます。ピアとの所属比較（ユーザー間アフィニティ）も利用されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review",
+    "tags": [
+      "Recommendations"
+    ]
+  },
+  {
+    "id": "AR-007",
+    "category": "Access Reviews",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "Microsoft 365 グループ / Teams に参加しているゲストユーザーのアクセスを定期的に棚卸ししたいです。最適な機能はどれですか？",
+    "choices": [
+      "ゲストユーザーを対象としたアクセスレビュー",
+      "条件付きアクセスの場所条件",
+      "PIM for Groups",
+      "動的グループ"
+    ],
+    "answer": 0,
+    "explanation": "アクセスレビューは対象を「ゲストユーザーのみ」に絞って作成でき、不要なゲストの削除に活用できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview",
+    "tags": [
+      "Guest"
+    ]
+  },
+  {
+    "id": "AR-008",
+    "category": "Access Reviews",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "Graph PowerShell でアクセスレビュー定義を作成するコマンドはどれですか？",
+    "choices": [
+      "New-MgIdentityGovernanceAccessReviewDefinition",
+      "New-MgAccessReview",
+      "New-MgGroupAccessReview",
+      "New-MgPolicyAccessReview"
+    ],
+    "answer": 0,
+    "explanation": "アクセスレビュー API (v2) は /identityGovernance/accessReviews/definitions で、New-MgIdentityGovernanceAccessReviewDefinition を使います。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/accessreviewsv2-overview",
+    "tags": [
+      "Command"
+    ]
+  },
+  {
+    "id": "AR-009",
+    "category": "Access Reviews",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "アクセスレビューのインスタンスにおける各レビュー担当者の決定（承認/拒否）を取得するコマンドはどれですか？",
+    "choices": [
+      "Get-MgIdentityGovernanceAccessReviewDefinitionInstanceDecision",
+      "Get-MgAuditLogDirectoryAudit",
+      "Get-MgIdentityGovernanceAccessReviewDefinition",
+      "Get-MgGroupMember"
+    ],
+    "answer": 0,
+    "explanation": "定義 (definition) → インスタンス (instance) → 決定 (decision) の階層構造です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/accessreviewsv2-overview",
+    "tags": [
+      "Command"
+    ]
+  },
+  {
+    "id": "AR-010",
+    "category": "Access Reviews",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "アクセスレビューの繰り返し頻度として選べないものはどれですか？",
+    "choices": [
+      "毎週",
+      "毎月",
+      "四半期ごと",
+      "毎時"
+    ],
+    "answer": 3,
+    "explanation": "繰り返しは 毎週・毎月・四半期・半年・毎年 から選べます（1 回のみも可）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review",
+    "tags": [
+      "Recurrence"
+    ]
+  },
+  {
+    "id": "AR-011",
+    "category": "Access Reviews",
+    "type": "concept",
+    "difficulty": "Hard",
+    "question": "複数ステージのアクセスレビューについて正しいものはどれですか？",
+    "choices": [
+      "最大 3 ステージまで構成でき、ステージごとに異なるレビュー担当者を設定できる",
+      "ステージは 1 つのみ",
+      "ステージ数は無制限",
+      "ゲストのみが対象"
+    ],
+    "answer": 0,
+    "explanation": "多段階レビューは最大 3 ステージで、例えば「本人→マネージャー→リソース所有者」のように段階的に確認できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review",
+    "tags": [
+      "Multi-stage"
+    ]
+  },
+  {
+    "id": "AR-012",
+    "category": "Access Reviews",
+    "type": "comparison",
+    "difficulty": "Easy",
+    "question": "【Security Group vs Microsoft 365 Group】共有メールボックス・カレンダー・SharePoint サイト・Teams を伴うのはどちらですか？",
+    "choices": [
+      "セキュリティグループ",
+      "Microsoft 365 グループ",
+      "配布リスト",
+      "管理単位"
+    ],
+    "answer": 1,
+    "explanation": "Microsoft 365 グループはコラボレーション用で、共有メールボックス・カレンダー・SharePoint・Planner・Teams などと連携します。セキュリティグループはリソースへのアクセス許可付与が主目的です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups",
+    "tags": [
+      "Security Group",
+      "M365 Group"
+    ]
+  },
+  {
+    "id": "AR-013",
+    "category": "Access Reviews",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【Security Group vs Microsoft 365 Group】デバイスやサービスプリンシパルをメンバーにできるのはどちらですか？",
+    "choices": [
+      "Microsoft 365 グループ",
+      "セキュリティグループ",
+      "両方",
+      "どちらもできない"
+    ],
+    "answer": 1,
+    "explanation": "セキュリティグループはユーザー・デバイス・グループ・サービスプリンシパルを含められます。Microsoft 365 グループのメンバーはユーザーのみです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups",
+    "tags": [
+      "Security Group",
+      "M365 Group"
+    ]
+  },
+  {
+    "id": "AR-014",
+    "category": "Access Reviews",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【Security Group vs Microsoft 365 Group】グループの有効期限ポリシー（期限切れポリシー）を適用できるのはどれですか？",
+    "choices": [
+      "セキュリティグループ",
+      "Microsoft 365 グループ",
+      "配布リスト",
+      "すべてのグループ"
+    ],
+    "answer": 1,
+    "explanation": "有効期限ポリシーは Microsoft 365 グループが対象です。所有者が更新しないと期限切れで削除（30 日間は復元可能）されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/users/groups-lifecycle",
+    "tags": [
+      "Expiration"
+    ]
+  },
+  {
+    "id": "AR-015",
+    "category": "Access Reviews",
+    "type": "comparison",
+    "difficulty": "Hard",
+    "question": "【Security Group vs Microsoft 365 Group】部署が Sales のユーザーを自動的にメンバーにするグループのルールとして正しいものはどれですか？",
+    "choices": [
+      "(user.department -eq \"Sales\")",
+      "department = Sales",
+      "(user.dept -contains Sales)",
+      "Where-Object Department -eq Sales"
+    ],
+    "answer": 0,
+    "explanation": "動的メンバーシップルールは (user.department -eq \"Sales\") のように記述します。動的グループには P1 ライセンスが必要で、セキュリティ/Microsoft 365 どちらでも作成できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership",
+    "tags": [
+      "Dynamic group"
+    ]
+  },
+  {
+    "id": "SP-001",
+    "category": "Service Principals",
+    "type": "comparison",
+    "difficulty": "Easy",
+    "question": "【Application vs Service Principal】正しい説明はどれですか？",
+    "choices": [
+      "Application はテナントごとの実体、Service Principal はグローバルな定義",
+      "Application はアプリのグローバルな定義（設計図）、Service Principal は各テナントでの実体（インスタンス）",
+      "両者は同じオブジェクト",
+      "Service Principal はユーザーアカウントの一種"
+    ],
+    "answer": 1,
+    "explanation": "アプリケーションオブジェクトはホームテナントに 1 つだけ存在する「設計図」。サービスプリンシパルはアプリを使う各テナントに作られる「実体」で、アクセス許可やポリシーの適用対象です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals",
+    "tags": [
+      "Application",
+      "Service Principal"
+    ]
+  },
+  {
+    "id": "SP-002",
+    "category": "Service Principals",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【Application vs Service Principal】マルチテナントアプリをホームテナントを含む 3 テナントで使用しています。オブジェクトの数はどれですか？",
+    "choices": [
+      "アプリケーションオブジェクト 3、サービスプリンシパル 1",
+      "アプリケーションオブジェクト 1、サービスプリンシパル 3",
+      "どちらも 3",
+      "どちらも 1"
+    ],
+    "answer": 1,
+    "explanation": "アプリケーションオブジェクトはホームテナントに 1 つ、サービスプリンシパルは使用する各テナントに 1 つずつ作られます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals",
+    "tags": [
+      "Multi-tenant"
+    ]
+  },
+  {
+    "id": "SP-003",
+    "category": "Service Principals",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【Application vs Service Principal】Entra 管理センターの「エンタープライズ アプリケーション」に表示されるのはどれですか？",
+    "choices": [
+      "アプリケーションオブジェクト",
+      "サービスプリンシパル",
+      "ユーザー",
+      "管理単位"
+    ],
+    "answer": 1,
+    "explanation": "エンタープライズアプリケーション = サービスプリンシパル。ギャラリーアプリやマネージド ID もここに現れます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals",
+    "tags": [
+      "Enterprise apps"
+    ]
+  },
+  {
+    "id": "SP-004",
+    "category": "Service Principals",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【Application vs Service Principal】ユーザー割り当て・SSO 設定・条件付きアクセスの対象となるのはどちらですか？",
+    "choices": [
+      "アプリケーションオブジェクト",
+      "サービスプリンシパル（エンタープライズアプリ）",
+      "アプリのマニフェスト",
+      "リダイレクト URI"
+    ],
+    "answer": 1,
+    "explanation": "テナント内でのアクセス制御（ユーザー/グループ割り当て、SSO、プロビジョニング）はテナントローカルの実体であるサービスプリンシパルに対して行います。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals",
+    "tags": [
+      "Service Principal"
+    ]
+  },
+  {
+    "id": "SP-005",
+    "category": "Service Principals",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "システム割り当てマネージド ID の特徴として正しいものはどれですか？",
+    "choices": [
+      "複数の Azure リソースで共有できる",
+      "Azure リソースと同じライフサイクルで、リソース削除時に自動削除される",
+      "手動でシークレットをローテーションする必要がある",
+      "ユーザーアカウントとして作成される"
+    ],
+    "answer": 1,
+    "explanation": "システム割り当ては特定リソースに 1 対 1 で紐づき、リソース削除で削除されます。資格情報は Azure が自動管理します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+    "tags": [
+      "Managed Identity"
+    ]
+  },
+  {
+    "id": "SP-006",
+    "category": "Service Principals",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "複数の VM で同じ ID を共有し、VM を作り直しても権限設定を維持したいです。最適なのはどれですか？",
+    "choices": [
+      "システム割り当てマネージド ID",
+      "ユーザー割り当てマネージド ID",
+      "クライアントシークレット付きアプリ登録",
+      "ゲストユーザー"
+    ],
+    "answer": 1,
+    "explanation": "ユーザー割り当てマネージド ID は独立した Azure リソースで、複数リソースに割り当てられ、ライフサイクルも独立しています。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+    "tags": [
+      "Managed Identity"
+    ]
+  },
+  {
+    "id": "SP-007",
+    "category": "Service Principals",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "マネージド ID は Microsoft Entra ID 上でどのオブジェクトとして表されますか？",
+    "choices": [
+      "ユーザー",
+      "サービスプリンシパル",
+      "アプリケーションオブジェクト（アプリの登録）",
+      "デバイス"
+    ],
+    "answer": 1,
+    "explanation": "マネージド ID は特殊なサービスプリンシパルとして表され、エンタープライズアプリケーション（種類: マネージド ID）で確認できます。アプリの登録は作成されません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+    "tags": [
+      "Managed Identity"
+    ]
+  },
+  {
+    "id": "SP-008",
+    "category": "Service Principals",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "appId（クライアント ID）を指定して特定のサービスプリンシパルを取得するコマンドはどれですか？",
+    "choices": [
+      "Get-MgServicePrincipal -Filter \"appId eq '<appId>'\"",
+      "Get-MgApplication -AppId <appId>",
+      "Get-MgUser -Filter \"appId eq '<appId>'\"",
+      "Get-MgDirectoryRole -AppId <appId>"
+    ],
+    "answer": 0,
+    "explanation": "サービスプリンシパルは appId でフィルターできます。-ServicePrincipalId にはオブジェクト ID を指定します。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview",
+    "tags": [
+      "Get-MgServicePrincipal"
+    ]
+  },
+  {
+    "id": "SP-009",
+    "category": "Service Principals",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "サービスプリンシパルに Microsoft Graph の「アプリケーションのアクセス許可」(例: User.Read.All) を付与するコマンドはどれですか？",
+    "choices": [
+      "New-MgOauth2PermissionGrant",
+      "New-MgServicePrincipalAppRoleAssignment",
+      "Update-MgApplication -RequiredResourceAccess",
+      "New-MgRoleManagementDirectoryRoleAssignment"
+    ],
+    "answer": 1,
+    "explanation": "アプリケーション許可は「リソース（Graph）の SP が公開するアプリロール」の割り当て (appRoleAssignment) です。Oauth2PermissionGrant は委任許可の同意です。RequiredResourceAccess は要求の宣言で、同意・付与にはなりません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview",
+    "tags": [
+      "AppRoleAssignment"
+    ]
+  },
+  {
+    "id": "SP-010",
+    "category": "Service Principals",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "委任されたアクセス許可に対する管理者の同意を Graph PowerShell で付与するコマンドはどれですか？",
+    "choices": [
+      "New-MgOauth2PermissionGrant",
+      "New-MgServicePrincipalAppRoleAssignment",
+      "Add-MgApplicationPassword",
+      "New-MgInvitation"
+    ],
+    "answer": 0,
+    "explanation": "委任許可の同意は oAuth2PermissionGrant（clientId・consentType・resourceId・scope）として保存されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview",
+    "tags": [
+      "Delegated",
+      "Consent"
+    ]
+  },
+  {
+    "id": "SP-011",
+    "category": "Service Principals",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "エンタープライズアプリに割り当てられたユーザー/グループだけがサインインできるようにしたいです。設定すべき項目はどれですか？",
+    "choices": [
+      "プロパティの「割り当てが必要ですか？」を「はい」にする",
+      "アプリ登録のリダイレクト URI を削除する",
+      "条件付きアクセスをレポート専用にする",
+      "クライアントシークレットを削除する"
+    ],
+    "answer": 0,
+    "explanation": "「割り当てが必要 (Assignment required)」を有効にすると、割り当てられていないユーザーはトークンを取得できません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals",
+    "tags": [
+      "Assignment required"
+    ]
+  },
+  {
+    "id": "SP-012",
+    "category": "Service Principals",
+    "type": "concept",
+    "difficulty": "Hard",
+    "question": "サービスプリンシパル（ワークロード ID）を条件付きアクセスの対象にするのに必要なライセンスはどれですか？",
+    "choices": [
+      "Microsoft Entra ID P1",
+      "Microsoft Entra Workload ID Premium",
+      "Microsoft 365 E3",
+      "追加ライセンス不要"
+    ],
+    "answer": 1,
+    "explanation": "ワークロード ID 用の条件付きアクセス（場所ベースのブロック、リスクベースなど）は Workload ID Premium が必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-overview",
+    "tags": [
+      "Workload ID"
+    ]
+  },
+  {
+    "id": "SP-013",
+    "category": "Service Principals",
+    "type": "comparison",
+    "difficulty": "Hard",
+    "question": "【Application vs Service Principal】他社が提供するマルチテナントアプリを自社テナントから完全に除去したいです。実施すべき操作はどれですか？",
+    "choices": [
+      "自社テナントのサービスプリンシパル（エンタープライズアプリ）を削除する",
+      "他社テナントのアプリケーションオブジェクトを削除する",
+      "自社テナントのアプリの登録を削除する",
+      "ユーザーのパスワードをリセットする"
+    ],
+    "answer": 0,
+    "explanation": "自社テナントに存在するのはサービスプリンシパルのみです。アプリケーションオブジェクトは他社のホームテナントにあり、自社からは操作できません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals",
+    "tags": [
+      "Multi-tenant"
+    ]
+  },
+  {
+    "id": "APP-001",
+    "category": "Application Registrations",
+    "type": "concept",
+    "difficulty": "Easy",
+    "question": "Entra 管理センターでアプリを登録したとき、ホームテナントに作成されるものはどれですか？",
+    "choices": [
+      "アプリケーションオブジェクトのみ",
+      "アプリケーションオブジェクトとサービスプリンシパル",
+      "ユーザーアカウント",
+      "マネージド ID"
+    ],
+    "answer": 1,
+    "explanation": "ポータルでアプリを登録すると、アプリケーションオブジェクトとホームテナント用のサービスプリンシパルが作成されます（Graph で New-MgApplication だけを実行した場合は SP は自動作成されません）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals",
+    "tags": [
+      "App registration"
+    ]
+  },
+  {
+    "id": "APP-002",
+    "category": "Application Registrations",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "アプリの資格情報として Microsoft が推奨するのはどれですか？",
+    "choices": [
+      "クライアントシークレット",
+      "証明書（またはフェデレーション資格情報 / マネージド ID）",
+      "ユーザーのパスワード",
+      "共有キー"
+    ],
+    "answer": 1,
+    "explanation": "シークレットより証明書やワークロード ID フェデレーションが推奨されます。シークレットは漏えいリスクが高く期限管理も必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/certificate-credentials",
+    "tags": [
+      "Credentials"
+    ]
+  },
+  {
+    "id": "APP-003",
+    "category": "Application Registrations",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "Graph PowerShell で新しいアプリの登録（アプリケーションオブジェクト）を作成するコマンドはどれですか？",
+    "choices": [
+      "New-MgServicePrincipal",
+      "New-MgApplication",
+      "New-MgAppRegistration",
+      "Register-MgApplication"
+    ],
+    "answer": 1,
+    "explanation": "New-MgApplication でアプリケーションオブジェクトを作成します。テナントで使うには New-MgServicePrincipal -AppId で SP も作成します。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview",
+    "tags": [
+      "New-MgApplication"
+    ]
+  },
+  {
+    "id": "APP-004",
+    "category": "Application Registrations",
+    "type": "command",
+    "difficulty": "Medium",
+    "question": "アプリの登録にクライアントシークレットを追加するコマンドはどれですか？",
+    "choices": [
+      "Add-MgApplicationPassword",
+      "Add-MgApplicationKey",
+      "New-MgApplicationSecret",
+      "Update-MgApplication -Secret"
+    ],
+    "answer": 0,
+    "explanation": "Add-MgApplicationPassword はシークレットを生成し、値は応答時のみ表示されます。Add-MgApplicationKey は証明書キーの追加（所有証明が必要）です。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview",
+    "tags": [
+      "Add-MgApplicationPassword"
+    ]
+  },
+  {
+    "id": "APP-005",
+    "category": "Application Registrations",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "アプリ登録の「リダイレクト URI」の役割はどれですか？",
+    "choices": [
+      "認証後に Entra ID がトークン/認可コードを返送する送信先",
+      "アプリのホームページ",
+      "ログアウト時のみ使用",
+      "API のエンドポイント"
+    ],
+    "answer": 0,
+    "explanation": "リダイレクト URI は認証応答の送信先です。登録されていない URI には送信されないため、トークン窃取の防止にもなります。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+    "tags": [
+      "Redirect URI"
+    ]
+  },
+  {
+    "id": "APP-006",
+    "category": "Application Registrations",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "組織外の Entra テナントのユーザーにも利用させたい業務用 SaaS を登録します。サポートされるアカウントの種類はどれですか？",
+    "choices": [
+      "この組織ディレクトリのみ（シングルテナント）",
+      "任意の組織ディレクトリ内のアカウント（マルチテナント）",
+      "個人の Microsoft アカウントのみ",
+      "ローカルアカウントのみ"
+    ],
+    "answer": 1,
+    "explanation": "他テナントのユーザーに使わせるにはマルチテナントで登録します。個人 MSA も含めるなら「任意の組織ディレクトリと個人の Microsoft アカウント」を選びます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+    "tags": [
+      "Account types"
+    ]
+  },
+  {
+    "id": "APP-007",
+    "category": "Application Registrations",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "アプリ内で「Approver」「Viewer」などの役割に応じた認可を行うため、アプリ登録で定義するものはどれですか？",
+    "choices": [
+      "アプリロール (App roles)",
+      "リダイレクト URI",
+      "証明書",
+      "ブランド設定"
+    ],
+    "answer": 0,
+    "explanation": "アプリロールを定義し、ユーザー/グループ/アプリに割り当てると、トークンの roles クレームに含まれアプリ側で認可に使えます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps",
+    "tags": [
+      "App roles"
+    ]
+  },
+  {
+    "id": "APP-008",
+    "category": "Application Registrations",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "自作 Web API を委任スコープ付きで公開するために、アプリ登録で設定するのはどれですか？",
+    "choices": [
+      "API の公開 (Expose an API) でスコープを定義",
+      "API のアクセス許可で User.Read を追加",
+      "証明書とシークレットを追加",
+      "トークン構成で省略可能な要求を追加"
+    ],
+    "answer": 0,
+    "explanation": "「API の公開」でアプリ ID URI とスコープ（委任許可）を定義します。「API のアクセス許可」は他の API を呼ぶ側の設定です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-expose-web-apis",
+    "tags": [
+      "Expose an API"
+    ]
+  },
+  {
+    "id": "APP-009",
+    "category": "Application Registrations",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "一般ユーザーによるアプリ登録を禁止しつつ、開発者だけには許可したいです。正しい組み合わせはどれですか？",
+    "choices": [
+      "ユーザー設定「ユーザーはアプリケーションを登録できる」を「いいえ」にし、開発者に Application Developer ロールを付与",
+      "開発者に Global Administrator を付与",
+      "アプリ登録を CA でブロック",
+      "開発者をゲストにする"
+    ],
+    "answer": 0,
+    "explanation": "Application Developer ロールは「ユーザーはアプリを登録できる」が無効でもアプリ登録を許可する最小権限ロールです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/delegate-app-roles",
+    "tags": [
+      "Application Developer"
+    ]
+  },
+  {
+    "id": "APP-010",
+    "category": "Application Registrations",
+    "type": "comparison",
+    "difficulty": "Hard",
+    "question": "Application Administrator と Cloud Application Administrator の違いとして正しいものはどれですか？",
+    "choices": [
+      "Cloud Application Administrator はアプリケーションプロキシを管理できない",
+      "Application Administrator はアプリを作成できない",
+      "Cloud Application Administrator はすべてのロールを割り当てられる",
+      "違いはない"
+    ],
+    "answer": 0,
+    "explanation": "両者ともアプリ登録・エンタープライズアプリを管理できますが、アプリケーションプロキシの管理は Application Administrator のみ可能です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+    "tags": [
+      "Application Administrator"
+    ]
+  },
+  {
+    "id": "APP-011",
+    "category": "Application Registrations",
+    "type": "comparison",
+    "difficulty": "Easy",
+    "question": "【Application vs Service Principal】アプリケーションオブジェクトとサービスプリンシパルで共通する値はどれですか？",
+    "choices": [
+      "オブジェクト ID",
+      "アプリケーション (クライアント) ID = appId",
+      "作成日時",
+      "所有者"
+    ],
+    "answer": 1,
+    "explanation": "appId（クライアント ID）は両者で共通です。オブジェクト ID はそれぞれ別の値なので、コマンドの -ApplicationId と -ServicePrincipalId を取り違えないよう注意しましょう。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals",
+    "tags": [
+      "appId",
+      "ObjectId"
+    ]
+  },
+  {
+    "id": "APP-012",
+    "category": "Application Registrations",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "管理者ロールを持たないユーザーがアプリ登録を管理できる条件はどれですか？",
+    "choices": [
+      "そのアプリ登録の所有者 (Owner) である",
+      "ゲストユーザーである",
+      "ライセンスを持っている",
+      "条件付きアクセスから除外されている"
+    ],
+    "answer": 0,
+    "explanation": "アプリ登録の所有者は、ロールがなくてもそのアプリの資格情報や設定を管理できます。そのため所有者の棚卸しも重要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+    "tags": [
+      "Owner"
+    ]
+  },
+  {
+    "id": "RM-001",
+    "category": "Role Management",
+    "type": "scenario",
+    "difficulty": "Easy",
+    "question": "一般ユーザー（管理者以外）のパスワードリセットを担当するヘルプデスク担当者に付与すべき最小権限のロールはどれですか？",
+    "choices": [
+      "Global Administrator",
+      "Helpdesk Administrator",
+      "Privileged Role Administrator",
+      "Security Administrator"
+    ],
+    "answer": 1,
+    "explanation": "Helpdesk Administrator は非管理者などのパスワードリセットが可能です。Global Administrator は過剰、他の 2 つはパスワードリセットの用途ではありません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+    "tags": [
+      "Least privilege"
+    ]
+  },
+  {
+    "id": "RM-002",
+    "category": "Role Management",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "Entra ロールの割り当て管理と PIM の構成ができる、Global Administrator 以外の最小権限ロールはどれですか？",
+    "choices": [
+      "User Administrator",
+      "Privileged Role Administrator",
+      "Groups Administrator",
+      "Security Operator"
+    ],
+    "answer": 1,
+    "explanation": "Privileged Role Administrator はロール割り当てと PIM のすべての側面を管理できる強力なロールです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+    "tags": [
+      "Privileged Role Administrator"
+    ]
+  },
+  {
+    "id": "RM-003",
+    "category": "Role Management",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "条件付きアクセスポリシーの作成・管理だけを担当する管理者に付与すべき最小権限ロールはどれですか？",
+    "choices": [
+      "Conditional Access Administrator",
+      "Security Reader",
+      "Global Administrator",
+      "Application Administrator"
+    ],
+    "answer": 0,
+    "explanation": "Conditional Access Administrator は CA ポリシーの管理ができます（Security Administrator でも可能ですが、より広い権限を持ちます）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+    "tags": [
+      "Conditional Access Administrator"
+    ]
+  },
+  {
+    "id": "RM-004",
+    "category": "Role Management",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "監査担当者に、全管理設定を「読み取り専用」で閲覧させたいです。最適なロールはどれですか？",
+    "choices": [
+      "Global Reader",
+      "Global Administrator",
+      "Directory Writers",
+      "Reports Reader"
+    ],
+    "answer": 0,
+    "explanation": "Global Reader は Global Administrator が閲覧できるものを読み取り専用で閲覧できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+    "tags": [
+      "Global Reader"
+    ]
+  },
+  {
+    "id": "RM-005",
+    "category": "Role Management",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "Entra ID のカスタムロールを作成するのに必要なライセンスはどれですか？",
+    "choices": [
+      "Free",
+      "P1",
+      "P2 のみ",
+      "Microsoft 365 Business Premium のみ"
+    ],
+    "answer": 1,
+    "explanation": "カスタムロールの作成・割り当てには P1 以上が必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/custom-overview",
+    "tags": [
+      "Custom roles"
+    ]
+  },
+  {
+    "id": "RM-006",
+    "category": "Role Management",
+    "type": "concept",
+    "difficulty": "Hard",
+    "question": "ロール割り当て可能グループ (Role-assignable group) について正しいものはどれですか？",
+    "choices": [
+      "作成後にいつでもロール割り当て可能に変更できる",
+      "isAssignableToRole は作成時にのみ設定でき、後から変更できない",
+      "動的メンバーシップを使える",
+      "誰でもメンバーを変更できる"
+    ],
+    "answer": 1,
+    "explanation": "isAssignableToRole は作成時にのみ設定可能です。権限昇格を防ぐため、動的メンバーシップは使えず、メンバー管理は Privileged Role Administrator などに限定されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/groups-concept",
+    "tags": [
+      "Role-assignable group"
+    ]
+  },
+  {
+    "id": "RM-007",
+    "category": "Role Management",
+    "type": "scenario",
+    "difficulty": "Medium",
+    "question": "日本支社のユーザーだけを管理できるヘルプデスク担当者を設けたいです。使う機能はどれですか？",
+    "choices": [
+      "管理単位 (Administrative Units) でスコープを限定したロール割り当て",
+      "カスタムロールのみ",
+      "条件付きアクセスの場所条件",
+      "動的グループのみ"
+    ],
+    "answer": 0,
+    "explanation": "管理単位にユーザーを入れ、その管理単位スコープで Helpdesk Administrator 等を割り当てると、管理対象を限定できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/administrative-units",
+    "tags": [
+      "Administrative Units"
+    ]
+  },
+  {
+    "id": "RM-008",
+    "category": "Role Management",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "組み込みロールとカスタムロールを含むすべてのロール定義を取得するコマンドはどれですか？",
+    "choices": [
+      "Get-MgDirectoryRole",
+      "Get-MgRoleManagementDirectoryRoleDefinition",
+      "Get-MgRoleManagementDirectoryRoleAssignment",
+      "Get-MgDirectoryRoleTemplate"
+    ],
+    "answer": 1,
+    "explanation": "roleDefinitions は組み込み・カスタムを含むロール定義です。Get-MgDirectoryRole は有効化済みロールのみ、DirectoryRoleTemplate は旧 API の組み込みテンプレートです。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview",
+    "tags": [
+      "Role definition"
+    ]
+  },
+  {
+    "id": "RM-009",
+    "category": "Role Management",
+    "type": "command",
+    "difficulty": "Hard",
+    "question": "管理単位スコープでロールを割り当てる際、New-MgRoleManagementDirectoryRoleAssignment に指定する DirectoryScopeId の形式はどれですか？",
+    "choices": [
+      "\"/\"",
+      "\"/administrativeUnits/{AU のオブジェクト ID}\"",
+      "\"/subscriptions/{id}\"",
+      "\"tenant\""
+    ],
+    "answer": 1,
+    "explanation": "\"/\" はテナント全体。管理単位は \"/administrativeUnits/{id}\"、特定アプリは \"/{アプリのオブジェクト ID}\" です。/subscriptions は Azure RBAC のスコープです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/administrative-units",
+    "tags": [
+      "DirectoryScopeId"
+    ]
+  },
+  {
+    "id": "RM-010",
+    "category": "Role Management",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "【RBAC vs PIM】PIM を使わずに RBAC だけでロールを割り当てた場合のリスクとして正しいものはどれですか？",
+    "choices": [
+      "ロールが機能しない",
+      "割り当てが常時有効（スタンディングアクセス）となり、侵害時の影響が大きい",
+      "ライセンスが不要になる",
+      "ユーザーがサインインできなくなる"
+    ],
+    "answer": 1,
+    "explanation": "常時特権は攻撃対象領域を広げます。PIM で Eligible 化し、期限・承認・MFA で統制するのがゼロトラストの考え方です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure",
+    "tags": [
+      "RBAC",
+      "PIM"
+    ]
+  },
+  {
+    "id": "RM-011",
+    "category": "Role Management",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "Global Administrator の人数について Microsoft の推奨はどれですか？",
+    "choices": [
+      "できるだけ多く",
+      "5 人未満に抑える",
+      "ちょうど 1 人",
+      "全 IT 部門員"
+    ],
+    "answer": 1,
+    "explanation": "Microsoft は Global Administrator を 5 人未満に抑えることを推奨しています。緊急アクセス用アカウントも 2 つ以上用意します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices",
+    "tags": [
+      "Global Administrator"
+    ]
+  },
+  {
+    "id": "RM-012",
+    "category": "Role Management",
+    "type": "comparison",
+    "difficulty": "Hard",
+    "question": "他の管理者（Global Administrator を含む）の認証方法（電話番号など）をリセットできるロールはどれですか？",
+    "choices": [
+      "Authentication Administrator",
+      "Privileged Authentication Administrator",
+      "Helpdesk Administrator",
+      "User Administrator"
+    ],
+    "answer": 1,
+    "explanation": "Authentication Administrator は非管理者や一部ロールのみ対象です。管理者を含む全ユーザーの認証方法を管理できるのは Privileged Authentication Administrator です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+    "tags": [
+      "Authentication Administrator"
+    ]
+  },
+  {
+    "id": "RM-013",
+    "category": "Role Management",
+    "type": "comparison",
+    "difficulty": "Medium",
+    "question": "Microsoft Entra ロールと Azure RBAC ロールの違いとして正しいものはどれですか？",
+    "choices": [
+      "Entra ロールは Azure リソース（VM 等）を管理する",
+      "Entra ロールはユーザー/グループ/アプリなどディレクトリを管理し、Azure RBAC ロール（Owner 等）は Azure リソースを管理する",
+      "両者は同じ",
+      "Azure RBAC ロールはユーザーのパスワードをリセットする"
+    ],
+    "answer": 1,
+    "explanation": "Global Administrator は既定では Azure サブスクリプションの権限を持たず、Owner/Contributor などは Azure RBAC ロールです。",
+    "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
+    "tags": [
+      "Entra roles",
+      "Azure RBAC"
+    ]
+  },
+  {
+    "id": "RM-014",
+    "category": "Role Management",
+    "type": "scenario",
+    "difficulty": "Hard",
+    "question": "Global Administrator が、アクセス権を失った Azure サブスクリプションを管理できるようにする必要があります。最適な方法はどれですか？",
+    "choices": [
+      "Entra のプロパティで「Azure リソースのアクセス管理」を有効化し、ルートスコープの User Access Administrator に昇格する",
+      "Privileged Role Administrator を割り当てる",
+      "条件付きアクセスを無効化する",
+      "アクセスレビューを作成する"
+    ],
+    "answer": 0,
+    "explanation": "Global Administrator はアクセス昇格によりルートスコープ (/) の User Access Administrator を一時的に得られます。作業後は無効化します。",
+    "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+    "tags": [
+      "Elevate access"
+    ]
+  },
+  {
+    "id": "RM-015",
+    "category": "Role Management",
+    "type": "concept",
+    "difficulty": "Medium",
+    "question": "グループの作成・管理、命名ポリシーや有効期限などグループ設定を管理できる最小権限ロールはどれですか？",
+    "choices": [
+      "Groups Administrator",
+      "User Administrator",
+      "Global Administrator",
+      "Directory Readers"
+    ],
+    "answer": 0,
+    "explanation": "Groups Administrator はグループとグループ設定（命名・有効期限ポリシー等）を管理できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+    "tags": [
+      "Groups Administrator"
+    ]
+  },
+  {
+    "id": "RM-016",
+    "category": "Role Management",
+    "type": "comparison",
+    "difficulty": "Easy",
+    "question": "【RBAC vs PIM】次のうち PIM「だけ」が提供する機能はどれですか？",
+    "choices": [
+      "ロールの定義",
+      "ロールのアクティブ化に期限と承認を設ける",
+      "ロールの権限セット",
+      "ユーザーへのロール割り当て"
+    ],
+    "answer": 1,
+    "explanation": "ロール定義・割り当ては RBAC の基本機能。期限付きアクティブ化・承認・アクティブ化時の MFA は PIM の機能です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure",
+    "tags": [
+      "RBAC",
+      "PIM"
+    ]
+  }
+]

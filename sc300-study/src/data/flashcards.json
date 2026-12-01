@@ -1,0 +1,338 @@
+[
+  {
+    "id": "FC-001",
+    "category": "Graph Commands",
+    "front": "ユーザー一覧取得",
+    "back": "Get-MgUser",
+    "note": "-All で全ページ取得。-Filter / -Property / -ConsistencyLevel eventual を併用可能。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "FC-002",
+    "category": "Graph Commands",
+    "front": "ユーザー作成",
+    "back": "New-MgUser",
+    "note": "DisplayName / UserPrincipalName / MailNickname / AccountEnabled / PasswordProfile が必須。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "FC-003",
+    "category": "Graph Commands",
+    "front": "ユーザー更新",
+    "back": "Update-MgUser",
+    "note": "PATCH 相当。例: Update-MgUser -UserId <upn> -Department \"Sales\"",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "FC-004",
+    "category": "Graph Commands",
+    "front": "ユーザー削除",
+    "back": "Remove-MgUser",
+    "note": "削除後 30 日間は「削除済みユーザー」から復元可能（ソフト削除）。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "FC-005",
+    "category": "Graph Commands",
+    "front": "グループ一覧取得",
+    "back": "Get-MgGroup",
+    "note": "グループ種類は GroupTypes / SecurityEnabled / MailEnabled で判別。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "FC-006",
+    "category": "Graph Commands",
+    "front": "グループ作成",
+    "back": "New-MgGroup",
+    "note": "セキュリティ: MailEnabled=$false, SecurityEnabled=$true。M365: GroupTypes=\"Unified\"。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups"
+  },
+  {
+    "id": "FC-007",
+    "category": "Graph Commands",
+    "front": "グループメンバー取得 / 追加",
+    "back": "Get-MgGroupMember / New-MgGroupMember",
+    "note": "追加は -DirectoryObjectId にユーザーのオブジェクト ID。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "FC-008",
+    "category": "Graph Commands",
+    "front": "Graph に接続",
+    "back": "Connect-MgGraph",
+    "note": "対話: -Scopes（委任）。アプリ専用: -ClientId -TenantId -CertificateThumbprint。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands"
+  },
+  {
+    "id": "FC-009",
+    "category": "Graph Commands",
+    "front": "接続情報の確認",
+    "back": "Get-MgContext",
+    "note": "TenantId / Scopes / AuthType を確認。切断は Disconnect-MgGraph。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands"
+  },
+  {
+    "id": "FC-010",
+    "category": "Graph Commands",
+    "front": "コマンドに必要な権限を調べる",
+    "back": "Find-MgGraphCommand",
+    "note": "キーワードから権限を探すなら Find-MgGraphPermission。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/find-mg-graph-command"
+  },
+  {
+    "id": "FC-011",
+    "category": "Graph Commands",
+    "front": "サインインログ取得",
+    "back": "Get-MgAuditLogSignIn",
+    "note": "AuditLog.Read.All が必要。API 取得には P1 以上。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins"
+  },
+  {
+    "id": "FC-012",
+    "category": "Graph Commands",
+    "front": "監査ログ（変更履歴）取得",
+    "back": "Get-MgAuditLogDirectoryAudit",
+    "note": "「誰が何を変更したか」。サインインログとの違いに注意。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-audit-logs"
+  },
+  {
+    "id": "FC-013",
+    "category": "Graph Commands",
+    "front": "有効化済みディレクトリロール取得",
+    "back": "Get-MgDirectoryRole",
+    "note": "有効化されたロールのみ。全定義は Get-MgRoleManagementDirectoryRoleDefinition。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+  },
+  {
+    "id": "FC-014",
+    "category": "Graph Commands",
+    "front": "ロール割り当て一覧（統合 RBAC）",
+    "back": "Get-MgRoleManagementDirectoryRoleAssignment",
+    "note": "DirectoryScopeId でテナント全体 \"/\" や管理単位スコープを表現。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview"
+  },
+  {
+    "id": "FC-015",
+    "category": "Graph Commands",
+    "front": "セッション（リフレッシュトークン）無効化",
+    "back": "Revoke-MgUserSignInSession",
+    "note": "侵害対応で AccountEnabled=$false と併用。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access"
+  },
+  {
+    "id": "FC-016",
+    "category": "Graph Commands",
+    "front": "ゲスト招待",
+    "back": "New-MgInvitation",
+    "note": "権限は User.Invite.All。",
+    "reference": "https://learn.microsoft.com/en-us/entra/external-id/what-is-b2b"
+  },
+  {
+    "id": "FC-017",
+    "category": "Graph Commands",
+    "front": "条件付きアクセスポリシー取得",
+    "back": "Get-MgIdentityConditionalAccessPolicy",
+    "note": "名前付きの場所は Get-MgIdentityConditionalAccessNamedLocation。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy"
+  },
+  {
+    "id": "FC-018",
+    "category": "Service Principals",
+    "front": "Enterprise Application 取得",
+    "back": "Get-MgServicePrincipal",
+    "note": "Application = 設計図 / Service Principal = 実体",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "FC-019",
+    "category": "Application Registrations",
+    "front": "アプリの登録取得",
+    "back": "Get-MgApplication",
+    "note": "アプリの登録 = アプリケーションオブジェクト（ホームテナントに 1 つ）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "FC-020",
+    "category": "Application Registrations",
+    "front": "アプリの登録作成",
+    "back": "New-MgApplication",
+    "note": "テナントで使うには New-MgServicePrincipal -AppId で SP も作成。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "FC-021",
+    "category": "Application Registrations",
+    "front": "クライアントシークレット追加",
+    "back": "Add-MgApplicationPassword",
+    "note": "値は作成時のみ表示。推奨は証明書やフェデレーション資格情報。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/certificate-credentials"
+  },
+  {
+    "id": "FC-022",
+    "category": "Service Principals",
+    "front": "アプリケーション許可を SP に付与",
+    "back": "New-MgServicePrincipalAppRoleAssignment",
+    "note": "アプリ許可 = リソース SP のアプリロール割り当て。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+  },
+  {
+    "id": "FC-023",
+    "category": "Service Principals",
+    "front": "委任許可の同意を付与",
+    "back": "New-MgOauth2PermissionGrant",
+    "note": "consentType: AllPrincipals（管理者同意）/ Principal（個別ユーザー）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+  },
+  {
+    "id": "FC-024",
+    "category": "PIM",
+    "front": "PIM の資格のある割り当て作成",
+    "back": "New-MgRoleManagementDirectoryRoleEligibilityScheduleRequest",
+    "note": "Action = adminAssign。Eligible はアクティブ化が必要。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview"
+  },
+  {
+    "id": "FC-025",
+    "category": "PIM",
+    "front": "PIM ロールのアクティブ化",
+    "back": "New-MgRoleManagementDirectoryRoleAssignmentScheduleRequest",
+    "note": "Action = selfActivate、Justification と ScheduleInfo を指定。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview"
+  },
+  {
+    "id": "FC-026",
+    "category": "Access Reviews",
+    "front": "アクセスレビュー定義作成",
+    "back": "New-MgIdentityGovernanceAccessReviewDefinition",
+    "note": "定義 → インスタンス → 決定 (Decision) の階層。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/accessreviewsv2-overview"
+  },
+  {
+    "id": "FC-027",
+    "category": "Service Principals",
+    "front": "Application vs Service Principal",
+    "back": "Application = 設計図（グローバル・ホームテナントに 1 つ）\nService Principal = 実体（テナントごと）",
+    "note": "マルチテナント 3 テナント利用 → App 1 / SP 3。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "FC-028",
+    "category": "Permissions",
+    "front": "Delegated vs Application Permission",
+    "back": "Delegated = ユーザーの代理（アプリ権限 ∩ ユーザー権限）\nApplication = アプリ自身（ユーザーなし・管理者同意必須）",
+    "note": "デーモン/バッチは Application、対話アプリは Delegated。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+  },
+  {
+    "id": "FC-029",
+    "category": "Role Management",
+    "front": "RBAC vs PIM",
+    "back": "RBAC = 誰にどのロールを\nPIM = その割り当てを JIT・期限付き・承認付きに",
+    "note": "PIM は P2 / ID Governance が必要。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+  },
+  {
+    "id": "FC-030",
+    "category": "Access Reviews",
+    "front": "Security Group vs Microsoft 365 Group",
+    "back": "Security = リソースアクセス付与（デバイス/SP もメンバー可）\nM365 = コラボ（メールボックス・SharePoint・Teams）",
+    "note": "有効期限ポリシーは M365 グループのみ。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups"
+  },
+  {
+    "id": "FC-031",
+    "category": "Permissions",
+    "front": "Authentication vs Authorization",
+    "back": "AuthN = あなたは誰か（ID の証明）\nAuthZ = 何をしてよいか（アクセス可否）",
+    "note": "401 = 認証の問題、403 = 認可の問題。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization"
+  },
+  {
+    "id": "FC-032",
+    "category": "Permissions",
+    "front": "Get-MgUser に必要な権限",
+    "back": "User.Read.All",
+    "note": "基本情報のみなら User.ReadBasic.All。作成/更新は User.ReadWrite.All。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+  },
+  {
+    "id": "FC-033",
+    "category": "Permissions",
+    "front": "サインインログに必要な権限",
+    "back": "AuditLog.Read.All",
+    "note": "ドキュメントでは Directory.Read.All との併用が記載。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+  },
+  {
+    "id": "FC-034",
+    "category": "Permissions",
+    "front": "CA ポリシー作成に必要な権限",
+    "back": "Policy.ReadWrite.ConditionalAccess",
+    "note": "読み取りは Policy.Read.All。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy"
+  },
+  {
+    "id": "FC-035",
+    "category": "Permissions",
+    "front": "ロール割り当て作成に必要な権限",
+    "back": "RoleManagement.ReadWrite.Directory",
+    "note": "読み取りは RoleManagement.Read.Directory。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+  },
+  {
+    "id": "FC-036",
+    "category": "Conditional Access",
+    "front": "Report-only の state 値",
+    "back": "enabledForReportingButNotEnforced",
+    "note": "評価結果はサインインログに記録されるが強制しない。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only"
+  },
+  {
+    "id": "FC-037",
+    "category": "Conditional Access",
+    "front": "CA のライセンス",
+    "back": "P1（リスクベース条件は P2）",
+    "note": "セキュリティの既定値群とは併用しない設計。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+  },
+  {
+    "id": "FC-038",
+    "category": "PIM",
+    "front": "PIM アクティブ化の最大期間",
+    "back": "1〜24 時間（既定 8 時間）",
+    "note": "MFA / 理由 / チケット / 承認を要求可能。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings"
+  },
+  {
+    "id": "FC-039",
+    "category": "Access Reviews",
+    "front": "レビュー未応答時の動作",
+    "back": "No change / Remove access / Approve access / Take recommendations",
+    "note": "Auto apply results で自動反映。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review"
+  },
+  {
+    "id": "FC-040",
+    "category": "Service Principals",
+    "front": "システム割り当て vs ユーザー割り当てマネージド ID",
+    "back": "システム = リソースと同じライフサイクル（1 対 1）\nユーザー = 独立リソース（複数リソースで共有）",
+    "note": "どちらも Entra ではサービスプリンシパルとして表現。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+  },
+  {
+    "id": "FC-041",
+    "category": "Role Management",
+    "front": "管理単位 (Administrative Unit)",
+    "back": "ロールのスコープを部門・地域などのサブセットに限定",
+    "note": "DirectoryScopeId = \"/administrativeUnits/{id}\"",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/administrative-units"
+  },
+  {
+    "id": "FC-042",
+    "category": "Role Management",
+    "front": "Role-assignable group",
+    "back": "isAssignableToRole は作成時のみ設定可能",
+    "note": "動的メンバーシップ不可。P1 以上。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/groups-concept"
+  }
+]
