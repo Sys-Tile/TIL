@@ -1,0 +1,240 @@
+[
+  {
+    "id": "CA-001",
+    "category": "Conditional Access",
+    "question": "条件付きアクセス (Conditional Access) を利用するための最低ライセンスはどれですか？",
+    "choices": {
+      "A": "Microsoft Entra ID Free",
+      "B": "Microsoft Entra ID P1",
+      "C": "Microsoft Entra ID P2 のみ",
+      "D": "Microsoft Defender for Office 365"
+    },
+    "correctAnswer": "B: Microsoft Entra ID P1",
+    "explanation": "条件付きアクセスは P1 から利用できます。ただしサインインリスク/ユーザーリスク条件（ID Protection）は P2 が必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+  },
+  {
+    "id": "CA-002",
+    "category": "Conditional Access",
+    "question": "条件付きアクセスの基本的な考え方として正しいものはどれですか？",
+    "choices": {
+      "A": "シグナル（If）を評価し、判定（Then）として許可・ブロック・追加要件を適用する",
+      "B": "すべてのアクセスを常にブロックする",
+      "C": "パスワードのみで制御する",
+      "D": "オンプレミスのファイアウォール規則"
+    },
+    "correctAnswer": "A: シグナル（If）を評価し、判定（Then）として許可・ブロック・追加要件を適用する",
+    "explanation": "CA は「ユーザー/グループ・場所・デバイス・アプリ・リスクなどのシグナル」→「ブロック/許可（MFA・準拠デバイス等を要求）」という If-Then のポリシーエンジンです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+  },
+  {
+    "id": "CA-003",
+    "category": "Conditional Access",
+    "question": "新しい CA ポリシーの影響を、実際に適用せずに評価したい場合に使う状態はどれですか？",
+    "choices": {
+      "A": "オン",
+      "B": "オフ",
+      "C": "レポート専用 (Report-only)",
+      "D": "監査モード"
+    },
+    "correctAnswer": "C: レポート専用 (Report-only)",
+    "explanation": "Report-only はポリシーを評価してサインインログに結果を記録しますが強制しません。Graph では state = enabledForReportingButNotEnforced です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only"
+  },
+  {
+    "id": "CA-004",
+    "category": "Conditional Access",
+    "question": "特定ユーザーが特定の条件でサインインした場合にどの CA ポリシーが適用されるかを事前に確認するツールはどれですか？",
+    "choices": {
+      "A": "What If ツール",
+      "B": "サインインログ",
+      "C": "アクセスレビュー",
+      "D": "Secure Score"
+    },
+    "correctAnswer": "A: What If ツール",
+    "explanation": "What If ツールは仮想的なサインイン条件を指定して、適用される/されないポリシーを確認できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/what-if-tool"
+  },
+  {
+    "id": "CA-005",
+    "category": "Conditional Access",
+    "question": "全ユーザーに MFA を要求する CA ポリシーを作成します。ロックアウトを防ぐためのベストプラクティスはどれですか？",
+    "choices": {
+      "A": "全管理者を除外する",
+      "B": "緊急アクセス用 (Break-glass) アカウントを除外する",
+      "C": "ゲストを除外する",
+      "D": "ポリシーを常に Report-only のままにする"
+    },
+    "correctAnswer": "B: 緊急アクセス用 (Break-glass) アカウントを除外する",
+    "explanation": "CA の設定ミスによるテナントロックアウトに備え、緊急アクセスアカウントを除外し、その使用を監視します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access"
+  },
+  {
+    "id": "CA-006",
+    "category": "Conditional Access",
+    "question": "レガシー認証（基本認証）をブロックしたいです。CA ポリシーで構成すべき条件はどれですか？",
+    "choices": {
+      "A": "条件「クライアントアプリ」で Exchange ActiveSync クライアントとその他のクライアントを選択しブロック",
+      "B": "条件「場所」で日本以外をブロック",
+      "C": "条件「デバイスプラットフォーム」で Windows をブロック",
+      "D": "許可で MFA を要求"
+    },
+    "correctAnswer": "A: 条件「クライアントアプリ」で Exchange ActiveSync クライアントとその他のクライアントを選択しブロック",
+    "explanation": "レガシー認証は MFA を実行できないため、クライアントアプリ条件の「Exchange ActiveSync」と「その他のクライアント」を対象にブロックします。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication"
+  },
+  {
+    "id": "CA-007",
+    "category": "Conditional Access",
+    "question": "本社の IP アドレス範囲を「信頼できる場所」として定義する機能はどれですか？",
+    "choices": {
+      "A": "名前付きの場所 (Named locations)",
+      "B": "管理単位",
+      "C": "動的グループ",
+      "D": "認証コンテキスト"
+    },
+    "correctAnswer": "A: 名前付きの場所 (Named locations)",
+    "explanation": "名前付きの場所では IP 範囲や国/地域を定義し、信頼済みとしてマークできます。CA の「場所」条件で使用します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-assignment-network"
+  },
+  {
+    "id": "CA-008",
+    "category": "Conditional Access",
+    "question": "「8 時間ごとに再認証を求める」制御はどれに分類されますか？",
+    "choices": {
+      "A": "許可コントロール",
+      "B": "セッションコントロール（サインインの頻度）",
+      "C": "割り当て条件",
+      "D": "ID Protection ポリシー"
+    },
+    "correctAnswer": "B: セッションコントロール（サインインの頻度）",
+    "explanation": "サインインの頻度・永続的なブラウザーセッション・アプリによる制限などはセッションコントロールです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-session"
+  },
+  {
+    "id": "CA-009",
+    "category": "Conditional Access",
+    "question": "次のうち「許可 (Grant) コントロール」に該当するものはどれですか？",
+    "choices": {
+      "A": "多要素認証を要求する",
+      "B": "サインインの頻度",
+      "C": "永続的なブラウザーセッション",
+      "D": "アプリによって適用される制限"
+    },
+    "correctAnswer": "A: 多要素認証を要求する",
+    "explanation": "許可コントロール: ブロック、MFA、認証強度、準拠デバイス、Hybrid 参加デバイス、承認済みクライアントアプリ、アプリ保護ポリシー、パスワード変更、利用規約など。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant"
+  },
+  {
+    "id": "CA-010",
+    "category": "Conditional Access",
+    "question": "「サインインリスクが高い場合に MFA を要求」する CA ポリシーに必要なライセンスはどれですか？",
+    "choices": {
+      "A": "Free",
+      "B": "P1",
+      "C": "P2（Microsoft Entra ID Protection）",
+      "D": "Microsoft 365 Apps"
+    },
+    "correctAnswer": "C: P2（Microsoft Entra ID Protection）",
+    "explanation": "サインインリスク/ユーザーリスクの条件は ID Protection の機能で P2 が必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-policies"
+  },
+  {
+    "id": "CA-011",
+    "category": "Conditional Access",
+    "question": "小規模組織でセキュリティの既定値群を使っていますが、場所ごとに細かいアクセス制御をしたくなりました。正しい対応はどれですか？",
+    "choices": {
+      "A": "セキュリティの既定値群と CA を併用する",
+      "B": "セキュリティの既定値群を無効化し、同等以上の CA ポリシーを構成する",
+      "C": "PIM を有効化する",
+      "D": "アクセスレビューを作成する"
+    },
+    "correctAnswer": "B: セキュリティの既定値群を無効化し、同等以上の CA ポリシーを構成する",
+    "explanation": "セキュリティの既定値群は細かい制御ができず、CA ポリシーとは併用しない設計です。CA に移行する場合は既定値群を無効化し、MFA 等の保護を CA で再現します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults"
+  },
+  {
+    "id": "CA-012",
+    "category": "Conditional Access",
+    "question": "管理者ロールのサインインにはフィッシング耐性のある MFA（FIDO2 など）のみを許可したいです。CA で使う許可コントロールはどれですか？",
+    "choices": {
+      "A": "多要素認証を要求する",
+      "B": "認証強度 (Authentication strength) を要求する",
+      "C": "準拠デバイスを要求する",
+      "D": "利用規約を要求する"
+    },
+    "correctAnswer": "B: 認証強度 (Authentication strength) を要求する",
+    "explanation": "認証強度では「フィッシング耐性のある MFA」など許可する認証方法の組み合わせを指定できます。通常の「MFA を要求」では SMS 等も許可されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths"
+  },
+  {
+    "id": "CA-013",
+    "category": "Conditional Access",
+    "question": "テナントの条件付きアクセスポリシー一覧を取得する Graph PowerShell コマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgIdentityConditionalAccessPolicy",
+      "B": "Get-MgPolicyConditionalAccess",
+      "C": "Get-MgConditionalAccess",
+      "D": "Get-MgPolicyAuthorizationPolicy"
+    },
+    "correctAnswer": "A: Get-MgIdentityConditionalAccessPolicy",
+    "explanation": "CA ポリシーは /identity/conditionalAccess/policies で Get-MgIdentityConditionalAccessPolicy です。名前付きの場所は Get-MgIdentityConditionalAccessNamedLocation。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy"
+  },
+  {
+    "id": "CA-014",
+    "category": "Conditional Access",
+    "question": "Graph で CA ポリシーを「レポート専用」で作成する際の state の値はどれですか？",
+    "choices": {
+      "A": "reportOnly",
+      "B": "enabledForReportingButNotEnforced",
+      "C": "auditMode",
+      "D": "disabled"
+    },
+    "correctAnswer": "B: enabledForReportingButNotEnforced",
+    "explanation": "conditionalAccessPolicy の state は enabled / disabled / enabledForReportingButNotEnforced の 3 つです。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy"
+  },
+  {
+    "id": "CA-015",
+    "category": "Conditional Access",
+    "question": "【Authentication vs Authorization】条件付きアクセスポリシーが適用されるタイミングとして正しいものはどれですか？",
+    "choices": {
+      "A": "第一要素の認証が完了した後",
+      "B": "パスワード入力より前",
+      "C": "トークンの有効期限切れ後のみ",
+      "D": "管理者がログを確認したとき"
+    },
+    "correctAnswer": "A: 第一要素の認証が完了した後",
+    "explanation": "CA は第一要素の認証完了後に評価されます。そのため CA は「認証済みの主体にアクセスを許可するか」を判断する認可寄りの仕組みであり、DoS 対策のような最前線の防御ではありません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+  },
+  {
+    "id": "CA-016",
+    "category": "Conditional Access",
+    "question": "あるサインインに複数の CA ポリシーが該当した場合の動作はどれですか？",
+    "choices": {
+      "A": "最も新しいポリシーだけ適用",
+      "B": "該当するすべてのポリシーが適用され、ブロックが 1 つでもあればブロックが優先",
+      "C": "最も緩いポリシーが優先",
+      "D": "優先度番号の小さいものだけ適用"
+    },
+    "correctAnswer": "B: 該当するすべてのポリシーが適用され、ブロックが 1 つでもあればブロックが優先",
+    "explanation": "該当ポリシーはすべて評価され、すべての要件を満たす必要があります。ブロックは常に優先されます。CA に優先順位の概念はありません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+  },
+  {
+    "id": "CA-017",
+    "category": "Conditional Access",
+    "question": "許可コントロールで「MFA」と「準拠デバイス」を選び「選択したコントロールのいずれかが必要」とした場合の動作はどれですか？",
+    "choices": {
+      "A": "両方を満たす必要がある",
+      "B": "どちらか一方を満たせばアクセス許可",
+      "C": "常にブロック",
+      "D": "MFA のみ評価される"
+    },
+    "correctAnswer": "B: どちらか一方を満たせばアクセス許可",
+    "explanation": "「すべて必要 (AND)」と「いずれか 1 つ (OR)」を選択できます。OR の場合は準拠デバイスであれば MFA なしで許可されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant"
+  }
+]

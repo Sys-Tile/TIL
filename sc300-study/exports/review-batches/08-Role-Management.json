@@ -1,0 +1,226 @@
+[
+  {
+    "id": "RM-001",
+    "category": "Role Management",
+    "question": "一般ユーザー（管理者以外）のパスワードリセットを担当するヘルプデスク担当者に付与すべき最小権限のロールはどれですか？",
+    "choices": {
+      "A": "Global Administrator",
+      "B": "Helpdesk Administrator",
+      "C": "Privileged Role Administrator",
+      "D": "Security Administrator"
+    },
+    "correctAnswer": "B: Helpdesk Administrator",
+    "explanation": "Helpdesk Administrator は非管理者などのパスワードリセットが可能です。Global Administrator は過剰、他の 2 つはパスワードリセットの用途ではありません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+  },
+  {
+    "id": "RM-002",
+    "category": "Role Management",
+    "question": "Entra ロールの割り当て管理と PIM の構成ができる、Global Administrator 以外の最小権限ロールはどれですか？",
+    "choices": {
+      "A": "User Administrator",
+      "B": "Privileged Role Administrator",
+      "C": "Groups Administrator",
+      "D": "Security Operator"
+    },
+    "correctAnswer": "B: Privileged Role Administrator",
+    "explanation": "Privileged Role Administrator はロール割り当てと PIM のすべての側面を管理できる強力なロールです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+  },
+  {
+    "id": "RM-003",
+    "category": "Role Management",
+    "question": "条件付きアクセスポリシーの作成・管理だけを担当する管理者に付与すべき最小権限ロールはどれですか？",
+    "choices": {
+      "A": "Conditional Access Administrator",
+      "B": "Security Reader",
+      "C": "Global Administrator",
+      "D": "Application Administrator"
+    },
+    "correctAnswer": "A: Conditional Access Administrator",
+    "explanation": "Conditional Access Administrator は CA ポリシーの管理ができます（Security Administrator でも可能ですが、より広い権限を持ちます）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+  },
+  {
+    "id": "RM-004",
+    "category": "Role Management",
+    "question": "監査担当者に、全管理設定を「読み取り専用」で閲覧させたいです。最適なロールはどれですか？",
+    "choices": {
+      "A": "Global Reader",
+      "B": "Global Administrator",
+      "C": "Directory Writers",
+      "D": "Reports Reader"
+    },
+    "correctAnswer": "A: Global Reader",
+    "explanation": "Global Reader は Global Administrator が閲覧できるものを読み取り専用で閲覧できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+  },
+  {
+    "id": "RM-005",
+    "category": "Role Management",
+    "question": "Entra ID のカスタムロールを作成するのに必要なライセンスはどれですか？",
+    "choices": {
+      "A": "Free",
+      "B": "P1",
+      "C": "P2 のみ",
+      "D": "Microsoft 365 Business Premium のみ"
+    },
+    "correctAnswer": "B: P1",
+    "explanation": "カスタムロールの作成・割り当てには P1 以上が必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/custom-overview"
+  },
+  {
+    "id": "RM-006",
+    "category": "Role Management",
+    "question": "ロール割り当て可能グループ (Role-assignable group) について正しいものはどれですか？",
+    "choices": {
+      "A": "作成後にいつでもロール割り当て可能に変更できる",
+      "B": "isAssignableToRole は作成時にのみ設定でき、後から変更できない",
+      "C": "動的メンバーシップを使える",
+      "D": "誰でもメンバーを変更できる"
+    },
+    "correctAnswer": "B: isAssignableToRole は作成時にのみ設定でき、後から変更できない",
+    "explanation": "isAssignableToRole は作成時にのみ設定可能です。権限昇格を防ぐため、動的メンバーシップは使えず、メンバー管理は Privileged Role Administrator などに限定されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/groups-concept"
+  },
+  {
+    "id": "RM-007",
+    "category": "Role Management",
+    "question": "日本支社のユーザーだけを管理できるヘルプデスク担当者を設けたいです。使う機能はどれですか？",
+    "choices": {
+      "A": "管理単位 (Administrative Units) でスコープを限定したロール割り当て",
+      "B": "カスタムロールのみ",
+      "C": "条件付きアクセスの場所条件",
+      "D": "動的グループのみ"
+    },
+    "correctAnswer": "A: 管理単位 (Administrative Units) でスコープを限定したロール割り当て",
+    "explanation": "管理単位にユーザーを入れ、その管理単位スコープで Helpdesk Administrator 等を割り当てると、管理対象を限定できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/administrative-units"
+  },
+  {
+    "id": "RM-008",
+    "category": "Role Management",
+    "question": "組み込みロールとカスタムロールを含むすべてのロール定義を取得するコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgDirectoryRole",
+      "B": "Get-MgRoleManagementDirectoryRoleDefinition",
+      "C": "Get-MgRoleManagementDirectoryRoleAssignment",
+      "D": "Get-MgDirectoryRoleTemplate"
+    },
+    "correctAnswer": "B: Get-MgRoleManagementDirectoryRoleDefinition",
+    "explanation": "roleDefinitions は組み込み・カスタムを含むロール定義です。Get-MgDirectoryRole は有効化済みロールのみ、DirectoryRoleTemplate は旧 API の組み込みテンプレートです。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview"
+  },
+  {
+    "id": "RM-009",
+    "category": "Role Management",
+    "question": "管理単位スコープでロールを割り当てる際、New-MgRoleManagementDirectoryRoleAssignment に指定する DirectoryScopeId の形式はどれですか？",
+    "choices": {
+      "A": "\"/\"",
+      "B": "\"/administrativeUnits/{AU のオブジェクト ID}\"",
+      "C": "\"/subscriptions/{id}\"",
+      "D": "\"tenant\""
+    },
+    "correctAnswer": "B: \"/administrativeUnits/{AU のオブジェクト ID}\"",
+    "explanation": "\"/\" はテナント全体。管理単位は \"/administrativeUnits/{id}\"、特定アプリは \"/{アプリのオブジェクト ID}\" です。/subscriptions は Azure RBAC のスコープです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/administrative-units"
+  },
+  {
+    "id": "RM-010",
+    "category": "Role Management",
+    "question": "【RBAC vs PIM】PIM を使わずに RBAC だけでロールを割り当てた場合のリスクとして正しいものはどれですか？",
+    "choices": {
+      "A": "ロールが機能しない",
+      "B": "割り当てが常時有効（スタンディングアクセス）となり、侵害時の影響が大きい",
+      "C": "ライセンスが不要になる",
+      "D": "ユーザーがサインインできなくなる"
+    },
+    "correctAnswer": "B: 割り当てが常時有効（スタンディングアクセス）となり、侵害時の影響が大きい",
+    "explanation": "常時特権は攻撃対象領域を広げます。PIM で Eligible 化し、期限・承認・MFA で統制するのがゼロトラストの考え方です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+  },
+  {
+    "id": "RM-011",
+    "category": "Role Management",
+    "question": "Global Administrator の人数について Microsoft の推奨はどれですか？",
+    "choices": {
+      "A": "できるだけ多く",
+      "B": "5 人未満に抑える",
+      "C": "ちょうど 1 人",
+      "D": "全 IT 部門員"
+    },
+    "correctAnswer": "B: 5 人未満に抑える",
+    "explanation": "Microsoft は Global Administrator を 5 人未満に抑えることを推奨しています。緊急アクセス用アカウントも 2 つ以上用意します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices"
+  },
+  {
+    "id": "RM-012",
+    "category": "Role Management",
+    "question": "他の管理者（Global Administrator を含む）の認証方法（電話番号など）をリセットできるロールはどれですか？",
+    "choices": {
+      "A": "Authentication Administrator",
+      "B": "Privileged Authentication Administrator",
+      "C": "Helpdesk Administrator",
+      "D": "User Administrator"
+    },
+    "correctAnswer": "B: Privileged Authentication Administrator",
+    "explanation": "Authentication Administrator は非管理者や一部ロールのみ対象です。管理者を含む全ユーザーの認証方法を管理できるのは Privileged Authentication Administrator です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+  },
+  {
+    "id": "RM-013",
+    "category": "Role Management",
+    "question": "Microsoft Entra ロールと Azure RBAC ロールの違いとして正しいものはどれですか？",
+    "choices": {
+      "A": "Entra ロールは Azure リソース（VM 等）を管理する",
+      "B": "Entra ロールはユーザー/グループ/アプリなどディレクトリを管理し、Azure RBAC ロール（Owner 等）は Azure リソースを管理する",
+      "C": "両者は同じ",
+      "D": "Azure RBAC ロールはユーザーのパスワードをリセットする"
+    },
+    "correctAnswer": "B: Entra ロールはユーザー/グループ/アプリなどディレクトリを管理し、Azure RBAC ロール（Owner 等）は Azure リソースを管理する",
+    "explanation": "Global Administrator は既定では Azure サブスクリプションの権限を持たず、Owner/Contributor などは Azure RBAC ロールです。",
+    "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles"
+  },
+  {
+    "id": "RM-014",
+    "category": "Role Management",
+    "question": "Global Administrator が、アクセス権を失った Azure サブスクリプションを管理できるようにする必要があります。最適な方法はどれですか？",
+    "choices": {
+      "A": "Entra のプロパティで「Azure リソースのアクセス管理」を有効化し、ルートスコープの User Access Administrator に昇格する",
+      "B": "Privileged Role Administrator を割り当てる",
+      "C": "条件付きアクセスを無効化する",
+      "D": "アクセスレビューを作成する"
+    },
+    "correctAnswer": "A: Entra のプロパティで「Azure リソースのアクセス管理」を有効化し、ルートスコープの User Access Administrator に昇格する",
+    "explanation": "Global Administrator はアクセス昇格によりルートスコープ (/) の User Access Administrator を一時的に得られます。作業後は無効化します。",
+    "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin"
+  },
+  {
+    "id": "RM-015",
+    "category": "Role Management",
+    "question": "グループの作成・管理、命名ポリシーや有効期限などグループ設定を管理できる最小権限ロールはどれですか？",
+    "choices": {
+      "A": "Groups Administrator",
+      "B": "User Administrator",
+      "C": "Global Administrator",
+      "D": "Directory Readers"
+    },
+    "correctAnswer": "A: Groups Administrator",
+    "explanation": "Groups Administrator はグループとグループ設定（命名・有効期限ポリシー等）を管理できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+  },
+  {
+    "id": "RM-016",
+    "category": "Role Management",
+    "question": "【RBAC vs PIM】次のうち PIM「だけ」が提供する機能はどれですか？",
+    "choices": {
+      "A": "ロールの定義",
+      "B": "ロールのアクティブ化に期限と承認を設ける",
+      "C": "ロールの権限セット",
+      "D": "ユーザーへのロール割り当て"
+    },
+    "correctAnswer": "B: ロールのアクティブ化に期限と承認を設ける",
+    "explanation": "ロール定義・割り当ては RBAC の基本機能。期限付きアクティブ化・承認・アクティブ化時の MFA は PIM の機能です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+  }
+]

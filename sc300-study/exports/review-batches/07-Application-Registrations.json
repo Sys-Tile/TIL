@@ -1,0 +1,170 @@
+[
+  {
+    "id": "APP-001",
+    "category": "Application Registrations",
+    "question": "Entra 管理センターでアプリを登録したとき、ホームテナントに作成されるものはどれですか？",
+    "choices": {
+      "A": "アプリケーションオブジェクトのみ",
+      "B": "アプリケーションオブジェクトとサービスプリンシパル",
+      "C": "ユーザーアカウント",
+      "D": "マネージド ID"
+    },
+    "correctAnswer": "B: アプリケーションオブジェクトとサービスプリンシパル",
+    "explanation": "ポータルでアプリを登録すると、アプリケーションオブジェクトとホームテナント用のサービスプリンシパルが作成されます（Graph で New-MgApplication だけを実行した場合は SP は自動作成されません）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "APP-002",
+    "category": "Application Registrations",
+    "question": "アプリの資格情報として Microsoft が推奨するのはどれですか？",
+    "choices": {
+      "A": "クライアントシークレット",
+      "B": "証明書（またはフェデレーション資格情報 / マネージド ID）",
+      "C": "ユーザーのパスワード",
+      "D": "共有キー"
+    },
+    "correctAnswer": "B: 証明書（またはフェデレーション資格情報 / マネージド ID）",
+    "explanation": "シークレットより証明書やワークロード ID フェデレーションが推奨されます。シークレットは漏えいリスクが高く期限管理も必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/certificate-credentials"
+  },
+  {
+    "id": "APP-003",
+    "category": "Application Registrations",
+    "question": "Graph PowerShell で新しいアプリの登録（アプリケーションオブジェクト）を作成するコマンドはどれですか？",
+    "choices": {
+      "A": "New-MgServicePrincipal",
+      "B": "New-MgApplication",
+      "C": "New-MgAppRegistration",
+      "D": "Register-MgApplication"
+    },
+    "correctAnswer": "B: New-MgApplication",
+    "explanation": "New-MgApplication でアプリケーションオブジェクトを作成します。テナントで使うには New-MgServicePrincipal -AppId で SP も作成します。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "APP-004",
+    "category": "Application Registrations",
+    "question": "アプリの登録にクライアントシークレットを追加するコマンドはどれですか？",
+    "choices": {
+      "A": "Add-MgApplicationPassword",
+      "B": "Add-MgApplicationKey",
+      "C": "New-MgApplicationSecret",
+      "D": "Update-MgApplication -Secret"
+    },
+    "correctAnswer": "A: Add-MgApplicationPassword",
+    "explanation": "Add-MgApplicationPassword はシークレットを生成し、値は応答時のみ表示されます。Add-MgApplicationKey は証明書キーの追加（所有証明が必要）です。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "APP-005",
+    "category": "Application Registrations",
+    "question": "アプリ登録の「リダイレクト URI」の役割はどれですか？",
+    "choices": {
+      "A": "認証後に Entra ID がトークン/認可コードを返送する送信先",
+      "B": "アプリのホームページ",
+      "C": "ログアウト時のみ使用",
+      "D": "API のエンドポイント"
+    },
+    "correctAnswer": "A: 認証後に Entra ID がトークン/認可コードを返送する送信先",
+    "explanation": "リダイレクト URI は認証応答の送信先です。登録されていない URI には送信されないため、トークン窃取の防止にもなります。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+  },
+  {
+    "id": "APP-006",
+    "category": "Application Registrations",
+    "question": "組織外の Entra テナントのユーザーにも利用させたい業務用 SaaS を登録します。サポートされるアカウントの種類はどれですか？",
+    "choices": {
+      "A": "この組織ディレクトリのみ（シングルテナント）",
+      "B": "任意の組織ディレクトリ内のアカウント（マルチテナント）",
+      "C": "個人の Microsoft アカウントのみ",
+      "D": "ローカルアカウントのみ"
+    },
+    "correctAnswer": "B: 任意の組織ディレクトリ内のアカウント（マルチテナント）",
+    "explanation": "他テナントのユーザーに使わせるにはマルチテナントで登録します。個人 MSA も含めるなら「任意の組織ディレクトリと個人の Microsoft アカウント」を選びます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+  },
+  {
+    "id": "APP-007",
+    "category": "Application Registrations",
+    "question": "アプリ内で「Approver」「Viewer」などの役割に応じた認可を行うため、アプリ登録で定義するものはどれですか？",
+    "choices": {
+      "A": "アプリロール (App roles)",
+      "B": "リダイレクト URI",
+      "C": "証明書",
+      "D": "ブランド設定"
+    },
+    "correctAnswer": "A: アプリロール (App roles)",
+    "explanation": "アプリロールを定義し、ユーザー/グループ/アプリに割り当てると、トークンの roles クレームに含まれアプリ側で認可に使えます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps"
+  },
+  {
+    "id": "APP-008",
+    "category": "Application Registrations",
+    "question": "自作 Web API を委任スコープ付きで公開するために、アプリ登録で設定するのはどれですか？",
+    "choices": {
+      "A": "API の公開 (Expose an API) でスコープを定義",
+      "B": "API のアクセス許可で User.Read を追加",
+      "C": "証明書とシークレットを追加",
+      "D": "トークン構成で省略可能な要求を追加"
+    },
+    "correctAnswer": "A: API の公開 (Expose an API) でスコープを定義",
+    "explanation": "「API の公開」でアプリ ID URI とスコープ（委任許可）を定義します。「API のアクセス許可」は他の API を呼ぶ側の設定です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-expose-web-apis"
+  },
+  {
+    "id": "APP-009",
+    "category": "Application Registrations",
+    "question": "一般ユーザーによるアプリ登録を禁止しつつ、開発者だけには許可したいです。正しい組み合わせはどれですか？",
+    "choices": {
+      "A": "ユーザー設定「ユーザーはアプリケーションを登録できる」を「いいえ」にし、開発者に Application Developer ロールを付与",
+      "B": "開発者に Global Administrator を付与",
+      "C": "アプリ登録を CA でブロック",
+      "D": "開発者をゲストにする"
+    },
+    "correctAnswer": "A: ユーザー設定「ユーザーはアプリケーションを登録できる」を「いいえ」にし、開発者に Application Developer ロールを付与",
+    "explanation": "Application Developer ロールは「ユーザーはアプリを登録できる」が無効でもアプリ登録を許可する最小権限ロールです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/delegate-app-roles"
+  },
+  {
+    "id": "APP-010",
+    "category": "Application Registrations",
+    "question": "Application Administrator と Cloud Application Administrator の違いとして正しいものはどれですか？",
+    "choices": {
+      "A": "Cloud Application Administrator はアプリケーションプロキシを管理できない",
+      "B": "Application Administrator はアプリを作成できない",
+      "C": "Cloud Application Administrator はすべてのロールを割り当てられる",
+      "D": "違いはない"
+    },
+    "correctAnswer": "A: Cloud Application Administrator はアプリケーションプロキシを管理できない",
+    "explanation": "両者ともアプリ登録・エンタープライズアプリを管理できますが、アプリケーションプロキシの管理は Application Administrator のみ可能です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+  },
+  {
+    "id": "APP-011",
+    "category": "Application Registrations",
+    "question": "【Application vs Service Principal】アプリケーションオブジェクトとサービスプリンシパルで共通する値はどれですか？",
+    "choices": {
+      "A": "オブジェクト ID",
+      "B": "アプリケーション (クライアント) ID = appId",
+      "C": "作成日時",
+      "D": "所有者"
+    },
+    "correctAnswer": "B: アプリケーション (クライアント) ID = appId",
+    "explanation": "appId（クライアント ID）は両者で共通です。オブジェクト ID はそれぞれ別の値なので、コマンドの -ApplicationId と -ServicePrincipalId を取り違えないよう注意しましょう。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "APP-012",
+    "category": "Application Registrations",
+    "question": "管理者ロールを持たないユーザーがアプリ登録を管理できる条件はどれですか？",
+    "choices": {
+      "A": "そのアプリ登録の所有者 (Owner) である",
+      "B": "ゲストユーザーである",
+      "C": "ライセンスを持っている",
+      "D": "条件付きアクセスから除外されている"
+    },
+    "correctAnswer": "A: そのアプリ登録の所有者 (Owner) である",
+    "explanation": "アプリ登録の所有者は、ロールがなくてもそのアプリの資格情報や設定を管理できます。そのため所有者の棚卸しも重要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+  }
+]

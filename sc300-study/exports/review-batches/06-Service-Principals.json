@@ -1,0 +1,184 @@
+[
+  {
+    "id": "SP-001",
+    "category": "Service Principals",
+    "question": "【Application vs Service Principal】正しい説明はどれですか？",
+    "choices": {
+      "A": "Application はテナントごとの実体、Service Principal はグローバルな定義",
+      "B": "Application はアプリのグローバルな定義（設計図）、Service Principal は各テナントでの実体（インスタンス）",
+      "C": "両者は同じオブジェクト",
+      "D": "Service Principal はユーザーアカウントの一種"
+    },
+    "correctAnswer": "B: Application はアプリのグローバルな定義（設計図）、Service Principal は各テナントでの実体（インスタンス）",
+    "explanation": "アプリケーションオブジェクトはホームテナントに 1 つだけ存在する「設計図」。サービスプリンシパルはアプリを使う各テナントに作られる「実体」で、アクセス許可やポリシーの適用対象です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "SP-002",
+    "category": "Service Principals",
+    "question": "【Application vs Service Principal】マルチテナントアプリをホームテナントを含む 3 テナントで使用しています。オブジェクトの数はどれですか？",
+    "choices": {
+      "A": "アプリケーションオブジェクト 3、サービスプリンシパル 1",
+      "B": "アプリケーションオブジェクト 1、サービスプリンシパル 3",
+      "C": "どちらも 3",
+      "D": "どちらも 1"
+    },
+    "correctAnswer": "B: アプリケーションオブジェクト 1、サービスプリンシパル 3",
+    "explanation": "アプリケーションオブジェクトはホームテナントに 1 つ、サービスプリンシパルは使用する各テナントに 1 つずつ作られます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "SP-003",
+    "category": "Service Principals",
+    "question": "【Application vs Service Principal】Entra 管理センターの「エンタープライズ アプリケーション」に表示されるのはどれですか？",
+    "choices": {
+      "A": "アプリケーションオブジェクト",
+      "B": "サービスプリンシパル",
+      "C": "ユーザー",
+      "D": "管理単位"
+    },
+    "correctAnswer": "B: サービスプリンシパル",
+    "explanation": "エンタープライズアプリケーション = サービスプリンシパル。ギャラリーアプリやマネージド ID もここに現れます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "SP-004",
+    "category": "Service Principals",
+    "question": "【Application vs Service Principal】ユーザー割り当て・SSO 設定・条件付きアクセスの対象となるのはどちらですか？",
+    "choices": {
+      "A": "アプリケーションオブジェクト",
+      "B": "サービスプリンシパル（エンタープライズアプリ）",
+      "C": "アプリのマニフェスト",
+      "D": "リダイレクト URI"
+    },
+    "correctAnswer": "B: サービスプリンシパル（エンタープライズアプリ）",
+    "explanation": "テナント内でのアクセス制御（ユーザー/グループ割り当て、SSO、プロビジョニング）はテナントローカルの実体であるサービスプリンシパルに対して行います。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "SP-005",
+    "category": "Service Principals",
+    "question": "システム割り当てマネージド ID の特徴として正しいものはどれですか？",
+    "choices": {
+      "A": "複数の Azure リソースで共有できる",
+      "B": "Azure リソースと同じライフサイクルで、リソース削除時に自動削除される",
+      "C": "手動でシークレットをローテーションする必要がある",
+      "D": "ユーザーアカウントとして作成される"
+    },
+    "correctAnswer": "B: Azure リソースと同じライフサイクルで、リソース削除時に自動削除される",
+    "explanation": "システム割り当ては特定リソースに 1 対 1 で紐づき、リソース削除で削除されます。資格情報は Azure が自動管理します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+  },
+  {
+    "id": "SP-006",
+    "category": "Service Principals",
+    "question": "複数の VM で同じ ID を共有し、VM を作り直しても権限設定を維持したいです。最適なのはどれですか？",
+    "choices": {
+      "A": "システム割り当てマネージド ID",
+      "B": "ユーザー割り当てマネージド ID",
+      "C": "クライアントシークレット付きアプリ登録",
+      "D": "ゲストユーザー"
+    },
+    "correctAnswer": "B: ユーザー割り当てマネージド ID",
+    "explanation": "ユーザー割り当てマネージド ID は独立した Azure リソースで、複数リソースに割り当てられ、ライフサイクルも独立しています。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+  },
+  {
+    "id": "SP-007",
+    "category": "Service Principals",
+    "question": "マネージド ID は Microsoft Entra ID 上でどのオブジェクトとして表されますか？",
+    "choices": {
+      "A": "ユーザー",
+      "B": "サービスプリンシパル",
+      "C": "アプリケーションオブジェクト（アプリの登録）",
+      "D": "デバイス"
+    },
+    "correctAnswer": "B: サービスプリンシパル",
+    "explanation": "マネージド ID は特殊なサービスプリンシパルとして表され、エンタープライズアプリケーション（種類: マネージド ID）で確認できます。アプリの登録は作成されません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+  },
+  {
+    "id": "SP-008",
+    "category": "Service Principals",
+    "question": "appId（クライアント ID）を指定して特定のサービスプリンシパルを取得するコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgServicePrincipal -Filter \"appId eq '<appId>'\"",
+      "B": "Get-MgApplication -AppId <appId>",
+      "C": "Get-MgUser -Filter \"appId eq '<appId>'\"",
+      "D": "Get-MgDirectoryRole -AppId <appId>"
+    },
+    "correctAnswer": "A: Get-MgServicePrincipal -Filter \"appId eq '<appId>'\"",
+    "explanation": "サービスプリンシパルは appId でフィルターできます。-ServicePrincipalId にはオブジェクト ID を指定します。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "SP-009",
+    "category": "Service Principals",
+    "question": "サービスプリンシパルに Microsoft Graph の「アプリケーションのアクセス許可」(例: User.Read.All) を付与するコマンドはどれですか？",
+    "choices": {
+      "A": "New-MgOauth2PermissionGrant",
+      "B": "New-MgServicePrincipalAppRoleAssignment",
+      "C": "Update-MgApplication -RequiredResourceAccess",
+      "D": "New-MgRoleManagementDirectoryRoleAssignment"
+    },
+    "correctAnswer": "B: New-MgServicePrincipalAppRoleAssignment",
+    "explanation": "アプリケーション許可は「リソース（Graph）の SP が公開するアプリロール」の割り当て (appRoleAssignment) です。Oauth2PermissionGrant は委任許可の同意です。RequiredResourceAccess は要求の宣言で、同意・付与にはなりません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+  },
+  {
+    "id": "SP-010",
+    "category": "Service Principals",
+    "question": "委任されたアクセス許可に対する管理者の同意を Graph PowerShell で付与するコマンドはどれですか？",
+    "choices": {
+      "A": "New-MgOauth2PermissionGrant",
+      "B": "New-MgServicePrincipalAppRoleAssignment",
+      "C": "Add-MgApplicationPassword",
+      "D": "New-MgInvitation"
+    },
+    "correctAnswer": "A: New-MgOauth2PermissionGrant",
+    "explanation": "委任許可の同意は oAuth2PermissionGrant（clientId・consentType・resourceId・scope）として保存されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+  },
+  {
+    "id": "SP-011",
+    "category": "Service Principals",
+    "question": "エンタープライズアプリに割り当てられたユーザー/グループだけがサインインできるようにしたいです。設定すべき項目はどれですか？",
+    "choices": {
+      "A": "プロパティの「割り当てが必要ですか？」を「はい」にする",
+      "B": "アプリ登録のリダイレクト URI を削除する",
+      "C": "条件付きアクセスをレポート専用にする",
+      "D": "クライアントシークレットを削除する"
+    },
+    "correctAnswer": "A: プロパティの「割り当てが必要ですか？」を「はい」にする",
+    "explanation": "「割り当てが必要 (Assignment required)」を有効にすると、割り当てられていないユーザーはトークンを取得できません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "SP-012",
+    "category": "Service Principals",
+    "question": "サービスプリンシパル（ワークロード ID）を条件付きアクセスの対象にするのに必要なライセンスはどれですか？",
+    "choices": {
+      "A": "Microsoft Entra ID P1",
+      "B": "Microsoft Entra Workload ID Premium",
+      "C": "Microsoft 365 E3",
+      "D": "追加ライセンス不要"
+    },
+    "correctAnswer": "B: Microsoft Entra Workload ID Premium",
+    "explanation": "ワークロード ID 用の条件付きアクセス（場所ベースのブロック、リスクベースなど）は Workload ID Premium が必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-overview"
+  },
+  {
+    "id": "SP-013",
+    "category": "Service Principals",
+    "question": "【Application vs Service Principal】他社が提供するマルチテナントアプリを自社テナントから完全に除去したいです。実施すべき操作はどれですか？",
+    "choices": {
+      "A": "自社テナントのサービスプリンシパル（エンタープライズアプリ）を削除する",
+      "B": "他社テナントのアプリケーションオブジェクトを削除する",
+      "C": "自社テナントのアプリの登録を削除する",
+      "D": "ユーザーのパスワードをリセットする"
+    },
+    "correctAnswer": "A: 自社テナントのサービスプリンシパル（エンタープライズアプリ）を削除する",
+    "explanation": "自社テナントに存在するのはサービスプリンシパルのみです。アプリケーションオブジェクトは他社のホームテナントにあり、自社からは操作できません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  }
+]

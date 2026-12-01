@@ -1,0 +1,212 @@
+[
+  {
+    "id": "PIM-001",
+    "category": "PIM",
+    "question": "Privileged Identity Management (PIM) の主な目的はどれですか？",
+    "choices": {
+      "A": "ユーザーのパスワードを定期変更する",
+      "B": "特権ロールを Just-In-Time・期限付き・承認付きで提供し常時特権を減らす",
+      "C": "デバイスを Intune に登録する",
+      "D": "ゲストユーザーを招待する"
+    },
+    "correctAnswer": "B: 特権ロールを Just-In-Time・期限付き・承認付きで提供し常時特権を減らす",
+    "explanation": "PIM は特権アクセスを「必要なときだけ」「期限付き」で付与し、承認・MFA・理由入力・通知・監査で統制します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+  },
+  {
+    "id": "PIM-002",
+    "category": "PIM",
+    "question": "PIM を利用するために必要なライセンスはどれですか？",
+    "choices": {
+      "A": "Microsoft Entra ID Free",
+      "B": "Microsoft Entra ID P1",
+      "C": "Microsoft Entra ID P2 または Microsoft Entra ID Governance",
+      "D": "Microsoft 365 Business Basic"
+    },
+    "correctAnswer": "C: Microsoft Entra ID P2 または Microsoft Entra ID Governance",
+    "explanation": "PIM は Entra ID P2（または Entra ID Governance）の機能です。P1 では使えない点が頻出です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/licensing"
+  },
+  {
+    "id": "PIM-003",
+    "category": "PIM",
+    "question": "【RBAC vs PIM】両者の関係として正しい説明はどれですか？",
+    "choices": {
+      "A": "PIM は RBAC を置き換えるため RBAC は不要",
+      "B": "RBAC は「誰に何のロールを与えるか」、PIM はそのロール割り当てを JIT・期限付き・承認付きで管理する仕組み",
+      "C": "RBAC は Azure 専用、PIM は Entra 専用",
+      "D": "両者は同じ機能の別名"
+    },
+    "correctAnswer": "B: RBAC は「誰に何のロールを与えるか」、PIM はそのロール割り当てを JIT・期限付き・承認付きで管理する仕組み",
+    "explanation": "PIM は RBAC の上に乗る「割り当ての統制」機能です。ロールの定義・権限は RBAC、割り当てのライフサイクル管理が PIM です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+  },
+  {
+    "id": "PIM-004",
+    "category": "PIM",
+    "question": "【RBAC vs PIM】PIM における「資格のある (Eligible)」割り当てと「アクティブ (Active)」割り当ての違いはどれですか？",
+    "choices": {
+      "A": "Eligible はロールを即座に常時使える",
+      "B": "Eligible は使用前にアクティブ化が必要、Active はアクティブ化不要で常に権限を持つ",
+      "C": "Active は承認が必要",
+      "D": "違いはない"
+    },
+    "correctAnswer": "B: Eligible は使用前にアクティブ化が必要、Active はアクティブ化不要で常に権限を持つ",
+    "explanation": "Eligible のユーザーは必要時にアクティブ化（MFA・理由・承認などの要件を満たす）して一時的に権限を得ます。Active は割り当て期間中ずっと権限を持ちます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+  },
+  {
+    "id": "PIM-005",
+    "category": "PIM",
+    "question": "PIM のロール設定で「アクティブ化時の要件」として構成できるものはどれですか？",
+    "choices": {
+      "A": "Azure MFA の要求・理由の入力・承認の要求",
+      "B": "ユーザーのパスワードリセット",
+      "C": "デバイスのワイプ",
+      "D": "ライセンスの自動付与"
+    },
+    "correctAnswer": "A: Azure MFA の要求・理由の入力・承認の要求",
+    "explanation": "アクティブ化時に MFA（または CA 認証コンテキスト）、理由の入力、チケット情報、承認を要求できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings"
+  },
+  {
+    "id": "PIM-006",
+    "category": "PIM",
+    "question": "PIM でロールのアクティブ化の最大期間として設定可能な範囲はどれですか？",
+    "choices": {
+      "A": "15 分〜1 時間",
+      "B": "1〜24 時間",
+      "C": "1〜7 日",
+      "D": "無制限"
+    },
+    "correctAnswer": "B: 1〜24 時間",
+    "explanation": "アクティブ化の最大期間は 1〜24 時間で設定でき、既定値は 8 時間です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings"
+  },
+  {
+    "id": "PIM-007",
+    "category": "PIM",
+    "question": "Microsoft Entra ロールの PIM 設定（ロール設定）を変更できる最小権限のロールはどれですか？",
+    "choices": {
+      "A": "User Administrator",
+      "B": "Privileged Role Administrator",
+      "C": "Security Reader",
+      "D": "Helpdesk Administrator"
+    },
+    "correctAnswer": "B: Privileged Role Administrator",
+    "explanation": "Entra ロールの割り当てと PIM の構成は Privileged Role Administrator（または Global Administrator）が行えます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+  },
+  {
+    "id": "PIM-008",
+    "category": "PIM",
+    "question": "Graph PowerShell で、ユーザーに Entra ロールの「資格のある割り当て」を作成するコマンドはどれですか？",
+    "choices": {
+      "A": "New-MgRoleManagementDirectoryRoleAssignment",
+      "B": "New-MgRoleManagementDirectoryRoleEligibilityScheduleRequest",
+      "C": "New-MgDirectoryRoleMemberByRef",
+      "D": "New-MgRoleManagementDirectoryRoleAssignmentScheduleRequest -Action selfActivate"
+    },
+    "correctAnswer": "B: New-MgRoleManagementDirectoryRoleEligibilityScheduleRequest",
+    "explanation": "PIM の Eligible 割り当ては roleEligibilityScheduleRequests（Action: adminAssign）で作成します。RoleAssignment は Active（常時）割り当てです。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview"
+  },
+  {
+    "id": "PIM-009",
+    "category": "PIM",
+    "question": "資格のあるユーザーが自分のロールを Graph PowerShell でアクティブ化するコマンドはどれですか？",
+    "choices": {
+      "A": "New-MgRoleManagementDirectoryRoleAssignmentScheduleRequest（Action = selfActivate）",
+      "B": "New-MgRoleManagementDirectoryRoleEligibilityScheduleRequest（Action = adminAssign）",
+      "C": "Update-MgDirectoryRole",
+      "D": "Enable-MgDirectoryRole"
+    },
+    "correctAnswer": "A: New-MgRoleManagementDirectoryRoleAssignmentScheduleRequest（Action = selfActivate）",
+    "explanation": "アクティブ化は roleAssignmentScheduleRequests に Action = selfActivate、Justification、ScheduleInfo を指定して送信します。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview"
+  },
+  {
+    "id": "PIM-010",
+    "category": "PIM",
+    "question": "PIM for Groups で実現できることはどれですか？",
+    "choices": {
+      "A": "グループのメンバーシップ・所有権を JIT で付与する",
+      "B": "グループのメールボックスを作成する",
+      "C": "グループの有効期限を設定する",
+      "D": "動的メンバーシップルールを作成する"
+    },
+    "correctAnswer": "A: グループのメンバーシップ・所有権を JIT で付与する",
+    "explanation": "PIM for Groups はグループのメンバー/所有者を Eligible にし、必要時にアクティブ化できます。ロール割り当て可能グループと組み合わせると複数ロールをまとめて JIT 化できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/concept-pim-for-groups"
+  },
+  {
+    "id": "PIM-011",
+    "category": "PIM",
+    "question": "監査要件で「Global Administrator を常時割り当てしない。使用時は別の管理者の承認を必須とする」と決まりました。最適な構成はどれですか？",
+    "choices": {
+      "A": "Global Administrator を Active 割り当てし CA で MFA を要求",
+      "B": "PIM で Eligible 割り当てとし、アクティブ化に承認を要求",
+      "C": "カスタムロールを作成",
+      "D": "管理単位にユーザーを配置"
+    },
+    "correctAnswer": "B: PIM で Eligible 割り当てとし、アクティブ化に承認を要求",
+    "explanation": "常時特権をなくし承認を必須にするのは PIM の Eligible 割り当て＋承認設定です。CA の MFA だけでは常時特権が残ります。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings"
+  },
+  {
+    "id": "PIM-012",
+    "category": "PIM",
+    "question": "PIM のセキュリティアラートとして実際に検出されるものはどれですか？",
+    "choices": {
+      "A": "グローバル管理者が多すぎる",
+      "B": "ユーザーのパスワードが短い",
+      "C": "デバイスが非準拠",
+      "D": "メールボックス容量超過"
+    },
+    "correctAnswer": "A: グローバル管理者が多すぎる",
+    "explanation": "PIM は「グローバル管理者が多すぎる」「PIM の外部でロールが割り当てられている」「ロールのアクティブ化に MFA が不要」などのアラートを出します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts"
+  },
+  {
+    "id": "PIM-013",
+    "category": "PIM",
+    "question": "四半期ごとに、Entra ロールの Eligible 割り当てがまだ必要かを各管理者の上長に確認させたいです。何を使いますか？",
+    "choices": {
+      "A": "Microsoft Entra ロールのアクセスレビュー（PIM/Identity Governance）",
+      "B": "条件付きアクセスの What If",
+      "C": "エンタイトルメント管理の接続済み組織",
+      "D": "動的グループ"
+    },
+    "correctAnswer": "A: Microsoft Entra ロールのアクセスレビュー（PIM/Identity Governance）",
+    "explanation": "PIM 対象ロール（Entra ロール/Azure リソースロール）にアクセスレビューを作成し、定期的に割り当ての継続可否を確認できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview"
+  },
+  {
+    "id": "PIM-014",
+    "category": "PIM",
+    "question": "PIM で管理できる対象の組み合わせとして正しいものはどれですか？",
+    "choices": {
+      "A": "Microsoft Entra ロール、Azure リソースロール、グループ（PIM for Groups）",
+      "B": "Intune ポリシーのみ",
+      "C": "Exchange のメールフロールールのみ",
+      "D": "オンプレミス AD のみ"
+    },
+    "correctAnswer": "A: Microsoft Entra ロール、Azure リソースロール、グループ（PIM for Groups）",
+    "explanation": "PIM は Entra ロール、Azure リソース（サブスクリプション等）のロール、グループのメンバーシップ/所有権を対象にします。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+  },
+  {
+    "id": "PIM-015",
+    "category": "PIM",
+    "question": "PIM の「資格のある割り当て」の一覧を取得する Graph PowerShell コマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgRoleManagementDirectoryRoleEligibilitySchedule",
+      "B": "Get-MgDirectoryRole",
+      "C": "Get-MgRoleManagementDirectoryRoleDefinition",
+      "D": "Get-MgUserMemberOf"
+    },
+    "correctAnswer": "A: Get-MgRoleManagementDirectoryRoleEligibilitySchedule",
+    "explanation": "roleEligibilitySchedules が Eligible 割り当てを表します。現在アクティブな割り当てのインスタンスは roleAssignmentScheduleInstances です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview"
+  }
+]

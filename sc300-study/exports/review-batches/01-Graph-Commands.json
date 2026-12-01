@@ -1,0 +1,352 @@
+[
+  {
+    "id": "GC-001",
+    "category": "Graph Commands",
+    "question": "ユーザー一覧を取得する Microsoft Graph PowerShell コマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgUser",
+      "B": "Get-MgGroup",
+      "C": "Get-MgApplication",
+      "D": "Get-MgDirectoryRole"
+    },
+    "correctAnswer": "A: Get-MgUser",
+    "explanation": "Get-MgUser は /users エンドポイントに対応し、ユーザーを取得します。Get-MgGroup はグループ、Get-MgApplication はアプリ登録、Get-MgDirectoryRole は有効化済みディレクトリロールを返します。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "GC-002",
+    "category": "Graph Commands",
+    "question": "新しいユーザーを作成するコマンドはどれですか？",
+    "choices": {
+      "A": "Add-MgUser",
+      "B": "Update-MgUser",
+      "C": "New-MgUser",
+      "D": "Set-MgUser"
+    },
+    "correctAnswer": "C: New-MgUser",
+    "explanation": "Graph PowerShell SDK の作成系は New-Mg* 動詞です。New-MgUser では DisplayName / UserPrincipalName / MailNickname / AccountEnabled / PasswordProfile の指定が必要です。Add-MgUser や Set-MgUser は存在しません。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "GC-003",
+    "category": "Graph Commands",
+    "question": "既存ユーザーの部署 (Department) 属性を変更するコマンドはどれですか？",
+    "choices": {
+      "A": "New-MgUser",
+      "B": "Update-MgUser",
+      "C": "Set-MgUserProperty",
+      "D": "Edit-MgUser"
+    },
+    "correctAnswer": "B: Update-MgUser",
+    "explanation": "更新 (PATCH) は Update-Mg* 動詞です。例: Update-MgUser -UserId user@contoso.com -Department \"Sales\"。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "GC-004",
+    "category": "Graph Commands",
+    "question": "ユーザーを削除するコマンドはどれですか？",
+    "choices": {
+      "A": "Remove-MgUser",
+      "B": "Delete-MgUser",
+      "C": "Disable-MgUser",
+      "D": "Clear-MgUser"
+    },
+    "correctAnswer": "A: Remove-MgUser",
+    "explanation": "削除 (DELETE) は Remove-Mg* 動詞です。削除されたユーザーは「削除済みユーザー」に移り、30 日以内であれば復元できます（ソフト削除）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/users-restore"
+  },
+  {
+    "id": "GC-005",
+    "category": "Graph Commands",
+    "question": "テナント内のグループ一覧を取得するコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgUserMemberOf",
+      "B": "Get-MgGroup",
+      "C": "Get-MgTeam",
+      "D": "Get-MgDirectoryObject"
+    },
+    "correctAnswer": "B: Get-MgGroup",
+    "explanation": "Get-MgGroup は /groups に対応します。Get-MgUserMemberOf は「特定ユーザーが所属するグループ」を返すので用途が異なります。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "GC-006",
+    "category": "Graph Commands",
+    "question": "メール無効のセキュリティグループを作成するとき、正しいパラメーターの組み合わせはどれですか？",
+    "choices": {
+      "A": "New-MgGroup -MailEnabled:$true -SecurityEnabled:$false -GroupTypes \"Unified\"",
+      "B": "New-MgGroup -MailEnabled:$false -SecurityEnabled:$true -MailNickname \"sg-sales\"",
+      "C": "New-MgUser -SecurityEnabled:$true",
+      "D": "New-MgGroup -GroupTypes \"Security\""
+    },
+    "correctAnswer": "B: New-MgGroup -MailEnabled:$false -SecurityEnabled:$true -MailNickname \"sg-sales\"",
+    "explanation": "セキュリティグループは MailEnabled=$false / SecurityEnabled=$true。MailNickname は必須です。GroupTypes \"Unified\" を指定すると Microsoft 365 グループになります。\"Security\" という GroupTypes 値はありません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups"
+  },
+  {
+    "id": "GC-007",
+    "category": "Graph Commands",
+    "question": "Microsoft Graph PowerShell でテナントに接続し、User.Read.All スコープを要求するコマンドはどれですか？",
+    "choices": {
+      "A": "Connect-AzureAD",
+      "B": "Connect-MgGraph -Scopes \"User.Read.All\"",
+      "C": "Login-MgGraph -Permission User.Read.All",
+      "D": "Connect-MsolService"
+    },
+    "correctAnswer": "B: Connect-MgGraph -Scopes \"User.Read.All\"",
+    "explanation": "Connect-MgGraph -Scopes で委任されたアクセス許可を要求します。Connect-AzureAD / Connect-MsolService は廃止された旧モジュールです。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands"
+  },
+  {
+    "id": "GC-008",
+    "category": "Graph Commands",
+    "question": "現在のセッションの接続先テナント・認証種別・付与済みスコープを確認するコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgOrganization",
+      "B": "Get-MgContext",
+      "C": "Get-MgProfile",
+      "D": "Get-MgSession"
+    },
+    "correctAnswer": "B: Get-MgContext",
+    "explanation": "Get-MgContext は TenantId / ClientId / Scopes / AuthType などの接続情報を返します。Get-MgOrganization はテナントの組織情報で、接続状態ではありません。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands"
+  },
+  {
+    "id": "GC-009",
+    "category": "Graph Commands",
+    "question": "Entra 管理センターの「アプリの登録」に表示されるオブジェクトを取得するコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgServicePrincipal",
+      "B": "Get-MgApplication",
+      "C": "Get-MgEnterpriseApplication",
+      "D": "Get-MgOauth2PermissionGrant"
+    },
+    "correctAnswer": "B: Get-MgApplication",
+    "explanation": "「アプリの登録」= アプリケーションオブジェクト = Get-MgApplication。「エンタープライズアプリケーション」はサービスプリンシパルで Get-MgServicePrincipal です。Get-MgEnterpriseApplication は存在しません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "GC-010",
+    "category": "Graph Commands",
+    "question": "Enterprise Application（エンタープライズアプリケーション）を取得するコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgApplication",
+      "B": "Get-MgServicePrincipal",
+      "C": "Get-MgDirectoryRole",
+      "D": "Get-MgDevice"
+    },
+    "correctAnswer": "B: Get-MgServicePrincipal",
+    "explanation": "エンタープライズアプリケーションの実体はサービスプリンシパルです。Application = 設計図、Service Principal = テナント内の実体、と覚えましょう。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+  },
+  {
+    "id": "GC-011",
+    "category": "Graph Commands",
+    "question": "あなたは Entra 管理者です。ユーザーのサインインログを確認する必要があります。利用するコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgApplication",
+      "B": "Get-MgServicePrincipal",
+      "C": "Get-MgAuditLogSignIn",
+      "D": "Get-MgGroup"
+    },
+    "correctAnswer": "C: Get-MgAuditLogSignIn",
+    "explanation": "サインインログは /auditLogs/signIns で、Get-MgAuditLogSignIn で取得します。AuditLog.Read.All 権限が必要で、API でのサインインログ取得には Entra ID P1 以上のライセンスが必要です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins"
+  },
+  {
+    "id": "GC-012",
+    "category": "Graph Commands",
+    "question": "誰がいつロールの割り当てを変更したか（ディレクトリの変更履歴）を調べる必要があります。最適なコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgAuditLogSignIn",
+      "B": "Get-MgAuditLogDirectoryAudit",
+      "C": "Get-MgRiskDetection",
+      "D": "Get-MgReportAuthenticationMethodUserRegistrationDetail"
+    },
+    "correctAnswer": "B: Get-MgAuditLogDirectoryAudit",
+    "explanation": "変更操作の履歴は監査ログ (directoryAudits) です。サインインログは「誰がサインインしたか」であり、変更履歴ではありません。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-audit-logs"
+  },
+  {
+    "id": "GC-013",
+    "category": "Graph Commands",
+    "question": "Get-MgDirectoryRole の説明として正しいものはどれですか？",
+    "choices": {
+      "A": "すべての組み込みロール定義を返す",
+      "B": "テナントで有効化（アクティブ化）されたディレクトリロールのみを返す",
+      "C": "PIM の資格のある割り当てを返す",
+      "D": "カスタムロールのみを返す"
+    },
+    "correctAnswer": "B: テナントで有効化（アクティブ化）されたディレクトリロールのみを返す",
+    "explanation": "/directoryRoles は「テナントで有効化されたロール」だけを返す旧来の API です。すべてのロール定義を見るには Get-MgRoleManagementDirectoryRoleDefinition（統合 RBAC API）を使います。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+  },
+  {
+    "id": "GC-014",
+    "category": "Graph Commands",
+    "question": "統合 RBAC API (roleManagement/directory) で、ディレクトリロールの割り当て一覧を取得するコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgDirectoryRoleMember",
+      "B": "Get-MgRoleManagementDirectoryRoleAssignment",
+      "C": "Get-MgRoleManagementDirectoryRoleDefinition",
+      "D": "Get-MgUserAppRoleAssignment"
+    },
+    "correctAnswer": "B: Get-MgRoleManagementDirectoryRoleAssignment",
+    "explanation": "roleAssignments は principalId・roleDefinitionId・directoryScopeId を持ち、管理単位スコープの割り当ても表現できます。RoleDefinition はロールの定義、UserAppRoleAssignment はアプリロールの割り当てです。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview"
+  },
+  {
+    "id": "GC-015",
+    "category": "Graph Commands",
+    "question": "特定グループのメンバー一覧を取得するコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgGroupMember",
+      "B": "Get-MgUserMemberOf",
+      "C": "Get-MgGroupOwner",
+      "D": "Get-MgGroup -ExpandProperty owners"
+    },
+    "correctAnswer": "A: Get-MgGroupMember",
+    "explanation": "Get-MgGroupMember -GroupId <id> でメンバーを取得します。Get-MgGroupOwner は所有者、Get-MgUserMemberOf は逆方向（ユーザー→所属グループ）です。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "GC-016",
+    "category": "Graph Commands",
+    "question": "既存のグループにユーザーをメンバーとして追加するコマンドはどれですか？",
+    "choices": {
+      "A": "Update-MgGroup -Members",
+      "B": "New-MgGroupMember -GroupId <gid> -DirectoryObjectId <uid>",
+      "C": "New-MgGroup -Member <uid>",
+      "D": "Set-MgGroupOwner"
+    },
+    "correctAnswer": "B: New-MgGroupMember -GroupId <gid> -DirectoryObjectId <uid>",
+    "explanation": "メンバー追加は New-MgGroupMember で、-DirectoryObjectId に追加するユーザー等のオブジェクト ID を指定します。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "GC-017",
+    "category": "Graph Commands",
+    "question": "Get-MgUser を実行するために必要な Graph 権限を調べたいです。使うべきコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgContext",
+      "B": "Find-MgGraphCommand -Command Get-MgUser",
+      "C": "Get-Help Get-MgUser -Permissions",
+      "D": "Test-MgPermission"
+    },
+    "correctAnswer": "B: Find-MgGraphCommand -Command Get-MgUser",
+    "explanation": "Find-MgGraphCommand はコマンドと API の対応および必要な Permissions を表示します。キーワードで権限を検索する場合は Find-MgGraphPermission を使います。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/find-mg-graph-command"
+  },
+  {
+    "id": "GC-018",
+    "category": "Graph Commands",
+    "question": "Microsoft Graph PowerShell SDK v2 で beta エンドポイントのユーザー情報を取得する正しい方法はどれですか？",
+    "choices": {
+      "A": "Select-MgProfile -Name beta の後に Get-MgUser",
+      "B": "Microsoft.Graph.Beta モジュールの Get-MgBetaUser を使う",
+      "C": "Get-MgUser -ApiVersion beta",
+      "D": "Connect-MgGraph -Beta"
+    },
+    "correctAnswer": "B: Microsoft.Graph.Beta モジュールの Get-MgBetaUser を使う",
+    "explanation": "SDK v2 では Select-MgProfile が廃止され、v1.0 は Microsoft.Graph、beta は Microsoft.Graph.Beta モジュール（コマンドは *-MgBeta*）に分離されました。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/upgrade-to-v2"
+  },
+  {
+    "id": "GC-019",
+    "category": "Graph Commands",
+    "question": "無人のスクリプト（ユーザー操作なし）から証明書を使ってアプリ専用認証で接続する正しいコマンドはどれですか？",
+    "choices": {
+      "A": "Connect-MgGraph -Scopes \"User.Read.All\" -UseDeviceCode",
+      "B": "Connect-MgGraph -ClientId <appId> -TenantId <tenantId> -CertificateThumbprint <thumbprint>",
+      "C": "Connect-MgGraph -Credential (Get-Credential)",
+      "D": "Connect-MgGraph -Identity -Scopes \".default\""
+    },
+    "correctAnswer": "B: Connect-MgGraph -ClientId <appId> -TenantId <tenantId> -CertificateThumbprint <thumbprint>",
+    "explanation": "アプリ専用認証は ClientId + TenantId + 証明書（またはクライアントシークレット資格情報）で接続します。この場合 -Scopes は使わず、アプリに事前付与されたアプリケーション許可が使われます。-Identity はマネージド ID 用でスコープ指定は不要です。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands"
+  },
+  {
+    "id": "GC-020",
+    "category": "Graph Commands",
+    "question": "ユーザーにライセンスを割り当てようとしたところエラーになりました。Set-MgUserLicense を成功させるためにユーザーに事前設定が必要な属性はどれですか？",
+    "choices": {
+      "A": "Department",
+      "B": "UsageLocation",
+      "C": "JobTitle",
+      "D": "EmployeeId"
+    },
+    "correctAnswer": "B: UsageLocation",
+    "explanation": "サービスの提供可否は国/地域で異なるため、直接ライセンス割り当てには UsageLocation が必要です。Set-MgUserLicense は -AddLicenses と -RemoveLicenses を（空配列でも）両方指定します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign"
+  },
+  {
+    "id": "GC-021",
+    "category": "Graph Commands",
+    "question": "テナントが購入しているライセンス (SKU) と消費数を確認するコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgUserLicenseDetail",
+      "B": "Get-MgSubscribedSku",
+      "C": "Get-MgOrganization",
+      "D": "Get-MgDomain"
+    },
+    "correctAnswer": "B: Get-MgSubscribedSku",
+    "explanation": "Get-MgSubscribedSku は SkuPartNumber / ConsumedUnits / PrepaidUnits を返します。Get-MgUserLicenseDetail は特定ユーザーのライセンスです。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  {
+    "id": "GC-022",
+    "category": "Graph Commands",
+    "question": "退職者のアカウントが侵害された疑いがあります。発行済みのリフレッシュトークンとセッションを無効化するコマンドはどれですか？",
+    "choices": {
+      "A": "Update-MgUser -AccountEnabled:$false",
+      "B": "Revoke-MgUserSignInSession",
+      "C": "Remove-MgUserAuthenticationMethod",
+      "D": "Reset-MgUserPassword"
+    },
+    "correctAnswer": "B: Revoke-MgUserSignInSession",
+    "explanation": "Revoke-MgUserSignInSession は signInSessionsValidFromDateTime を更新し、リフレッシュトークン等を無効化します。アカウント無効化と併用するのが実務的です。既に発行済みのアクセストークンは有効期限まで使える点に注意してください。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access"
+  },
+  {
+    "id": "GC-023",
+    "category": "Graph Commands",
+    "question": "外部パートナーをゲスト (B2B) として招待するコマンドはどれですか？",
+    "choices": {
+      "A": "New-MgUser -UserType Guest",
+      "B": "New-MgInvitation",
+      "C": "Add-MgGuestUser",
+      "D": "New-MgExternalUser"
+    },
+    "correctAnswer": "B: New-MgInvitation",
+    "explanation": "B2B 招待は /invitations で New-MgInvitation -InvitedUserEmailAddress -InviteRedirectUrl を使います。必要な権限は User.Invite.All です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/external-id/what-is-b2b"
+  },
+  {
+    "id": "GC-024",
+    "category": "Graph Commands",
+    "question": "Get-MgUser -Filter \"endsWith(mail,'@contoso.com')\" がエラーになりました。追加すべきパラメーターはどれですか？",
+    "choices": {
+      "A": "-All",
+      "B": "-ConsistencyLevel eventual -CountVariable c",
+      "C": "-Top 999",
+      "D": "-Property mail"
+    },
+    "correctAnswer": "B: -ConsistencyLevel eventual -CountVariable c",
+    "explanation": "endsWith などの高度なクエリには ConsistencyLevel: eventual ヘッダーと $count が必要です。PowerShell では -ConsistencyLevel eventual と -CountVariable を指定します。",
+    "reference": "https://learn.microsoft.com/en-us/graph/aad-advanced-queries"
+  },
+  {
+    "id": "GC-025",
+    "category": "Graph Commands",
+    "question": "Get-MgUser でテナント内の「全」ユーザーを取得するのに必要なパラメーターはどれですか？",
+    "choices": {
+      "A": "-All",
+      "B": "-Everything",
+      "C": "-Recurse",
+      "D": "-NoPaging"
+    },
+    "correctAnswer": "A: -All",
+    "explanation": "Graph はページングで結果を返すため、既定では 1 ページ分しか返りません。-All を付けると SDK が全ページを自動で取得します。",
+    "reference": "https://learn.microsoft.com/en-us/graph/paging"
+  }
+]

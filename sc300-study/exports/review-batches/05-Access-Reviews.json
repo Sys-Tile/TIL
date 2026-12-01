@@ -1,0 +1,212 @@
+[
+  {
+    "id": "AR-001",
+    "category": "Access Reviews",
+    "question": "アクセスレビューの目的として正しいものはどれですか？",
+    "choices": {
+      "A": "グループメンバーシップ・アプリへのアクセス・ロール割り当てが引き続き必要かを定期的に確認する",
+      "B": "パスワードの強度を確認する",
+      "C": "デバイスのコンプライアンスを確認する",
+      "D": "メールの監査を行う"
+    },
+    "correctAnswer": "A: グループメンバーシップ・アプリへのアクセス・ロール割り当てが引き続き必要かを定期的に確認する",
+    "explanation": "アクセスレビューは不要なアクセスの蓄積（権限のクリープ）を防ぐためのガバナンス機能です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview"
+  },
+  {
+    "id": "AR-002",
+    "category": "Access Reviews",
+    "question": "アクセスレビューの利用に必要なライセンスはどれですか？",
+    "choices": {
+      "A": "Free",
+      "B": "P1",
+      "C": "P2 または Microsoft Entra ID Governance",
+      "D": "Microsoft 365 E3 のみ"
+    },
+    "correctAnswer": "C: P2 または Microsoft Entra ID Governance",
+    "explanation": "アクセスレビューは Entra ID P2 / ID Governance の機能です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/licensing"
+  },
+  {
+    "id": "AR-003",
+    "category": "Access Reviews",
+    "question": "アクセスレビューのレビュー担当者として選択「できない」ものはどれですか？",
+    "choices": {
+      "A": "グループ所有者",
+      "B": "選択したユーザーまたはグループ",
+      "C": "ユーザーのマネージャー",
+      "D": "Microsoft サポート担当者"
+    },
+    "correctAnswer": "D: Microsoft サポート担当者",
+    "explanation": "レビュー担当者はグループ所有者、指定ユーザー、マネージャー、ユーザー自身（セルフレビュー）などから選べます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review"
+  },
+  {
+    "id": "AR-004",
+    "category": "Access Reviews",
+    "question": "「レビュー担当者が応答しない場合」の設定として選べるものはどれですか？",
+    "choices": {
+      "A": "変更なし・アクセスの削除・アクセスの承認・推奨事項を適用",
+      "B": "ユーザーの削除",
+      "C": "テナントのロック",
+      "D": "ライセンスの削除"
+    },
+    "correctAnswer": "A: 変更なし・アクセスの削除・アクセスの承認・推奨事項を適用",
+    "explanation": "未応答時の動作は No change / Remove access / Approve access / Take recommendations から選びます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review"
+  },
+  {
+    "id": "AR-005",
+    "category": "Access Reviews",
+    "question": "レビュー完了後、拒否されたユーザーを自動的にグループから削除したいです。有効にする設定はどれですか？",
+    "choices": {
+      "A": "結果をリソースに自動適用する (Auto apply results)",
+      "B": "レビュー担当者に通知する",
+      "C": "正当な理由を必須にする",
+      "D": "推奨事項を表示する"
+    },
+    "correctAnswer": "A: 結果をリソースに自動適用する (Auto apply results)",
+    "explanation": "Auto apply results を有効にすると、レビュー終了時に拒否されたアクセスが自動的に削除されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review"
+  },
+  {
+    "id": "AR-006",
+    "category": "Access Reviews",
+    "question": "アクセスレビューの「推奨事項 (Recommendations)」は主に何に基づいて提示されますか？",
+    "choices": {
+      "A": "ユーザーの一定期間（既定 30 日）のサインインアクティビティ",
+      "B": "ユーザーの役職",
+      "C": "パスワードの有効期限",
+      "D": "メールボックスサイズ"
+    },
+    "correctAnswer": "A: ユーザーの一定期間（既定 30 日）のサインインアクティビティ",
+    "explanation": "一定期間サインインしていないユーザーには「拒否」が推奨されます。ピアとの所属比較（ユーザー間アフィニティ）も利用されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review"
+  },
+  {
+    "id": "AR-007",
+    "category": "Access Reviews",
+    "question": "Microsoft 365 グループ / Teams に参加しているゲストユーザーのアクセスを定期的に棚卸ししたいです。最適な機能はどれですか？",
+    "choices": {
+      "A": "ゲストユーザーを対象としたアクセスレビュー",
+      "B": "条件付きアクセスの場所条件",
+      "C": "PIM for Groups",
+      "D": "動的グループ"
+    },
+    "correctAnswer": "A: ゲストユーザーを対象としたアクセスレビュー",
+    "explanation": "アクセスレビューは対象を「ゲストユーザーのみ」に絞って作成でき、不要なゲストの削除に活用できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview"
+  },
+  {
+    "id": "AR-008",
+    "category": "Access Reviews",
+    "question": "Graph PowerShell でアクセスレビュー定義を作成するコマンドはどれですか？",
+    "choices": {
+      "A": "New-MgIdentityGovernanceAccessReviewDefinition",
+      "B": "New-MgAccessReview",
+      "C": "New-MgGroupAccessReview",
+      "D": "New-MgPolicyAccessReview"
+    },
+    "correctAnswer": "A: New-MgIdentityGovernanceAccessReviewDefinition",
+    "explanation": "アクセスレビュー API (v2) は /identityGovernance/accessReviews/definitions で、New-MgIdentityGovernanceAccessReviewDefinition を使います。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/accessreviewsv2-overview"
+  },
+  {
+    "id": "AR-009",
+    "category": "Access Reviews",
+    "question": "アクセスレビューのインスタンスにおける各レビュー担当者の決定（承認/拒否）を取得するコマンドはどれですか？",
+    "choices": {
+      "A": "Get-MgIdentityGovernanceAccessReviewDefinitionInstanceDecision",
+      "B": "Get-MgAuditLogDirectoryAudit",
+      "C": "Get-MgIdentityGovernanceAccessReviewDefinition",
+      "D": "Get-MgGroupMember"
+    },
+    "correctAnswer": "A: Get-MgIdentityGovernanceAccessReviewDefinitionInstanceDecision",
+    "explanation": "定義 (definition) → インスタンス (instance) → 決定 (decision) の階層構造です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/accessreviewsv2-overview"
+  },
+  {
+    "id": "AR-010",
+    "category": "Access Reviews",
+    "question": "アクセスレビューの繰り返し頻度として選べないものはどれですか？",
+    "choices": {
+      "A": "毎週",
+      "B": "毎月",
+      "C": "四半期ごと",
+      "D": "毎時"
+    },
+    "correctAnswer": "D: 毎時",
+    "explanation": "繰り返しは 毎週・毎月・四半期・半年・毎年 から選べます（1 回のみも可）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review"
+  },
+  {
+    "id": "AR-011",
+    "category": "Access Reviews",
+    "question": "複数ステージのアクセスレビューについて正しいものはどれですか？",
+    "choices": {
+      "A": "最大 3 ステージまで構成でき、ステージごとに異なるレビュー担当者を設定できる",
+      "B": "ステージは 1 つのみ",
+      "C": "ステージ数は無制限",
+      "D": "ゲストのみが対象"
+    },
+    "correctAnswer": "A: 最大 3 ステージまで構成でき、ステージごとに異なるレビュー担当者を設定できる",
+    "explanation": "多段階レビューは最大 3 ステージで、例えば「本人→マネージャー→リソース所有者」のように段階的に確認できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review"
+  },
+  {
+    "id": "AR-012",
+    "category": "Access Reviews",
+    "question": "【Security Group vs Microsoft 365 Group】共有メールボックス・カレンダー・SharePoint サイト・Teams を伴うのはどちらですか？",
+    "choices": {
+      "A": "セキュリティグループ",
+      "B": "Microsoft 365 グループ",
+      "C": "配布リスト",
+      "D": "管理単位"
+    },
+    "correctAnswer": "B: Microsoft 365 グループ",
+    "explanation": "Microsoft 365 グループはコラボレーション用で、共有メールボックス・カレンダー・SharePoint・Planner・Teams などと連携します。セキュリティグループはリソースへのアクセス許可付与が主目的です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups"
+  },
+  {
+    "id": "AR-013",
+    "category": "Access Reviews",
+    "question": "【Security Group vs Microsoft 365 Group】デバイスやサービスプリンシパルをメンバーにできるのはどちらですか？",
+    "choices": {
+      "A": "Microsoft 365 グループ",
+      "B": "セキュリティグループ",
+      "C": "両方",
+      "D": "どちらもできない"
+    },
+    "correctAnswer": "B: セキュリティグループ",
+    "explanation": "セキュリティグループはユーザー・デバイス・グループ・サービスプリンシパルを含められます。Microsoft 365 グループのメンバーはユーザーのみです。",
+    "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups"
+  },
+  {
+    "id": "AR-014",
+    "category": "Access Reviews",
+    "question": "【Security Group vs Microsoft 365 Group】グループの有効期限ポリシー（期限切れポリシー）を適用できるのはどれですか？",
+    "choices": {
+      "A": "セキュリティグループ",
+      "B": "Microsoft 365 グループ",
+      "C": "配布リスト",
+      "D": "すべてのグループ"
+    },
+    "correctAnswer": "B: Microsoft 365 グループ",
+    "explanation": "有効期限ポリシーは Microsoft 365 グループが対象です。所有者が更新しないと期限切れで削除（30 日間は復元可能）されます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/users/groups-lifecycle"
+  },
+  {
+    "id": "AR-015",
+    "category": "Access Reviews",
+    "question": "【Security Group vs Microsoft 365 Group】部署が Sales のユーザーを自動的にメンバーにするグループのルールとして正しいものはどれですか？",
+    "choices": {
+      "A": "(user.department -eq \"Sales\")",
+      "B": "department = Sales",
+      "C": "(user.dept -contains Sales)",
+      "D": "Where-Object Department -eq Sales"
+    },
+    "correctAnswer": "A: (user.department -eq \"Sales\")",
+    "explanation": "動的メンバーシップルールは (user.department -eq \"Sales\") のように記述します。動的グループには P1 ライセンスが必要で、セキュリティ/Microsoft 365 どちらでも作成できます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership"
+  }
+]

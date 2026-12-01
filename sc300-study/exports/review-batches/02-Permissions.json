@@ -1,0 +1,296 @@
+[
+  {
+    "id": "PM-001",
+    "category": "Permissions",
+    "question": "Get-MgUser（全ユーザーのプロファイル読み取り）に必要な権限はどれですか？",
+    "choices": {
+      "A": "User.Read.All",
+      "B": "Mail.Send",
+      "C": "Files.ReadWrite.All",
+      "D": "Group.Delete.All"
+    },
+    "correctAnswer": "A: User.Read.All",
+    "explanation": "全ユーザーの読み取りは User.Read.All です。Mail.Send はメール送信、Files.ReadWrite.All は OneDrive/SharePoint のファイル操作です。Group.Delete.All という権限は存在しません。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+  },
+  {
+    "id": "PM-002",
+    "category": "Permissions",
+    "question": "New-MgUser でユーザーを作成するために必要な権限はどれですか？",
+    "choices": {
+      "A": "User.Read.All",
+      "B": "User.ReadWrite.All",
+      "C": "Directory.Read.All",
+      "D": "User.Invite.All"
+    },
+    "correctAnswer": "B: User.ReadWrite.All",
+    "explanation": "ユーザーの作成・更新には User.ReadWrite.All が必要です。Read 系では書き込めず、User.Invite.All はゲスト招待用です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+  },
+  {
+    "id": "PM-003",
+    "category": "Permissions",
+    "question": "Get-MgAuditLogSignIn でサインインログを読むために必要な権限はどれですか？",
+    "choices": {
+      "A": "AuditLog.Read.All",
+      "B": "Reports.Read.All",
+      "C": "SecurityEvents.Read.All",
+      "D": "Directory.AccessAsUser.All"
+    },
+    "correctAnswer": "A: AuditLog.Read.All",
+    "explanation": "サインインログ・監査ログは AuditLog.Read.All（ドキュメント上は Directory.Read.All との併用が記載）です。Reports.Read.All は Microsoft 365 利用状況レポート用です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+  },
+  {
+    "id": "PM-004",
+    "category": "Permissions",
+    "question": "Get-MgGroup でグループを読み取る権限として適切なものはどれですか？",
+    "choices": {
+      "A": "Group.Read.All",
+      "B": "User.Read",
+      "C": "Mail.Read",
+      "D": "Sites.Read.All"
+    },
+    "correctAnswer": "A: Group.Read.All",
+    "explanation": "グループの読み取りは Group.Read.All（または GroupMember.Read.All、Directory.Read.All など）です。User.Read はサインインユーザー自身のプロファイルのみです。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+  },
+  {
+    "id": "PM-005",
+    "category": "Permissions",
+    "question": "Get-MgApplication / Get-MgServicePrincipal に必要な最小権限はどれですか？",
+    "choices": {
+      "A": "Application.Read.All",
+      "B": "Application.ReadWrite.All",
+      "C": "AppRoleAssignment.ReadWrite.All",
+      "D": "Directory.ReadWrite.All"
+    },
+    "correctAnswer": "A: Application.Read.All",
+    "explanation": "読み取りだけなら Application.Read.All が最小権限です。ReadWrite や Directory.ReadWrite.All は過剰付与になります。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+  },
+  {
+    "id": "PM-006",
+    "category": "Permissions",
+    "question": "New-MgRoleManagementDirectoryRoleAssignment でディレクトリロールを割り当てるのに必要な権限はどれですか？",
+    "choices": {
+      "A": "RoleManagement.Read.Directory",
+      "B": "RoleManagement.ReadWrite.Directory",
+      "C": "Directory.Read.All",
+      "D": "Policy.ReadWrite.ConditionalAccess"
+    },
+    "correctAnswer": "B: RoleManagement.ReadWrite.Directory",
+    "explanation": "ロール割り当ての作成は RoleManagement.ReadWrite.Directory です。非常に強力な権限なので付与先は厳格に管理します。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+  },
+  {
+    "id": "PM-007",
+    "category": "Permissions",
+    "question": "Get-MgIdentityConditionalAccessPolicy で条件付きアクセスポリシーを読み取る権限はどれですか？",
+    "choices": {
+      "A": "Policy.Read.All",
+      "B": "Policy.ReadWrite.ConditionalAccess",
+      "C": "Directory.Read.All",
+      "D": "IdentityRiskyUser.Read.All"
+    },
+    "correctAnswer": "A: Policy.Read.All",
+    "explanation": "読み取りは Policy.Read.All、作成・更新は Policy.ReadWrite.ConditionalAccess（＋Policy.Read.All）です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy"
+  },
+  {
+    "id": "PM-008",
+    "category": "Permissions",
+    "question": "条件付きアクセスポリシーを Graph で作成するために必要な権限はどれですか？",
+    "choices": {
+      "A": "Policy.Read.All",
+      "B": "Policy.ReadWrite.ConditionalAccess",
+      "C": "Directory.ReadWrite.All のみ",
+      "D": "Application.ReadWrite.All"
+    },
+    "correctAnswer": "B: Policy.ReadWrite.ConditionalAccess",
+    "explanation": "CA ポリシーの作成・更新には Policy.ReadWrite.ConditionalAccess が必要です（読み取りのため Policy.Read.All も併用）。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy"
+  },
+  {
+    "id": "PM-009",
+    "category": "Permissions",
+    "question": "アクセスレビュー定義を作成するのに必要な権限はどれですか？",
+    "choices": {
+      "A": "AccessReview.Read.All",
+      "B": "AccessReview.ReadWrite.All",
+      "C": "RoleManagement.ReadWrite.Directory",
+      "D": "Group.ReadWrite.All"
+    },
+    "correctAnswer": "B: AccessReview.ReadWrite.All",
+    "explanation": "アクセスレビュー定義の作成・更新は AccessReview.ReadWrite.All です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/api/resources/accessreviewsv2-overview"
+  },
+  {
+    "id": "PM-010",
+    "category": "Permissions",
+    "question": "【Delegated vs Application】サインインしているユーザーの代理として API を呼び出すアプリに付与するのはどちらですか？",
+    "choices": {
+      "A": "委任されたアクセス許可 (Delegated)",
+      "B": "アプリケーションのアクセス許可 (Application)",
+      "C": "アプリロール割り当てのみ",
+      "D": "マネージド ID"
+    },
+    "correctAnswer": "A: 委任されたアクセス許可 (Delegated)",
+    "explanation": "Delegated = ユーザーの代理 (signed-in user)。Application = ユーザーなしでアプリ自身の ID として動作（デーモン等）。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+  },
+  {
+    "id": "PM-011",
+    "category": "Permissions",
+    "question": "【Delegated vs Application】夜間に全メールボックスを処理するバックグラウンドサービス（サインインユーザーなし）に付与すべき権限の種類はどれですか？",
+    "choices": {
+      "A": "Delegated permission",
+      "B": "Application permission",
+      "C": "User consent のみ",
+      "D": "OpenID Connect スコープ"
+    },
+    "correctAnswer": "B: Application permission",
+    "explanation": "サインインユーザーがいないデーモン/サービスは Application permission（アプリ専用アクセス）を使い、クライアント資格情報フローで認証します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+  },
+  {
+    "id": "PM-012",
+    "category": "Permissions",
+    "question": "【Delegated vs Application】委任されたアクセス許可で動作するアプリが実際に実行できる操作の範囲はどれですか？",
+    "choices": {
+      "A": "アプリに付与された権限のすべて",
+      "B": "サインインユーザーの権限のすべて",
+      "C": "アプリに付与された権限とサインインユーザーの権限の重なり（共通部分）",
+      "D": "テナント全体のすべての操作"
+    },
+    "correctAnswer": "C: アプリに付与された権限とサインインユーザーの権限の重なり（共通部分）",
+    "explanation": "委任アクセスでは「アプリに同意されたスコープ」と「ユーザー自身が持つ権限」の両方を満たす操作のみ可能です。User.ReadWrite.All を委任されても、一般ユーザーは他人を編集できません。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-overview"
+  },
+  {
+    "id": "PM-013",
+    "category": "Permissions",
+    "question": "【Delegated vs Application】アプリケーションのアクセス許可 (Application permission) の同意について正しい説明はどれですか？",
+    "choices": {
+      "A": "一般ユーザーが同意できる",
+      "B": "常に管理者の同意が必要",
+      "C": "同意は不要",
+      "D": "アプリ所有者が同意できる"
+    },
+    "correctAnswer": "B: 常に管理者の同意が必要",
+    "explanation": "Application permission はテナント全体に影響するため、常に管理者の同意が必要です。Delegated の一部（低リスク）はユーザー同意が可能です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+  },
+  {
+    "id": "PM-014",
+    "category": "Permissions",
+    "question": "User.Read と User.Read.All の違いとして正しいものはどれですか？",
+    "choices": {
+      "A": "違いはない",
+      "B": "User.Read はサインインユーザー自身のプロファイル、User.Read.All は全ユーザーのプロファイル",
+      "C": "User.Read は書き込み可能",
+      "D": "User.Read.All はゲストのみ"
+    },
+    "correctAnswer": "B: User.Read はサインインユーザー自身のプロファイル、User.Read.All は全ユーザーのプロファイル",
+    "explanation": "User.Read はサインインユーザー自身の情報を読む委任権限（サインインにも利用）。User.Read.All は組織内全ユーザーが対象で、管理者の同意が必要です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+  },
+  {
+    "id": "PM-015",
+    "category": "Permissions",
+    "question": "委任アクセスで「全ユーザーの基本プロファイル（表示名・メール・写真など）だけ」を読みたい場合の最小権限はどれですか？",
+    "choices": {
+      "A": "User.Read",
+      "B": "User.ReadBasic.All",
+      "C": "User.Read.All",
+      "D": "Directory.Read.All"
+    },
+    "correctAnswer": "B: User.ReadBasic.All",
+    "explanation": "User.ReadBasic.All は基本プロパティのみを読める最小権限で、ユーザー同意が可能です。User.Read.All はすべてのプロパティを読めるため過剰です。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+  },
+  {
+    "id": "PM-016",
+    "category": "Permissions",
+    "question": "【Delegated vs Application】Connect-MgGraph -Scopes \"Group.Read.All\" が要求しているものはどれですか？",
+    "choices": {
+      "A": "アプリケーションのアクセス許可",
+      "B": "委任されたアクセス許可（サインインユーザーの代理）",
+      "C": "Entra ID ロール",
+      "D": "Azure RBAC ロール"
+    },
+    "correctAnswer": "B: 委任されたアクセス許可（サインインユーザーの代理）",
+    "explanation": "-Scopes は対話型サインインでの委任されたアクセス許可を要求します。アプリ専用認証ではスコープを指定せず、事前付与されたアプリケーション許可が使われます。",
+    "reference": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands"
+  },
+  {
+    "id": "PM-017",
+    "category": "Permissions",
+    "question": "クライアント資格情報フローで Microsoft Graph のトークンを取得するとき、指定するスコープはどれですか？",
+    "choices": {
+      "A": "User.Read.All",
+      "B": "https://graph.microsoft.com/.default",
+      "C": "openid profile",
+      "D": "offline_access"
+    },
+    "correctAnswer": "B: https://graph.microsoft.com/.default",
+    "explanation": "クライアント資格情報フローでは個別スコープを要求できず、{resource}/.default を指定して事前に同意されたアプリケーション許可をまとめて取得します。",
+    "reference": "https://learn.microsoft.com/en-us/graph/permissions-overview"
+  },
+  {
+    "id": "PM-018",
+    "category": "Permissions",
+    "question": "【Authentication vs Authorization】「権限 (Permission) があるかどうか」を判定するのはどちらですか？",
+    "choices": {
+      "A": "Authentication（認証）",
+      "B": "Authorization（承認/認可）",
+      "C": "Federation",
+      "D": "Provisioning"
+    },
+    "correctAnswer": "B: Authorization（承認/認可）",
+    "explanation": "Authentication = あなたは誰か（本人確認）、Authorization = 何をしてよいか（アクセス可否）。権限チェックは Authorization です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization"
+  },
+  {
+    "id": "PM-019",
+    "category": "Permissions",
+    "question": "【Authentication vs Authorization】Authentication（認証）の説明として正しいものはどれですか？",
+    "choices": {
+      "A": "リソースへのアクセス可否を決める",
+      "B": "ユーザーやアプリが主張する ID が本物であることを証明する",
+      "C": "ロールを割り当てる",
+      "D": "ライセンスを付与する"
+    },
+    "correctAnswer": "B: ユーザーやアプリが主張する ID が本物であることを証明する",
+    "explanation": "認証は ID の証明（パスワード、MFA、証明書など）。アクセス可否の判断は認可です。認証が先、認可が後です。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization"
+  },
+  {
+    "id": "PM-020",
+    "category": "Permissions",
+    "question": "【Authentication vs Authorization】Graph API 呼び出しで「トークンは有効だが権限が不足」している場合に返る HTTP ステータスはどれですか？",
+    "choices": {
+      "A": "401 Unauthorized",
+      "B": "403 Forbidden",
+      "C": "404 Not Found",
+      "D": "500 Internal Server Error"
+    },
+    "correctAnswer": "B: 403 Forbidden",
+    "explanation": "401 は認証失敗（トークンなし・無効）。403 は認証済みだが認可されていない（権限不足）です。名前に反して 401 は「認証」の問題である点がよく問われます。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization"
+  },
+  {
+    "id": "PM-021",
+    "category": "Permissions",
+    "question": "【Authentication vs Authorization】OpenID Connect と OAuth 2.0 の役割の組み合わせとして正しいものはどれですか？",
+    "choices": {
+      "A": "OIDC=認可、OAuth 2.0=認証",
+      "B": "OIDC=認証（ID トークン）、OAuth 2.0=認可（アクセストークン）",
+      "C": "どちらも認証のみ",
+      "D": "どちらも認可のみ"
+    },
+    "correctAnswer": "B: OIDC=認証（ID トークン）、OAuth 2.0=認可（アクセストークン）",
+    "explanation": "OIDC は OAuth 2.0 の上に認証レイヤーを追加し ID トークンを発行します。OAuth 2.0 はリソースへの委任アクセス（認可）でアクセストークンを発行します。",
+    "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/security-tokens"
+  }
+]
