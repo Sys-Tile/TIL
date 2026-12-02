@@ -38,7 +38,8 @@ export function ExamRunner(props: ExamRunnerProps) {
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
       <div className="space-y-3">
-        <div className="flex items-center gap-3">
+        {/* スマホでも残り時間が常に見えるよう、ヘッダー直下に固定 */}
+        <div className="sticky top-[calc(2.625rem+max(0.375rem,env(safe-area-inset-top)))] z-20 -mx-1 flex items-center gap-3 bg-slate-50/95 px-1 py-2 backdrop-blur dark:bg-night-bg/95 lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
           <ProgressBar value={answeredCount / questions.length} label="回答進捗" />
           <span
             className={cn(

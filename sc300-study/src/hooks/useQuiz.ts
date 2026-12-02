@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import type { PreparedQuestion, Question, QuizMode } from '@/types';
 import { prepareQuestion } from '@/lib/quiz';
 import { useProgressStore } from '@/store/useProgressStore';
+import { scrollToTop } from '@/lib/scroll';
 
 export interface QuizAnswer {
   questionId: string;
@@ -41,6 +42,7 @@ export function useQuiz(questions: readonly Question[], mode: QuizMode) {
   const next = useCallback(() => {
     setSelected(null);
     setIndex((i) => i + 1);
+    scrollToTop();
   }, []);
 
   const restart = useCallback(() => {

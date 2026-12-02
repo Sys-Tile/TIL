@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, Link, RouterProvider } from 'react-router-dom';
+import { createHashRouter, Link, RouterProvider } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { EmptyState, Button } from '@/components/ui';
 import { useTheme } from '@/hooks/useTheme';
@@ -33,7 +33,8 @@ function NotFound() {
 
 const withSuspense = (node: JSX.Element) => <Suspense fallback={<PageLoader />}>{node}</Suspense>;
 
-const router = createBrowserRouter([
+// HashRouter: GitHub Pages のサブパス / file:// (単一 HTML 版) / PWA のどれでもリロードで 404 にならない
+const router = createHashRouter([
   {
     path: '/',
     element: <AppLayout />,

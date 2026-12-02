@@ -2,6 +2,8 @@
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   darkMode: 'class',
+  // タッチ端末でタップ後に hover 色が残らないようにする
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

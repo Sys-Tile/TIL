@@ -4,6 +4,7 @@ import { CATEGORIES } from '@/types';
 import { EXAM_PASS_PERCENT } from '@/lib/constants';
 import { percent, pickExamQuestions, prepareQuestion } from '@/lib/quiz';
 import { useProgressStore } from '@/store/useProgressStore';
+import { scrollToTop } from '@/lib/scroll';
 
 export type ExamPhase = 'setup' | 'running' | 'finished';
 
@@ -38,6 +39,7 @@ export function useExam(pool: readonly Question[]) {
       setResult(null);
       startedAt.current = Date.now();
       setPhase('running');
+      scrollToTop();
     },
     [pool],
   );
@@ -54,7 +56,10 @@ export function useExam(pool: readonly Question[]) {
   }, [current]);
 
   const goTo = useCallback(
-    (i: number) => setCurrent(Math.min(Math.max(0, i), Math.max(0, questions.length - 1))),
+    (i: number) => {
+      setCurrent(Math.min(Math.max(0, i), Math.max(0, questions.length - 1)));
+      scrollToTop();
+    },
     [questions.length],
   );
 
@@ -86,6 +91,7 @@ export function useExam(pool: readonly Question[]) {
     setBonusXp(recordExam(examResult));
     setResult(examResult);
     setPhase('finished');
+    scrollToTop();
   }, [phase, questions, answers, recordAnswer, recordExam]);
 
   const reset = useCallback(() => {

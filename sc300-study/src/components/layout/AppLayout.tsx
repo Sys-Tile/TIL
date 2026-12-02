@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Sidebar } from './Sidebar';
 import { ThemeToggle } from './ThemeToggle';
 import { LevelPill } from './LevelPill';
+import logo from '@/assets/logo.svg';
 
 /** Azure Portal 風: 上部の濃色ヘッダー + 左ナビ */
 export function AppLayout() {
@@ -17,7 +18,7 @@ export function AppLayout() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-night-bg dark:text-slate-100">
-      <header className="sticky top-0 z-30 flex h-12 items-center gap-3 bg-azure-800 px-3 text-white dark:border-b dark:border-night-border dark:bg-night-surface">
+      <header className="sticky top-0 z-30 flex min-h-12 items-center gap-3 bg-azure-800 pb-1.5 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.375rem,env(safe-area-inset-top))] text-white dark:border-b dark:border-night-border dark:bg-night-surface">
         <button
           type="button"
           className="inline-flex h-9 w-9 items-center justify-center rounded hover:bg-white/10 lg:hidden"
@@ -28,7 +29,7 @@ export function AppLayout() {
           ☰
         </button>
         <Link to="/" className="flex items-center gap-2 font-semibold">
-          <img src="/favicon.svg" alt="" className="h-6 w-6" />
+          <img src={logo} alt="" className="h-6 w-6" />
           <span>SC-300 Study Hub</span>
         </Link>
         <span className="hidden text-xs text-white/70 md:inline">Microsoft Identity and Access Administrator</span>
@@ -54,7 +55,7 @@ export function AppLayout() {
                 onClick={() => setDrawerOpen(false)}
               />
               <motion.aside
-                className="fixed inset-y-0 left-0 z-50 w-72 overflow-y-auto bg-white shadow-xl dark:bg-night-surface lg:hidden"
+                className="fixed inset-y-0 left-0 z-50 w-72 overflow-y-auto bg-white pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] shadow-xl dark:bg-night-surface lg:hidden"
                 initial={{ x: -300 }}
                 animate={{ x: 0 }}
                 exit={{ x: -300 }}
@@ -73,7 +74,7 @@ export function AppLayout() {
           )}
         </AnimatePresence>
 
-        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="min-w-0 flex-1 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 sm:px-6 lg:px-8">
           <motion.div key={location.pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
             <Outlet />
           </motion.div>

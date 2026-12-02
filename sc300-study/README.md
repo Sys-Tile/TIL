@@ -14,6 +14,41 @@ npm run validate:data  # 問題 JSON の整合性チェック
 
 ---
 
+## スマホ / Windows で使う
+
+| 方法 | 対象 | オフライン | 備考 |
+|---|---|---|---|
+| **A. Web アプリをインストール (PWA)** | iPhone / Android / Windows | ○ | GitHub Pages で公開。ホーム画面・スタートメニューに追加 |
+| **B. 単一 HTML ファイル** | Windows | ○ | `sc300-study.html` をダブルクリック。インストール不要 |
+| C. 開発サーバー | Windows / Mac | — | Node.js 20+ で `npm install && npm run dev` |
+
+### A. GitHub Pages で公開してインストール
+
+1. GitHub のリポジトリ **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にする（初回のみ）
+2. `sc300-study/` を push すると `.github/workflows/deploy-sc300.yml` が自動でビルド・公開
+3. 公開 URL（`https://<owner>.github.io/<repo>/`）を開いてインストール
+   - **iPhone (Safari)**: 共有ボタン → 「ホーム画面に追加」
+   - **Android (Chrome)**: メニュー → 「アプリをインストール」
+   - **Windows (Edge / Chrome)**: アドレスバー右の「アプリをインストール」アイコン
+
+一度開けば全画面・問題データがキャッシュされ、機内モードでも学習できます。
+
+### B. 単一 HTML（Windows）
+
+```bash
+npm run build:single   # → dist-single/sc300-study.html
+```
+
+公開サイトからも `https://<owner>.github.io/<repo>/sc300-study.html` でダウンロードできます。
+Edge / Chrome でダブルクリックして開けば動作します（サーバー不要）。
+
+### 注意
+
+- 学習データは **端末・ブラウザ・起動方法ごとに別々** に保存されます（スマホの PWA と Windows の HTML 版は共有されません）。移行は「設定 → エクスポート / インポート」で行ってください。
+- iPhone の Safari では、ホーム画面に追加せずに使うと、7 日間操作がないサイトのデータが削除されることがあります。**ホーム画面に追加して使ってください**（[WebKit Blog](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)）。
+
+---
+
 ## 1. システム設計
 
 | 層 | 役割 | 実装 |
