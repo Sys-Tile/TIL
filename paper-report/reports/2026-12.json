@@ -2,9 +2,21 @@
  "id": "2026-12",
  "theme": "6PPDQ",
  "keywords": [
-  "6PPDQ"
+  "6PPDQ",
+  "mice"
  ],
- "generated_at": "2026-12-05T11:52:49+00:00",
+ "query": {
+  "any_of": [
+   "6PPDQ"
+  ],
+  "all_of": [
+   "mice"
+  ],
+  "study_type": null,
+  "study_mode": "prefer",
+  "text": "6PPDQ AND mice"
+ },
+ "generated_at": "2026-12-05T12:02:06+00:00",
  "period": {
   "from": "2026-10-31",
   "to": "2026-12-05"
@@ -12,115 +24,20 @@
  "model": "claude-haiku-5-5",
  "stats": {
   "source_hits": {
-   "pubmed": 23,
-   "openalex": 34,
-   "pubmed_fetched": 23,
-   "openalex_fetched": 34
+   "pubmed": 3,
+   "openalex": 6,
+   "pubmed_fetched": 3,
+   "openalex_fetched": 6
   },
-  "analyzed": 4,
+  "analyzed": 1,
   "keyword_counts": {
-   "6PPDQ": 4
+   "6PPDQ": 1,
+   "mice": 1
   },
   "top_terms": [
    [
     "network toxicology",
-    4
-   ],
-   [
-    "6ppd-quinone",
-    3
-   ],
-   [
-    "6ppdq",
     2
-   ],
-   [
-    "cardiometabolic multimorbidity",
-    2
-   ],
-   [
-    "dna stable-isotope probing",
-    1
-   ],
-   [
-    "emerging contaminants",
-    1
-   ],
-   [
-    "cytochrome p450",
-    1
-   ],
-   [
-    "spectrum analysis, raman",
-    1
-   ],
-   [
-    "tire-wear contaminants",
-    1
-   ],
-   [
-    "indigenous degraders",
-    1
-   ],
-   [
-    "catechol metabolism",
-    1
-   ],
-   [
-    "microfluidic and bio-sensing technologies",
-    1
-   ],
-   [
-    "roadside soils",
-    1
-   ],
-   [
-    "dna stable isotope probing",
-    1
-   ],
-   [
-    "droplet-shielded raman-activated single-cell sorting",
-    1
-   ],
-   [
-    "escherichia coli",
-    1
-   ],
-   [
-    "soil microbiology",
-    1
-   ],
-   [
-    "cell viability",
-    1
-   ],
-   [
-    "biodegradation, environmental",
-    1
-   ],
-   [
-    "brucella",
-    1
-   ],
-   [
-    "soil microbes",
-    1
-   ],
-   [
-    "bordetella",
-    1
-   ],
-   [
-    "hepatotoxicity",
-    1
-   ],
-   [
-    "nephrotoxicity",
-    1
-   ],
-   [
-    "multi-omics integration",
-    1
    ],
    [
     "arginine metabolism",
@@ -131,43 +48,7 @@
     1
    ],
    [
-    "liver inflammation",
-    1
-   ],
-   [
-    "c-fos",
-    1
-   ],
-   [
-    "arachidonic acid metabolism",
-    1
-   ],
-   [
-    "biomarkers of toxicity",
-    1
-   ],
-   [
-    "osmoregulation",
-    1
-   ],
-   [
-    "renal edema",
-    1
-   ],
-   [
-    "redox imbalance",
-    1
-   ],
-   [
     "molecular docking",
-    1
-   ],
-   [
-    "p53 and fos",
-    1
-   ],
-   [
-    "environmental toxicology and ecotoxicology",
     1
    ],
    [
@@ -175,93 +56,86 @@
     1
    ],
    [
-    "rubber",
+    "arachidonic acid metabolism",
     1
    ],
    [
-    "microplastics and plastic pollution",
+    "environmental toxicology and ecotoxicology",
+    1
+   ],
+   [
+    "renal edema",
+    1
+   ],
+   [
+    "biomarkers of toxicity",
+    1
+   ],
+   [
+    "hepatotoxicity",
+    1
+   ],
+   [
+    "c-fos",
+    1
+   ],
+   [
+    "redox imbalance",
+    1
+   ],
+   [
+    "osmoregulation",
+    1
+   ],
+   [
+    "6ppdq",
+    1
+   ],
+   [
+    "multi-omics integration",
+    1
+   ],
+   [
+    "nephrotoxicity",
+    1
+   ],
+   [
+    "p53 and fos",
+    1
+   ],
+   [
+    "liver inflammation",
     1
    ]
   ],
   "top_journals": [
    [
-    "Environmental science & technology",
-    2
-   ],
-   [
     "Ecotoxicology and environmental safety",
-    1
-   ],
-   [
-    "Environmental pollution (Barking, Essex : 1987)",
     1
    ]
   ],
   "top_countries": [
    [
     "CN",
-    3
-   ],
-   [
-    "US",
     1
    ]
   ],
+  "study_types": {
+   "動物実験": 1,
+   "ヒト研究（疫学・臨床）": 0,
+   "細胞実験（in vitro）": 0
+  },
   "full": {
    "keyword_counts_pubmed": {
-    "6PPDQ": 23
+    "6PPDQ": 3
    },
    "keyword_counts_openalex": {
-    "6PPDQ": 34
+    "6PPDQ": 6
    },
    "top_countries": [
     [
      "China",
-     23
-    ],
-    [
-     "United States",
-     6
-    ],
-    [
-     "Brazil",
-     1
-    ],
-    [
-     "Canada",
-     1
-    ],
-    [
-     "Germany",
-     1
-    ],
-    [
-     "France",
-     1
-    ],
-    [
-     "Hong Kong",
-     1
-    ],
-    [
-     "India",
-     1
-    ],
-    [
-     "Iran",
-     1
-    ],
-    [
-     "Italy",
-     1
-    ],
-    [
-     "Japan",
-     1
-    ],
-    [
-     "South Korea",
-     1
+     5
     ],
     [
      "Macao",
@@ -270,75 +144,11 @@
     [
      "Mexico",
      1
-    ],
-    [
-     "Norway",
-     1
-    ],
-    [
-     "Oman",
-     1
-    ],
-    [
-     "Poland",
-     1
-    ],
-    [
-     "Russia",
-     1
-    ],
-    [
-     "Sweden",
-     1
-    ],
-    [
-     "Slovenia",
-     1
     ]
    ],
    "top_journals": [
     [
-     "Environmental Science & Technology",
-     5
-    ],
-    [
-     "Environmental Pollution",
-     4
-    ],
-    [
-     "Journal of Hazardous Materials",
-     3
-    ],
-    [
-     "Toxics",
-     2
-    ],
-    [
-     "Chemico-Biological Interactions",
-     2
-    ],
-    [
-     "Journal of Agricultural and Food Chemistry",
-     1
-    ],
-    [
      "Ecotoxicology and Environmental Safety",
-     1
-    ],
-    [
-     "BMC Nephrology",
-     1
-    ],
-    [
-     "Aquatic Toxicology",
-     1
-    ],
-    [
-     "Marine Environmental Research",
-     1
-    ],
-    [
-     "Advanced Healthcare Materials",
      1
     ],
     [
@@ -346,31 +156,11 @@
      1
     ],
     [
-     "Cell Biology and Toxicology",
-     1
-    ],
-    [
-     "Microplastics and Nanoplastics",
-     1
-    ],
-    [
-     "Journal of Environmental Sciences",
+     "Chemico-Biological Interactions",
      1
     ],
     [
      "Journal of Hazardous Materials Advances",
-     1
-    ],
-    [
-     "ACS ES&T Water",
-     1
-    ],
-    [
-     "Results in Engineering",
-     1
-    ],
-    [
-     "Environmental Chemistry and Ecotoxicology",
      1
     ],
     [
@@ -380,276 +170,133 @@
     [
      "JÓVENES EN LA CIENCIA",
      1
-    ],
-    [
-     "Discover Plants.",
-     1
-    ],
-    [
-     "Frontiers in Behavioral Neuroscience",
-     1
     ]
    ],
    "top_keywords": [
     [
      "6PPD-quinone",
-     31
-    ],
-    [
-     "oxidative stress",
-     6
-    ],
-    [
-     "6PPD",
-     5
-    ],
-    [
-     "emerging contaminants",
-     5
-    ],
-    [
-     "tire wear particles",
-     5
+     3
     ],
     [
      "network toxicology",
-     4
-    ],
-    [
-     "zebrafish",
-     4
-    ],
-    [
-     "environmental pollutants",
-     3
-    ],
-    [
-     "environmental risk assessment",
-     3
-    ],
-    [
-     "inflammation",
-     3
-    ],
-    [
-     "reactive oxygen species",
-     3
-    ],
-    [
-     "1,3-diphenylguanidine",
      2
     ],
     [
-     "antioxidant defense",
-     2
-    ],
-    [
-     "benzothiazole",
-     2
-    ],
-    [
-     "diabetic nephropathy",
-     2
-    ],
-    [
-     "internal radiation exposure",
-     2
-    ],
-    [
-     "microplastics",
-     2
-    ],
-    [
-     "molecular docking",
-     2
-    ],
-    [
-     "p-phenylenediamine",
-     2
-    ],
-    [
-     "roadside soils",
-     2
-    ],
-    [
-     "seasonal variation",
-     2
-    ],
-    [
-     "tire additives",
-     2
-    ],
-    [
-     "tire wear",
-     2
-    ],
-    [
-     "tumor microenvironment",
-     2
-    ],
-    [
-     "urinary biomarkers",
-     2
-    ],
-    [
-     "1,4-phenylenediamine",
-     1
-    ],
-    [
-     "11-ketotestosterone",
-     1
-    ],
-    [
-     "abrasion resistance",
-     1
-    ],
-    [
-     "accelerators",
+     "6PPD",
      1
     ],
     [
      "acute toxicity",
+     1
+    ],
+    [
+     "arachidonic acid metabolism",
+     1
+    ],
+    [
+     "arginine metabolism",
+     1
+    ],
+    [
+     "brake wear particles",
+     1
+    ],
+    [
+     "c-fos",
+     1
+    ],
+    [
+     "cancer-associated fibroblasts",
+     1
+    ],
+    [
+     "chemical carcinogenesis",
+     1
+    ],
+    [
+     "chemoresistance",
+     1
+    ],
+    [
+     "cholangiocarcinoma",
+     1
+    ],
+    [
+     "climate stress",
+     1
+    ],
+    [
+     "combined exposure",
+     1
+    ],
+    [
+     "emerging contaminants",
+     1
+    ],
+    [
+     "environmental pollutants",
+     1
+    ],
+    [
+     "epigenetic regulation",
+     1
+    ],
+    [
+     "estrous cyclicity",
+     1
+    ],
+    [
+     "exposure assessment",
+     1
+    ],
+    [
+     "farnesoid X receptor",
+     1
+    ],
+    [
+     "female fertility",
+     1
+    ],
+    [
+     "follicular atresia",
+     1
+    ],
+    [
+     "friction materials",
+     1
+    ],
+    [
+     "gemcitabine combination therapy",
+     1
+    ],
+    [
+     "glycolytic reprogramming",
+     1
+    ],
+    [
+     "granulosa cell apoptosis",
+     1
+    ],
+    [
+     "hepatotoxicity",
+     1
+    ],
+    [
+     "high temperature",
+     1
+    ],
+    [
+     "human health risk",
+     1
+    ],
+    [
+     "lactate",
      1
     ]
    ]
   }
  },
  "papers": [
-  {
-   "title": "Droplet-Shielded Micropore Raman-Activated Cell Sorting Improves Recovery of Emerging-Contaminant-Degrading Microorganisms.",
-   "abstract": "Identifying, isolating, and cultivating functional microorganisms from complex environmental microbiomes remains a central challenge in linking microbial identity with contaminant transformation. Conventional Raman-activated cell sorting (RACS) enables label-free single-cell phenotyping but often compromises cell viability during laser interrogation and ejection, limiting the cultivation of functional indigenous microorganisms. Tire-wear-derived 6PPD-quinone (6PPDQ) is increasingly recognized as a highly toxic emerging contaminant in roadside soils, yet the indigenous microorganisms associated with its biological attenuation in roadside soils remain poorly characterized. Using 6PPDQ as a model emerging contaminant, we developed a droplet-shielded RACS platform based on a monolayer micropore-array chip that confines individual cells within picoliter-scale aqueous droplets during Raman phenotyping and laser ejection. Under the tested workflow-specific conditions, droplet-shielded RACS increased postsorting cultivation success of Escherichia coli from 13.9% to 95.6% and improved the cultivation success of 13C-6PPDQ-assimilating soil cells from 6.67% to 36.7%. Isotopic red shifts at 1001 and 1668 cm-1 enabled identification of cells assimilating 13C-6PPDQ-derived carbon. Guided by this strategy, we recovered indigenous 6PPDQ degraders affiliated with Bordetella and Brucella and confirmed their degradation capacity in pure culture. DNA-SIP provided complementary evidence for assimilation of 13C-labeled ring-derived carbon by the corresponding taxa. Single-cell genome amplification and sequencing identified cytochrome P450-, protocatechuate-, and catechol-metabolism-associated genes, indicating predicted metabolic potential in 6PPDQ transformation. Overall, droplet-shielded RACS provides a high-viability workflow for recovering contaminant-associated microorganisms from complex environmental microbiomes and enables their subsequent cultivation and functional characterization.",
-   "doi": "10.1021/acs.est.6c11891",
-   "pmid": "43076732",
-   "openalex_id": "https://openalex.org/W7225636550",
-   "journal": "Environmental science & technology",
-   "published": "2026-11-24",
-   "cited_by": 0,
-   "authors": [
-    "Jibing Li",
-    "Xixi Cai",
-    "Ying Xue",
-    "Jiarui Liu",
-    "Weiping Mei"
-   ],
-   "countries": [
-    "CN"
-   ],
-   "terms": [
-    "6PPD-quinone",
-    "DNA stable-isotope probing",
-    "Droplet-shielded Raman-activated single-cell sorting",
-    "indigenous degraders",
-    "tire-wear contaminants",
-    "Biodegradation, Environmental",
-    "Escherichia coli",
-    "Soil Microbiology",
-    "Spectrum Analysis, Raman",
-    "emerging contaminants",
-    "soil microbes",
-    "DNA stable isotope probing",
-    "cell viability",
-    "Bordetella",
-    "Brucella",
-    "cytochrome P450",
-    "catechol metabolism",
-    "roadside soils",
-    "Microfluidic and Bio-sensing Technologies"
-   ],
-   "sources": [
-    "openalex",
-    "pubmed"
-   ],
-   "score": 0.4928571428571429,
-   "score_detail": {
-    "recency": 0.686,
-    "keyword": 0.5,
-    "citations": 0.0,
-    "matched_keywords": [
-     "6PPDQ"
-    ]
-   },
-   "key": "doi:10.1021/acs.est.6c11891",
-   "url": "https://doi.org/10.1021/acs.est.6c11891",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43076732/",
-   "summary": {
-    "title_ja": "微細孔アレイ内の液滴シールドによるラマン活性化細胞選別：新興汚染物質分解微生物の回収率向上",
-    "summary_ja": "本研究は、タイヤ摩耗由来の新興汚染物質6PPD-キノン（6PPDQ）の生物分解に関与する土壌在来微生物を、生存率を保ったまま回収する手法を開発したものである。単層マイクロポアアレイチップを用い、個々の細胞をピコリットル規模の水滴内に閉じ込めてラマン表現型解析とレーザー射出を行う液滴シールド型ラマン活性化細胞選別（droplet-shielded RACS）を構築した。選別後の培養成功率は、大腸菌で13.9%から95.6%、13C標識6PPDQを同化する土壌細胞で6.67%から36.7%に向上した。これにより回収されたBordetella属およびBrucella属の在来分解菌は、純粋培養で分解能が確認され、DNA-SIPや単一細胞ゲノム解析でも関連する代謝遺伝子の存在が示唆された。",
-    "key_findings_ja": [
-     "液滴シールドにより、大腸菌の選別後培養成功率は13.9%から95.6%に上昇した（本研究の条件下）",
-     "13C-6PPDQを同化する土壌細胞の培養成功率は6.67%から36.7%に向上した",
-     "1001および1668 cm-1の同位体赤方偏移により、13C由来炭素を同化した細胞を識別できた",
-     "Bordetella属およびBrucella属の在来6PPDQ分解菌を回収し、純粋培養で分解能を確認した"
-    ],
-    "method_ja": "単層マイクロポアアレイチップ上で細胞を液滴に封入し、ラマン表現型解析とレーザー射出による選別を行った。土壌試料に13C標識6PPDQを添加し、同位体シフトを指標に分解関連細胞を選別して培養した。DNA-SIPと単一細胞ゲノム増幅・配列解析で代謝遺伝子を検討した。",
-    "significance_ja": "生存率を保った単一細胞選別により、環境中の機能微生物を培養して機能解析まで行える道筋を示した。道路沿い土壌における6PPDQの生物的減衰を担う在来微生物の理解や、新興汚染物質の生物修復戦略の検討に役立つ可能性がある。"
-   }
-  },
-  {
-   "title": "Partition-Buffered Leaching of 6PPD-Quinone from Tire Wear Particles.",
-   "abstract": "6PPD-quinone (6PPDQ; N-(1,3-dimethylbutyl)-N'-phenyl-p-phenylenediamine-quinone) forms on tire-derived solid surfaces, including those of intact tires and environmentally dispersed tire wear particles (TWPs), yet its leaching kinetics remain insufficiently characterized for confident use in watershed and coastal fate-and-transport models. Here, we conducted time-resolved saturated column leaching experiments to quantify 6PPDQ leaching from lab-generated TWPs and to derive a physically based parametrization. Across hour-to-month observation windows, TWPs exhibited sustained, nearly linear 6PPDQ release (α ≈ 1) and weak particle-size scaling of the characteristic time scale, inconsistent with whole-particle Fickian diffusion. We tested a mechanistic hypothesis that strong TWP-water partitioning buffers aqueous concentrations and limits 6PPDQ mass export. Using a well-mixed column reactor (WMCR) representation, we estimated the TWP-water partition coefficient Ksw for the columns. The regression yielded log10 Ksw = 4.37 ± 0.22. Building on this mechanistic interpretation, we derived a Newtonian first-order leaching term suitable for hydrologic and coastal modeling. A two-compartment formulation further indicated that the TWP concentration, cTWP, strongly controls the apparent fraction of 6PPDQ released to the dissolved phase. These findings may help explain variability across prior leaching studies while bridging inconsistencies between experimental and field measurements.",
-   "doi": "10.1021/acs.est.6c08101",
-   "pmid": "43076752",
-   "openalex_id": "https://openalex.org/W7225814538",
-   "journal": "Environmental science & technology",
-   "published": "2026-11-24",
-   "cited_by": 0,
-   "authors": [
-    "Yicheng Huang",
-    "Marlee L Brown",
-    "Melissa Gonzalez",
-    "Edward P Kolodziej",
-    "Zhaoqing Yang"
-   ],
-   "countries": [
-    "US"
-   ],
-   "terms": [
-    "6PPD-quinone",
-    "TWP-water partition",
-    "leaching kinetics",
-    "tire wear particles",
-    "Rubber",
-    "Kinetics",
-    "Particle Size",
-    "Phenylenediamines",
-    "Quinones",
-    "Benzoquinones",
-    "partition coefficient",
-    "particle size scaling",
-    "Fickian diffusion",
-    "two-compartment model",
-    "watershed modeling",
-    "Microplastics and Plastic Pollution"
-   ],
-   "sources": [
-    "openalex",
-    "pubmed"
-   ],
-   "score": 0.4928571428571429,
-   "score_detail": {
-    "recency": 0.686,
-    "keyword": 0.5,
-    "citations": 0.0,
-    "matched_keywords": [
-     "6PPDQ"
-    ]
-   },
-   "key": "doi:10.1021/acs.est.6c08101",
-   "url": "https://doi.org/10.1021/acs.est.6c08101",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43076752/",
-   "summary": {
-    "title_ja": "タイヤ摩耗粒子からの6PPD-キノンのパーティション緩衝溶出",
-    "summary_ja": "本研究は、タイヤ摩耗粒子(TWP)から6PPD-キノン(6PPDQ)が水中へ溶出する挙動を、飽和カラム溶出実験により時間分解して定量した。時間スケールは数時間から数か月に及び、溶出はほぼ線形(α≈1)で、特性時間の粒径依存性は弱く、粒子全体の Fick 拡散では説明できなかった。TWPと水の強い分配が水相濃度を緩衝し、6PPDQの質量輸送を制限するという仮説を立て、よく混合されたカラム反応器(WMCR)モデルで分配係数 Ksw を推定した。",
-    "key_findings_ja": [
-     "TWPからの6PPDQ溶出はほぼ線形で、粒子全体の Fick 拡散モデルとは一致しない",
-     "特性時間の粒径依存性は弱い",
-     "TWP-水分配係数の対数値は log10 Ksw = 4.37 ± 0.22 と推定された",
-     "二区画モデルでは、TWP濃度 cTWP が溶存相へ放出される見かけの割合を強く支配することが示された"
-    ],
-    "method_ja": "室内で生成したTWPを用い、飽和カラムで時間分解溶出実験を行った。WMCR表現により分配係数を推定し、その機構解釈に基づいて水文・沿岸モデルに使える一次の溶出項を導出した。アブストラクトに基づく範囲では、具体的な試料数や実験条件の詳細は不明である。",
-    "significance_ja": "6PPDQの溶出速度論を物理的に裏付けたパラメータ化は、流域や沿岸の移動・残留モデルへの組み込みを可能にし、既往研究の結果のばらつきや実験と現場観測の不一致の解明に寄与しうる。"
-   }
-  },
   {
    "title": "Elucidating organ-specific and cross-organ toxic effects of 6PPDQ in mice via integrated network toxicology and multi-omics analysis.",
    "abstract": "N-(1,3-Dimethylbutyl)-N'-phenyl-p-phenylenediamine quinone (6PPDQ) is an emerging pollutant generated via environmental oxidation of tire-derived 6PPD. Although concerns have been raised about its potential toxicity, the organ-specific and cross-organ toxicological mechanisms in mammalian liver and kidney remain poorly understood. This study aimed to investigate the toxic mechanisms of 6PPDQ in the liver and kidney of mice, with a focus on elucidating both organ-specific damage and correlations in cross-organ toxicity. By integrating network toxicology with molecular docking, we identified potential targets associated with 6PPDQ-induced liver and kidney toxicity. In vivo assessments confirmed concurrent hepatic inflammation, redox imbalance, and renal edema. Multi-omics analysis revealed that 6PPDQ selectively disrupts hepatic arachidonic acid pathways as well as renal arginine metabolism and osmoregulation. Molecular and in vitro functional validations identified p53 and c-Fos as key transcriptional regulators coordinating these interconnected metabolic dysfunctions across organs. This study provides novel insights into the mechanisms of 6PPDQ-induced liver and kidney injury and contributes to the development of organ-specific and cross-organ biomarkers for toxicity caused by environmental pollutants.",
@@ -694,13 +341,17 @@
     "openalex",
     "pubmed"
    ],
+   "study_types": [
+    "animal"
+   ],
    "score": 0.4857142857142857,
    "score_detail": {
     "recency": 0.371,
     "keyword": 1.0,
     "citations": 0.0,
     "matched_keywords": [
-     "6PPDQ"
+     "6PPDQ",
+     "mice"
     ]
    },
    "key": "doi:10.1016/j.ecoenv.2026.121037",
@@ -708,129 +359,50 @@
    "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43019659/",
    "summary": {
     "title_ja": "マウスにおける6PPDQの臓器特異的および臓器間毒性の解明：ネットワーク毒性学とマルチオミクス解析の統合",
-    "summary_ja": "タイヤ由来の6PPDが環境中で酸化されて生じる新興汚染物質6PPDQについて、マウスの肝臓と腎臓における毒性機構を、臓器特異的な損傷と臓器間の相関の両面から検討した。ネットワーク毒性学と分子ドッキングを組み合わせて標的候補を同定し、in vivo試験で肝臓の炎症、酸化還元バランスの乱れ、腎臓の浮腫を確認した。マルチオミクス解析とin vitro機能実験により、p53とc-Fosが両臓器の代謝異常を連動させる転写調節因子として示唆された。",
+    "summary_ja": "タイヤ由来の6PPDが環境中で酸化されて生じる新興汚染物質6PPDQについて、マウスの肝臓と腎臓における毒性機序を、臓器特異的な傷害と臓器間の相関の両面から検討した研究である。ネットワーク毒性学と分子ドッキングを組み合わせて標的候補を同定し、in vivo実験で肝臓の炎症・酸化還元不均衡・腎臓の浮腫を確認した。マルチオミクス解析とin vitro機能実験により、p53とc-Fosが両臓器の代謝異常を連動させる転写制御因子として示唆された。",
     "key_findings_ja": [
-     "6PPDQは肝臓でアラキドン酸経路を選択的に撹乱する",
-     "6PPDQは腎臓でアルギニン代謝と浸透圧調節を撹乱する",
-     "肝臓の炎症、酸化還元の不均衡、腎臓の浮腫が生体内で確認された",
-     "p53とc-Fosが臓器間の代謝異常を連携させる主要な転写調節因子として同定された"
+     "6PPDQは肝臓でアラキドン酸経路を選択的に撹乱することが示された",
+     "6PPDQは腎臓でアルギニン代謝と浸透圧調節を撹乱することが示された",
+     "in vivo実験で肝臓の炎症と酸化還元不均衡、腎臓の浮腫が確認された",
+     "p53とc-Fosが臓器横断的な代謝異常を調整する主要な転写制御因子として同定された"
     ],
-    "method_ja": "ネットワーク毒性学と分子ドッキングで6PPDQ関連の肝障害・腎障害の標的を探索し、マウスを用いたin vivo評価、マルチオミクス解析、in vitro機能検証を組み合わせた。アブストラクトには用量や動物数の詳細は記載されていない。",
-    "significance_ja": "6PPDQの哺乳類における臓器特異的・臓器間毒性の機構を示し、環境汚染物質による肝臓・腎臓障害のバイオマーカー開発に資する知見を提供する。"
-   }
-  },
-  {
-   "title": "Associations of 6PPD-Quinone Exposure with Macrophage-Related LYN, SOCS3, and TIMP2 Signatures in Cardiometabolic Multimorbidity.",
-   "abstract": "N-(1,3-Dimethylbutyl)-N'-phenyl-p-phenylenediamine quinone (6PPDQ) is a widespread tire-derived contaminant linked to cardiotoxicity and metabolic dysfunction, but its role in cardiometabolic multimorbidity (CMM) remains unclear. Using chronic kidney disease, type 2 diabetes, and ischemic heart disease as surrogate models, we combined network toxicology, multi-omics, machine learning, and molecular dynamics (MD) simulations to identify candidate common molecular drivers of 6PPDQ toxicity and CMM pathogenesis. LYN, SOCS3, and TIMP2 were consistently dysregulated across the three disorders. Docking and MD simulations indicated plausible 6PPDQ binding and relative conformational stability to all three proteins, without confirming actual binding or quantitative affinity ranking. Single-cell RNA-seq of diabetic cardiomyopathy (DCM) and diabetic nephropathy (DN) showed predominant enrichment of these targets in macrophages, while CellChat predicted disease-associated communication patterns (macrophage-fibroblast in DCM; macrophage-endothelial in DN). Dose-response screening identified 20 ng/mL-an estimated high-exposure dose under heavy pollution-as the peak-effect concentration for target-gene modulation and M1-marker (iNOS, CD80) induction; it was used thereafter, although extrapolation to typical exposure warrants caution. At this concentration, 6PPDQ induced RAW264.7 morphological remodeling, intracellular ROS accumulation, and M1-like polarization, characterized by upregulation of iNOS, CD80, LYN, and SOCS3, repression of TIMP2, and elevated proinflammatory cytokines (IL-6, TNF-α, IL-1β). These findings associate 6PPDQ-induced macrophage inflammation and ECM-related changes with coordinated LYN/SOCS3/TIMP2 dysregulation, providing a framework linking 6PPDQ exposure to CMM-related inflammatory-fibrotic signatures.",
-   "doi": "10.1016/j.envpol.2026.129550",
-   "pmid": "43051441",
-   "openalex_id": "https://openalex.org/W7235966653",
-   "journal": "Environmental pollution (Barking, Essex : 1987)",
-   "published": "2026-11-18",
-   "cited_by": 0,
-   "authors": [
-    "Yiyi Zhu",
-    "Wei Zhang",
-    "Xiaodan Wang",
-    "Cheng Zhang",
-    "Gaoshan Yang"
-   ],
-   "countries": [
-    "CN"
-   ],
-   "terms": [
-    "6PPDQ",
-    "Cardiometabolic Multimorbidity",
-    "Experimental Validation",
-    "Machine Learning",
-    "Macrophages",
-    "Network Toxicology",
-    "6PPD-quinone",
-    "cardiometabolic multimorbidity",
-    "macrophage polarization",
-    "Lyn kinase",
-    "SOCS3",
-    "TIMP-2",
-    "diabetic cardiomyopathy",
-    "diabetic nephropathy",
-    "chronic kidney disease",
-    "ischemic heart disease",
-    "M1 macrophage polarization",
-    "extracellular matrix",
-    "oxidative stress",
-    "inflammation",
-    "fibrosis",
-    "network toxicology",
-    "molecular dynamics simulation",
-    "protein-ligand docking",
-    "Immunotoxicology and immune responses"
-   ],
-   "sources": [
-    "openalex",
-    "pubmed"
-   ],
-   "score": 0.40714285714285714,
-   "score_detail": {
-    "recency": 0.514,
-    "keyword": 0.5,
-    "citations": 0.0,
-    "matched_keywords": [
-     "6PPDQ"
-    ]
-   },
-   "key": "doi:10.1016/j.envpol.2026.129550",
-   "url": "https://doi.org/10.1016/j.envpol.2026.129550",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43051441/",
-   "summary": {
-    "title_ja": "6PPDキノンへの曝露と、マクロファージ関連のLYN・SOCS3・TIMP2シグネチャーとの関連：心血管代謝多疾患における検討",
-    "summary_ja": "6PPDキノン（6PPDQ）はタイヤ由来の汚染物質で、心毒性や代謝機能障害との関連が示唆されているが、心血管代謝多疾患（CMM）への役割は不明である。本研究は慢性腎臓病、2型糖尿病、虚血性心疾患を代理モデルとして、ネットワーク毒性学、マルチオミクス、機械学習、分子動力学（MD）シミュレーションを組み合わせ、6PPDQ毒性とCMM発症に共通する分子ドライバー候補を探索した。LYN、SOCS3、TIMP2の3つの疾患すべてで一貫した発現異常が認められた。ドッキングとMDシミュレーションでは3タンパク質への結合可能性と構造的安定性が示されたが、実際の結合や定量的な親和性順位は確認されていない。糖尿病性心筋症と糖尿病性腎症の一細胞RNA-seqでは、これら標的はマクロファージに多く発現し、CellChatで疾患関連の細胞間コミュニケーションが予測された。RAW264.7細胞を用いた用量反応解析で20 ng/mLが標的遺伝子変動とM1マーカー誘導のピーク濃度とされ、この濃度で形態変化、活性酸素蓄積、M1様分極（iNOS、CD80上昇、TIMP2抑制、IL-6・TNF-α・IL-1βの増加）が観察された。ただし20 ng/mLは重汚染下での推定高曝露量であり、通常曝露への外挿には注意が必要である。",
-    "key_findings_ja": [
-     "6PPDQは20 ng/mLでRAW264.7マクロファージのM1様分極を誘導し、iNOS・CD80・LYN・SOCS3の上昇とTIMP2の抑制、炎症性サイトカインの増加を示した",
-     "LYN、SOCS3、TIMP2は慢性腎臓病・2型糖尿病・虚血性心疾患で共通して発現異常を示した",
-     "シングルセル解析では、これら標的は糖尿病性心筋症と糖尿病性腎症でマクロファージに主に濃縮されていた",
-     "ドッキングとMDシミュレーションは結合の可能性を示唆したが、実際の結合や親和性の順位は未検証である"
-    ],
-    "method_ja": "ネットワーク毒性学、マルチオミクス解析、機械学習で共通標的を抽出し、ドッキングとMDシミュレーションで結合可能性を評価した。単一細胞RNA-seqとCellChatで細胞間通信を解析し、RAW264.7細胞で用量反応とM1分極・ROS・炎症性サイトカインを検証した。",
-    "significance_ja": "6PPDQが、マクロファージを介した炎症と細胞外マトリックス関連の変化を通じて心血管代謝多疾患に寄与する可能性を示す分子的枠組みを提示する。ただし結果は主に計算解析と単一細胞株での検証に基づき、20 ng/mLは高曝露条件のため、実際の環境曝露リスクへの直接的な適用には慎重な検討が必要である。"
+    "method_ja": "ネットワーク毒性学と分子ドッキングで6PPDQによる肝障害・腎障害の候補標的を同定し、マウスを用いたin vivo評価とマルチオミクス解析を実施した。さらにin vitro機能実験で主要な転写因子を検証した。アブストラクトには用量や投与条件、サンプル数の詳細は記載されていない。",
+    "significance_ja": "6PPDQの肝臓と腎臓における臓器特異的・臓器間の毒性機序を示し、環境汚染物質による毒性の臓器横断的バイオマーカー開発に寄与する可能性がある。ただし本要約はアブストラクトに基づくもので、具体的な数値や詳細な効果量は確認できていない。"
    }
   }
  ],
  "trend": {
-  "overview_ja": "今月は6PPDQ（6PPD-キノン）をテーマに、PubMed 23件・OpenAlex 34件がヒットした。full集計では6PPDQ関連キーワードが全件に含まれ、国別では中国が23件と最多、次いで米国6件。掲載誌はEnvironmental Science & Technology（5件）やEnvironmental Pollution（4件）が多い。研究内容は毒性機序（ネットワーク毒性学、マルチオミクス、酸化ストレス）、環境動態（タイヤ摩耗粒子からの溶出、土壌・河川・海洋堆積物での検出）、ヒットの健康影響（生殖毒性、神経発達、ヒト生体モニタリング）に広がっている。",
+  "overview_ja": "今月の6PPDQ×miceの該当は少数（PubMed 3件、OpenAlex 6件の全件ヒット）で、全件に対する国・掲載誌・キーワード集計の範囲では、6PPDQ（6PPD-quinone）の動物実験による毒性評価が中心です。国別では中国が5件と多数を占め、マカオ1件、メキシコ1件が続きます。主なテーマは、経口曝露による卵母細胞・雌性繁殖能への影響、腸管や肝臓・腎臓などの多臓器毒性、ネットワーク毒性学とマルチオミクスの統合解析です。",
   "trends": [
    {
-    "title": "毒性メカニズム解析（ネットワーク毒性学・マルチオミクス）",
-    "description": "fullのキーワードでは network toxicology が4件、6PPD-quinone 31件、oxidative stress 6件。複数臓器・疾患（腎臓、肝臓、卵巣、副腎皮質癌、糖尿病性腎症など）への予測標的解析が目立つ。"
+    "title": "雌性生殖毒性への注目",
+    "description": "6PPD-quinoneの経口曝露がマウスの卵母細胞発達能や雌性繁殖能を損なうことを示す研究があり、キーワードでもestrous cyclicity、follicular atresia、granulosa cell apoptosisなど卵巣関連語が見られます。"
    },
    {
-    "title": "発生・生殖毒性と行動影響",
-    "description": "ゼブラフィッシュや雌マウスを用いた生殖・発生影響の研究が複数あり（雄偏重の生殖毒性、卵母細胞の発達能、眼の障害など）。一方で成体ゼブラフィッシュでは行動影響が見られなかったとの報告もあり、結果は一様ではない。"
+    "title": "ネットワーク毒性学とマルチオミクスによる多臓器影響解析",
+    "description": "network toxicologyが上位キーワードで2件確認でき、多臓器・クロスオーガン毒性をマルチオミクスで統合解析する研究が目立ちます。"
    },
    {
-    "title": "タイヤ摩耗粒子・環境動態と環境リスク",
-    "description": "タイヤ摩耗粒子からの溶出、道路脇土壌・都市河川堆積物・マングローブでの分布、植物（小麦）への取り込みなど、環境中の挙動とリスク評価が継続的に扱われている。"
+    "title": "代謝経路への作用",
+    "description": "アミノ酸・プリン代謝、アラキドン酸代謝、アルギニン代謝など代謝経路の攪乱が取り上げられています。ナノプラスチックとの複合曝露も扱われています。"
    },
    {
-    "title": "ヒト曝露と生体モニタリング",
-    "description": "中国の高齢者の体内曝露、妊娠期曝露と乳児の神経発達遅延の関連など、ヒトデータが増えつつある。"
-   },
-   {
-    "title": "腸内細菌・微生物応答",
-    "description": "海産二枚貝や魚類の腸内細菌、短鎖脂肪酸軸の関与、土壌微生物群集の変化など、微生物を介した影響の研究も見られる。"
+    "title": "肝・腎毒性と炎症・酸化ストレス",
+    "description": "hepatotoxicity、nephrotoxicity、liver inflammation、redox imbalanceなどの語が並び、肝・腎での毒性と酸化ストレスが評価対象になっています。"
    }
   ],
   "emerging_topics": [
-   "マイクロプラスチックとの複合影響（ポリスチレンナノプラスチックとの共曝露）",
-   "ラマン活性細胞選別など、分解菌を探索する手法",
-   "6PPDQの水酸化代謝物の毒性差",
-   "バイオベース抗劣化剤など、代替素材の開発",
-   "気候ストレス（熱波）下での挙動変化"
+   "6PPD-quinoneの卵巣・雌性繁殖毒性",
+   "ナノプラスチックとの複合曝露",
+   "ネットワーク毒性学と分子ドッキングの併用",
+   "タイヤ摩耗粉じん由来の非排気ガス排出とその健康リスク"
   ],
-  "change_from_last_month_ja": "前月のデータがないため、比較は行えない。",
-  "caveats_ja": "集計のtop_terms等の多くは関連度上位のサンプル（分析対象4件）に基づくため、件数は少なく偏りがあり得る。全体の傾向はfull集計（ヒット全件）を優先して解釈すべきである。国別件数は著者所属等に基づく推定であり、論文数の正確な比率を示すものではない。また、タイトル一覧にはタイヤ由来物質全般や6PPD以外の化合物を扱う論文も含まれる。"
+  "change_from_last_month_ja": "前月の集計データがないため、前月との比較はできません。",
+  "caveats_ja": "今月のヒットは6PPDQ×miceの条件で論文数が少なく（PubMed 3件、OpenAlex 6件）、分析対象もごく少数です。キーワードや掲載誌の件数は1件ずつのものが多く、傾向として断定することはできません。提示されたタイトル一覧には、6PPDQ以外の論文（ヒト研究や細胞実験を含まない動物・環境研究）も含まれます。研究タイプ判定は動物実験1件のみで、ヒト研究や細胞実験の件数は0件でした。"
  },
  "usage": {
-  "input_tokens": 13875,
-  "output_tokens": 4475
- }
+  "input_tokens": 4963,
+  "output_tokens": 1693
+ },
+ "used_fallback_model": false
 }
