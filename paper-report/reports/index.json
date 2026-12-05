@@ -7,6 +7,19 @@
    "paper_count": 0,
    "analyzed": 0,
    "headline": "今月の集計では6PPD-quinonに関する論文はPubMed・OpenAlexともにヒットが0件で、分析対象も0件でした。そのため研究動向の全体像は示せません。"
+  },
+  {
+   "id": "range_2026-07-01_2026-12-05",
+   "kind": "range",
+   "period": {
+    "from": "2026-07-01",
+    "to": "2026-12-05"
+   },
+   "theme": "6PPD-quinone",
+   "generated_at": "2026-12-05T12:50:40+00:00",
+   "paper_count": 15,
+   "analyzed": 677,
+   "headline": "6PPD-quinone（mice AND lung）の今月の集計では、ヒット全件はPubMed 1,578件、OpenAlex 22,953件で、動物実験由来の研究が中心と考えられる。ただし全件集計はmiceの一語のみで、6PPD-qui"
   }
  ]
 }
