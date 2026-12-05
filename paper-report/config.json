@@ -13,7 +13,11 @@
   },
   "model": "claude-haiku-5-5",
   "required_keywords": [
-    "mice"
+    "mice",
+    "repiratory"
   ],
-  "study_type": null
+  "study_type": {
+    "type": "animal",
+    "mode": "prefer"
+  }
 }
