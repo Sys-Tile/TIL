@@ -13,11 +13,10 @@
   },
   "model": "claude-haiku-5-5",
   "required_keywords": [
-    "mice",
     "respiratory"
   ],
   "study_type": {
     "type": "animal",
-    "mode": "prefer"
+    "mode": "only"
   }
 }
