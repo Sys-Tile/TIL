@@ -90,7 +90,19 @@ const MAP = [
   }
   .cell.move   { box-shadow: inset 0 0 0 3px #6fd3ff; background-color: #6f9dbf; }
   .cell.target { box-shadow: inset 0 0 0 3px #ff5a5a; background-color: #b66a5a; }
-  .cell.threat { background-image: linear-gradient(rgba(255,140,60,.35), rgba(255,140,60,.35)); }
+  /* 選択中の味方の攻撃範囲：黄＝銃で届く / 赤＝近接で届く */
+  .cell.rgun   { background-image: linear-gradient(rgba(255,214,50,.55), rgba(255,214,50,.55)); }
+  .cell.rmelee { background-image: linear-gradient(rgba(255,70,70,.55), rgba(255,70,70,.55)); }
+  /* 敵の攻撃範囲（敵にマウスを乗せたとき）：紫の斜線 */
+  .cell.threat { background-image: repeating-linear-gradient(45deg, rgba(170,80,230,.55) 0 6px, transparent 6px 12px); }
+  /* 「このマスに移動したら」の表示では、移動マスの青の上に範囲色をそのまま見せる */
+  .cell.move.rgun, .cell.move.rmelee { background-color: #9b7448; }
+  .cell.foe-gun   { box-shadow: inset 0 0 0 4px #ffd632; }
+  .cell.foe-melee { box-shadow: inset 0 0 0 4px #ff4646; }
+  .legend { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin: 0 3px 0 8px; border-radius: 2px; }
+  .legend.lmove  { background: #6f9dbf; box-shadow: inset 0 0 0 2px #6fd3ff; margin-left: 0; }
+  .legend.lgun   { background: #ffd632; }
+  .legend.lmelee { background: #ff4646; }
   .cell.origin { box-shadow: inset 0 0 0 3px #ffffff; }
 
   #units, #fx { position: absolute; inset: 0; pointer-events: none; }
@@ -174,7 +186,7 @@ const MAP = [
   #endTurn:hover:not(:disabled) { background: #d39d38; }
   #endTurn.pulse { animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 4px rgba(243,201,105,.5); } }
-  #hint { font-size: 13px; color: #b5c6d8; height: 36px; overflow: hidden; }
+  #hint { font-size: 13px; color: #b5c6d8; height: 38px; overflow: hidden; line-height: 1.45; }
   #hover { font-size: 13px; color: #c6d4e3; height: 146px; overflow: hidden; line-height: 1.5; }
   #log { font-size: 14px; line-height: 1.65; height: calc(1.65em * 5 + 22px); overflow: hidden; }
   #log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -241,6 +253,7 @@ let moveTiles = new Map();
 let targets = [];
 let pending = null;  // 銃と近接のどちらでも狙える相手
 let hoverUnit = null;
+let hoverTile = null; // マウスが乗っているマス
 let logs = [];
 
 const $ = id => document.getElementById(id);
@@ -291,8 +304,8 @@ function buildCells() {
     d.className = 'cell' + ((x + y) % 2 ? ' alt' : '') + (isBarrel(x, y) ? ' barrel' : '');
     d.dataset.x = x; d.dataset.y = y;
     d.addEventListener('click', () => onCellClick(x, y));
-    d.addEventListener('mouseenter', () => { hoverUnit = unitAt(x, y) || null; renderCells(); renderHover(); });
-    d.addEventListener('mouseleave', () => { hoverUnit = null; renderCells(); renderHover(); });
+    d.addEventListener('mouseenter', () => { hoverUnit = unitAt(x, y) || null; hoverTile = { x, y }; renderCells(); renderHover(); });
+    d.addEventListener('mouseleave', () => { hoverUnit = null; hoverTile = null; renderCells(); renderHover(); });
     c.appendChild(d);
   }
 }
@@ -628,7 +641,39 @@ function render() {
   renderHover();
 }
 
+// 選択中の味方が、positions のどこかから攻撃できるマス（銃・近接に分けて返す）
+function attackRangeFrom(u, positions) {
+  const gun = new Set(), melee = new Set();
+  const g = u.def.gun && u.loaded ? u.def.gun : null;
+  for (const [px, py] of positions) {
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+      if (isBarrel(x, y)) continue;
+      const d = manhattan(px, py, x, y);
+      if (d < 1) continue;
+      if (u.def.melee && d <= MELEE_RANGE) melee.add(key(x, y));
+      if (g && d >= g.min && d <= g.max) gun.add(key(x, y));
+    }
+  }
+  return { gun, melee };
+}
+
+// いま表示すべき攻撃範囲。移動先を選んでいる間は「移動できる全マスから」、
+// 青いマスにマウスを乗せている間は「そのマスから」、移動後は「今いるマスから」
+function currentAttackRange() {
+  if (phase !== 'player' || !sel) return null;
+  if (mode === 'move') {
+    if (hoverTile && moveTiles.has(key(hoverTile.x, hoverTile.y))) {
+      return { ...attackRangeFrom(sel, [[hoverTile.x, hoverTile.y]]), preview: true };
+    }
+    const pos = [...moveTiles.keys()].map(k => k.split(',').map(Number));
+    return { ...attackRangeFrom(sel, pos), preview: false };
+  }
+  if (mode === 'action') return { ...attackRangeFrom(sel, [[sel.x, sel.y]]), preview: true };
+  return null;
+}
+
 function renderCells() {
+  const range = currentAttackRange();
   const threat = new Set();
   if (hoverUnit && hoverUnit.def.side === 'enemy' && mode !== 'target') {
     // 調べている敵の、今いる場所からの攻撃範囲
@@ -645,7 +690,21 @@ function renderCells() {
                                  (mode === 'choose' && pending && pending.x === x && pending.y === y));
     c.classList.toggle('origin', !!(origin && sel && origin.x === x && origin.y === y && hasMoved()));
     c.classList.toggle('threat', threat.has(k));
+
+    // 攻撃範囲の色分け（近接で届くマスは赤を優先）。全体表示では青い移動マスには重ねない
+    let inMelee = false, inGun = false;
+    if (range && !(mode === 'move' && !range.preview && moveTiles.has(k))) {
+      inMelee = range.melee.has(k);
+      inGun = !inMelee && range.gun.has(k);
+    }
+    c.classList.toggle('rmelee', inMelee);
+    c.classList.toggle('rgun', inGun);
+    const foe = range && unitAt(x, y);
+    const isFoe = foe && foe.def.side === 'enemy';
+    c.classList.toggle('foe-melee', !!(isFoe && range.melee.has(k)));
+    c.classList.toggle('foe-gun', !!(isFoe && !range.melee.has(k) && range.gun.has(k)));
   }
+  renderHint();
 }
 
 function renderUnits() {
@@ -705,23 +764,34 @@ function renderPanel() {
     $('btnMelee').textContent = `${sel.def.melee.name}で斬る（${sel.def.melee.power}）`;
   }
 
+  renderHint();
+}
+
+function renderHint() {
   let hint = '';
   if (phase === 'enemy') hint = '敵が動いています……';
   else if (phase === 'player') {
     if (mode === 'idle') hint = alive('ally').every(u => u.acted) ? '全員行動済み。「ターン終了」を押してください。' : '味方をクリック（行動済みは薄く表示）';
-    else if (mode === 'move') hint = '青いマスをクリックで移動。動かずに行動ボタンを押しても構いません。';
-    else if (mode === 'action') hint = '行動を選んでください（キャンセルで移動を取り消し）。';
+    else if (mode === 'move' || mode === 'action') {
+      const legend = '<span class="legend lmove"></span>移動' +
+        (sel.def.gun ? (sel.loaded ? '<span class="legend lgun"></span>銃で届く' : '<span class="legend lgun"></span>銃（未装填）') : '') +
+        '<span class="legend lmelee"></span>近接で届く';
+      const r = currentAttackRange();
+      const scope = mode === 'action' ? '今いるマスから' : r && r.preview ? 'このマスに移動したら' : '移動できる全マスから';
+      hint = legend + `<br>攻撃範囲：${scope}　` +
+        (mode === 'move' ? '／青いマスで移動' : '／行動を選択');
+    }
     else if (mode === 'target') hint = '赤く光る敵をクリック。';
     else if (mode === 'choose') hint = '銃で撃つか、近接で攻撃するか選んでください。';
   }
-  $('hint').textContent = hint;
+  $('hint').innerHTML = hint;
 }
 
 function renderHover() {
   const h = $('hover');
   if (hoverUnit && hoverUnit !== sel) {
     h.innerHTML = unitInfoHTML(hoverUnit) +
-      (hoverUnit.def.side === 'enemy' ? '<br><span style="color:#ffb27a">橙のマス：この敵が今いる場所から攻撃できる範囲</span>' : '');
+      (hoverUnit.def.side === 'enemy' ? '<br><span style="color:#d3a4ff">紫の斜線：この敵が今いる場所から攻撃できる範囲</span>' : '');
   } else {
     h.innerHTML = '<span style="color:#7d8ea3">ユニットにマウスを乗せると詳しい情報が出ます</span>';
   }
