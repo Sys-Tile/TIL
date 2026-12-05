@@ -3,20 +3,22 @@
  "theme": "6PPDQ",
  "keywords": [
   "6PPDQ",
-  "mice"
+  "mice",
+  "repiratory"
  ],
  "query": {
   "any_of": [
    "6PPDQ"
   ],
   "all_of": [
-   "mice"
+   "mice",
+   "repiratory"
   ],
-  "study_type": null,
+  "study_type": "animal",
   "study_mode": "prefer",
-  "text": "6PPDQ AND mice"
+  "text": "6PPDQ AND mice AND repiratory［動物実験を優先］"
  },
- "generated_at": "2026-12-05T12:02:06+00:00",
+ "generated_at": "2026-12-05T12:05:02+00:00",
  "period": {
   "from": "2026-10-31",
   "to": "2026-12-05"
@@ -24,385 +26,48 @@
  "model": "claude-haiku-5-5",
  "stats": {
   "source_hits": {
-   "pubmed": 3,
-   "openalex": 6,
-   "pubmed_fetched": 3,
-   "openalex_fetched": 6
+   "pubmed": 0,
+   "openalex": 0,
+   "pubmed_fetched": 0,
+   "openalex_fetched": 0
   },
-  "analyzed": 1,
-  "keyword_counts": {
-   "6PPDQ": 1,
-   "mice": 1
-  },
-  "top_terms": [
-   [
-    "network toxicology",
-    2
-   ],
-   [
-    "arginine metabolism",
-    1
-   ],
-   [
-    "p53",
-    1
-   ],
-   [
-    "molecular docking",
-    1
-   ],
-   [
-    "cross-organ",
-    1
-   ],
-   [
-    "arachidonic acid metabolism",
-    1
-   ],
-   [
-    "environmental toxicology and ecotoxicology",
-    1
-   ],
-   [
-    "renal edema",
-    1
-   ],
-   [
-    "biomarkers of toxicity",
-    1
-   ],
-   [
-    "hepatotoxicity",
-    1
-   ],
-   [
-    "c-fos",
-    1
-   ],
-   [
-    "redox imbalance",
-    1
-   ],
-   [
-    "osmoregulation",
-    1
-   ],
-   [
-    "6ppdq",
-    1
-   ],
-   [
-    "multi-omics integration",
-    1
-   ],
-   [
-    "nephrotoxicity",
-    1
-   ],
-   [
-    "p53 and fos",
-    1
-   ],
-   [
-    "liver inflammation",
-    1
-   ]
-  ],
-  "top_journals": [
-   [
-    "Ecotoxicology and environmental safety",
-    1
-   ]
-  ],
-  "top_countries": [
-   [
-    "CN",
-    1
-   ]
-  ],
+  "analyzed": 0,
+  "keyword_counts": {},
+  "top_terms": [],
+  "top_journals": [],
+  "top_countries": [],
   "study_types": {
-   "動物実験": 1,
+   "動物実験": 0,
    "ヒト研究（疫学・臨床）": 0,
    "細胞実験（in vitro）": 0
   },
   "full": {
    "keyword_counts_pubmed": {
-    "6PPDQ": 3
+    "6PPDQ": 0
    },
    "keyword_counts_openalex": {
-    "6PPDQ": 6
+    "6PPDQ": 0
    },
-   "top_countries": [
-    [
-     "China",
-     5
-    ],
-    [
-     "Macao",
-     1
-    ],
-    [
-     "Mexico",
-     1
-    ]
-   ],
-   "top_journals": [
-    [
-     "Ecotoxicology and Environmental Safety",
-     1
-    ],
-    [
-     "Clinical and Molecular Hepatology",
-     1
-    ],
-    [
-     "Chemico-Biological Interactions",
-     1
-    ],
-    [
-     "Journal of Hazardous Materials Advances",
-     1
-    ],
-    [
-     "Journal of Environmental Exposure Assessment",
-     1
-    ],
-    [
-     "JÓVENES EN LA CIENCIA",
-     1
-    ]
-   ],
-   "top_keywords": [
-    [
-     "6PPD-quinone",
-     3
-    ],
-    [
-     "network toxicology",
-     2
-    ],
-    [
-     "6PPD",
-     1
-    ],
-    [
-     "acute toxicity",
-     1
-    ],
-    [
-     "arachidonic acid metabolism",
-     1
-    ],
-    [
-     "arginine metabolism",
-     1
-    ],
-    [
-     "brake wear particles",
-     1
-    ],
-    [
-     "c-fos",
-     1
-    ],
-    [
-     "cancer-associated fibroblasts",
-     1
-    ],
-    [
-     "chemical carcinogenesis",
-     1
-    ],
-    [
-     "chemoresistance",
-     1
-    ],
-    [
-     "cholangiocarcinoma",
-     1
-    ],
-    [
-     "climate stress",
-     1
-    ],
-    [
-     "combined exposure",
-     1
-    ],
-    [
-     "emerging contaminants",
-     1
-    ],
-    [
-     "environmental pollutants",
-     1
-    ],
-    [
-     "epigenetic regulation",
-     1
-    ],
-    [
-     "estrous cyclicity",
-     1
-    ],
-    [
-     "exposure assessment",
-     1
-    ],
-    [
-     "farnesoid X receptor",
-     1
-    ],
-    [
-     "female fertility",
-     1
-    ],
-    [
-     "follicular atresia",
-     1
-    ],
-    [
-     "friction materials",
-     1
-    ],
-    [
-     "gemcitabine combination therapy",
-     1
-    ],
-    [
-     "glycolytic reprogramming",
-     1
-    ],
-    [
-     "granulosa cell apoptosis",
-     1
-    ],
-    [
-     "hepatotoxicity",
-     1
-    ],
-    [
-     "high temperature",
-     1
-    ],
-    [
-     "human health risk",
-     1
-    ],
-    [
-     "lactate",
-     1
-    ]
-   ]
+   "top_countries": [],
+   "top_journals": []
   }
  },
- "papers": [
-  {
-   "title": "Elucidating organ-specific and cross-organ toxic effects of 6PPDQ in mice via integrated network toxicology and multi-omics analysis.",
-   "abstract": "N-(1,3-Dimethylbutyl)-N'-phenyl-p-phenylenediamine quinone (6PPDQ) is an emerging pollutant generated via environmental oxidation of tire-derived 6PPD. Although concerns have been raised about its potential toxicity, the organ-specific and cross-organ toxicological mechanisms in mammalian liver and kidney remain poorly understood. This study aimed to investigate the toxic mechanisms of 6PPDQ in the liver and kidney of mice, with a focus on elucidating both organ-specific damage and correlations in cross-organ toxicity. By integrating network toxicology with molecular docking, we identified potential targets associated with 6PPDQ-induced liver and kidney toxicity. In vivo assessments confirmed concurrent hepatic inflammation, redox imbalance, and renal edema. Multi-omics analysis revealed that 6PPDQ selectively disrupts hepatic arachidonic acid pathways as well as renal arginine metabolism and osmoregulation. Molecular and in vitro functional validations identified p53 and c-Fos as key transcriptional regulators coordinating these interconnected metabolic dysfunctions across organs. This study provides novel insights into the mechanisms of 6PPDQ-induced liver and kidney injury and contributes to the development of organ-specific and cross-organ biomarkers for toxicity caused by environmental pollutants.",
-   "doi": "10.1016/j.ecoenv.2026.121037",
-   "pmid": "43019659",
-   "openalex_id": "https://openalex.org/W7162198783",
-   "journal": "Ecotoxicology and environmental safety",
-   "published": "2026-11-13",
-   "cited_by": 0,
-   "authors": [
-    "Chao Wang",
-    "Shuting Zhong",
-    "Yuejia Wu",
-    "Yankeng Wang",
-    "Jiewei Deng"
-   ],
-   "countries": [
-    "CN"
-   ],
-   "terms": [
-    "6PPDQ",
-    "Cross-organ",
-    "Multi-omics integration",
-    "Network toxicology",
-    "P53 and Fos",
-    "hepatotoxicity",
-    "nephrotoxicity",
-    "arachidonic acid metabolism",
-    "arginine metabolism",
-    "osmoregulation",
-    "p53",
-    "c-fos",
-    "redox imbalance",
-    "liver inflammation",
-    "renal edema",
-    "network toxicology",
-    "molecular docking",
-    "biomarkers of toxicity",
-    "Environmental Toxicology and Ecotoxicology"
-   ],
-   "sources": [
-    "openalex",
-    "pubmed"
-   ],
-   "study_types": [
-    "animal"
-   ],
-   "score": 0.4857142857142857,
-   "score_detail": {
-    "recency": 0.371,
-    "keyword": 1.0,
-    "citations": 0.0,
-    "matched_keywords": [
-     "6PPDQ",
-     "mice"
-    ]
-   },
-   "key": "doi:10.1016/j.ecoenv.2026.121037",
-   "url": "https://doi.org/10.1016/j.ecoenv.2026.121037",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43019659/",
-   "summary": {
-    "title_ja": "マウスにおける6PPDQの臓器特異的および臓器間毒性の解明：ネットワーク毒性学とマルチオミクス解析の統合",
-    "summary_ja": "タイヤ由来の6PPDが環境中で酸化されて生じる新興汚染物質6PPDQについて、マウスの肝臓と腎臓における毒性機序を、臓器特異的な傷害と臓器間の相関の両面から検討した研究である。ネットワーク毒性学と分子ドッキングを組み合わせて標的候補を同定し、in vivo実験で肝臓の炎症・酸化還元不均衡・腎臓の浮腫を確認した。マルチオミクス解析とin vitro機能実験により、p53とc-Fosが両臓器の代謝異常を連動させる転写制御因子として示唆された。",
-    "key_findings_ja": [
-     "6PPDQは肝臓でアラキドン酸経路を選択的に撹乱することが示された",
-     "6PPDQは腎臓でアルギニン代謝と浸透圧調節を撹乱することが示された",
-     "in vivo実験で肝臓の炎症と酸化還元不均衡、腎臓の浮腫が確認された",
-     "p53とc-Fosが臓器横断的な代謝異常を調整する主要な転写制御因子として同定された"
-    ],
-    "method_ja": "ネットワーク毒性学と分子ドッキングで6PPDQによる肝障害・腎障害の候補標的を同定し、マウスを用いたin vivo評価とマルチオミクス解析を実施した。さらにin vitro機能実験で主要な転写因子を検証した。アブストラクトには用量や投与条件、サンプル数の詳細は記載されていない。",
-    "significance_ja": "6PPDQの肝臓と腎臓における臓器特異的・臓器間の毒性機序を示し、環境汚染物質による毒性の臓器横断的バイオマーカー開発に寄与する可能性がある。ただし本要約はアブストラクトに基づくもので、具体的な数値や詳細な効果量は確認できていない。"
-   }
-  }
- ],
+ "papers": [],
  "trend": {
-  "overview_ja": "今月の6PPDQ×miceの該当は少数（PubMed 3件、OpenAlex 6件の全件ヒット）で、全件に対する国・掲載誌・キーワード集計の範囲では、6PPDQ（6PPD-quinone）の動物実験による毒性評価が中心です。国別では中国が5件と多数を占め、マカオ1件、メキシコ1件が続きます。主なテーマは、経口曝露による卵母細胞・雌性繁殖能への影響、腸管や肝臓・腎臓などの多臓器毒性、ネットワーク毒性学とマルチオミクスの統合解析です。",
+  "overview_ja": "今月の検索（6PPDQ AND mice AND repiratory）では、PubMedおよびOpenAlexのヒットがいずれも0件でした。そのため、6PPDQに関する動物実験を含む研究動向は集計上確認できません。分析対象となる論文も0件です。",
   "trends": [
    {
-    "title": "雌性生殖毒性への注目",
-    "description": "6PPD-quinoneの経口曝露がマウスの卵母細胞発達能や雌性繁殖能を損なうことを示す研究があり、キーワードでもestrous cyclicity、follicular atresia、granulosa cell apoptosisなど卵巣関連語が見られます。"
-   },
-   {
-    "title": "ネットワーク毒性学とマルチオミクスによる多臓器影響解析",
-    "description": "network toxicologyが上位キーワードで2件確認でき、多臓器・クロスオーガン毒性をマルチオミクスで統合解析する研究が目立ちます。"
-   },
-   {
-    "title": "代謝経路への作用",
-    "description": "アミノ酸・プリン代謝、アラキドン酸代謝、アルギニン代謝など代謝経路の攪乱が取り上げられています。ナノプラスチックとの複合曝露も扱われています。"
-   },
-   {
-    "title": "肝・腎毒性と炎症・酸化ストレス",
-    "description": "hepatotoxicity、nephrotoxicity、liver inflammation、redox imbalanceなどの語が並び、肝・腎での毒性と酸化ストレスが評価対象になっています。"
+    "title": "該当論文なし",
+    "description": "ヒット件数が0件のため、国・掲載誌・キーワード別の傾向は把握できません。"
    }
   ],
-  "emerging_topics": [
-   "6PPD-quinoneの卵巣・雌性繁殖毒性",
-   "ナノプラスチックとの複合曝露",
-   "ネットワーク毒性学と分子ドッキングの併用",
-   "タイヤ摩耗粉じん由来の非排気ガス排出とその健康リスク"
-  ],
+  "emerging_topics": [],
   "change_from_last_month_ja": "前月の集計データがないため、前月との比較はできません。",
-  "caveats_ja": "今月のヒットは6PPDQ×miceの条件で論文数が少なく（PubMed 3件、OpenAlex 6件）、分析対象もごく少数です。キーワードや掲載誌の件数は1件ずつのものが多く、傾向として断定することはできません。提示されたタイトル一覧には、6PPDQ以外の論文（ヒト研究や細胞実験を含まない動物・環境研究）も含まれます。研究タイプ判定は動物実験1件のみで、ヒト研究や細胞実験の件数は0件でした。"
+  "caveats_ja": "検索語『repiratory』はスペルが『respiratory』の誤りである可能性があります。誤記が検索結果を0件にしている恐れがあるため、検索条件の確認と再実行を推奨します。また、6PPDQは比較的新しい化合物名であり、表記ゆれ（6PPD-quinone、6PPDQ等）も考慮すると検索結果が変わる可能性があります。"
  },
  "usage": {
-  "input_tokens": 4963,
-  "output_tokens": 1693
+  "input_tokens": 1542,
+  "output_tokens": 355
  },
  "used_fallback_model": false
 }
