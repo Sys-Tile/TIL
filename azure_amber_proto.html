@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>蒼琥珀の海賊旗 5分試作版</title>
+<script>
+// =====================================================================
+//  調整用の定数（数値はすべてここで変更できます）
+// =====================================================================
+const RAIN_MISFIRE   = 0.5;   // 雨のときに銃が不発になる確率（0〜1）。1.0 なら雨では必ず不発
+const MAX_TURNS      = 10;    // このターンが終わっても中尉が生きていれば敗北
+const CLOUD_TURN     = 4;     // このターンの開始時に「雲が出てきた」と表示
+const RAIN_START     = 5;     // 雨が始まるターン
+const RAIN_END       = 6;     // 雨が続く最後のターン
+const MELEE_RANGE    = 1;     // 近接攻撃の射程（隣のマス）
+const CELL_SIZE      = 64;    // 1マスの大きさ(px)
+const ENEMY_DELAY_MS = 550;   // 敵が1体動くごとの間（ミリ秒）
+const LOG_LINES      = 5;     // 表示するログの行数
+
+// ユニットの能力。gun: 射程(min〜max)と威力 / melee: 近接の威力 / gun が null なら銃なし
+const UNIT_DEFS = {
+  R: { name: 'レオン', label: 'レ', side: 'ally',  hp: 30, move: 4, leader: true,
+       gun: { name: '拳銃',       min: 1, max: 3, power: 12 }, melee: { name: '剣',       power: 8 } },
+  T: { name: 'トマス', label: 'ト', side: 'ally',  hp: 20, move: 3,
+       gun: { name: '長銃',       min: 2, max: 5, power: 16 }, melee: { name: '短剣',     power: 4 } },
+  B: { name: 'バルド', label: 'バ', side: 'ally',  hp: 36, move: 4,
+       gun: null,                                              melee: { name: '大斧',     power: 12 } },
+  O: { name: '中尉',   label: '尉', side: 'enemy', hp: 30, move: 0, boss: true, ai: 'officer',
+       gun: { name: '拳銃',       min: 1, max: 3, power: 10 }, melee: { name: 'サーベル', power: 8 } },
+  G: { name: '銃兵',   label: '銃', side: 'enemy', hp: 16, move: 3, ai: 'gunner',
+       gun: { name: 'マスケット', min: 2, max: 4, power: 14 }, melee: { name: '銃剣',     power: 4 } },
+  S: { name: '水兵',   label: '水', side: 'enemy', hp: 22, move: 4, ai: 'sailor',
+       gun: null,                                              melee: { name: 'カトラス', power: 8 } },
+};
+
+// 戦場（8×8）。 . = 甲板 / X = 樽（通れないが射撃はさえぎらない） / 英字 = 上の UNIT_DEFS
+const MAP = [
+  '...O....',
+  '.G....G.',
+  '..X.SX..',
+  '........',
+  '..X...X.',
+  '....X...',
+  '........',
+  '.R.T.B..',
+];
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #0d1b2a; color: #e8eef5;
+    font-family: "Yu Gothic UI", "Meiryo", "Segoe UI", sans-serif;
+    user-select: none; -webkit-user-select: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hidden { display: none !important; }
+
+  /* タイトル・結果 */
+  .screen {
+    position: fixed; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 28px;
+    background: radial-gradient(ellipse at center, #1d3a5c 0%, #0d1b2a 70%); z-index: 10;
+  }
+  .screen h1 { font-size: 46px; margin: 0; letter-spacing: 6px; color: #f3c969; text-shadow: 0 2px 12px #000; }
+  .screen h2 { font-size: 64px; margin: 0; letter-spacing: 10px; }
+  .screen p  { margin: 0; font-size: 20px; color: #c6d4e3; }
+  .bigbtn {
+    font: inherit; font-size: 22px; padding: 12px 48px; cursor: pointer;
+    background: #f3c969; color: #1b1b1b; border: none; border-radius: 6px; font-weight: bold;
+  }
+  .bigbtn:hover { background: #ffdc8a; }
+
+  /* ゲーム画面 */
+  #game { display: flex; gap: 24px; align-items: flex-start; }
+  #boardWrap {
+    position: relative; width: calc(var(--cell) * 8); height: calc(var(--cell) * 8);
+    border: 4px solid #6b4a2b; box-shadow: 0 0 0 4px #2a1a0c, 0 8px 30px #000;
+    --cell: 64px;
+  }
+  #cells { position: absolute; inset: 0; display: grid;
+           grid-template-columns: repeat(8, var(--cell)); grid-template-rows: repeat(8, var(--cell)); }
+  .cell { position: relative; cursor: pointer;
+          background: #9b7448; border-right: 1px solid #7a5a36; border-bottom: 1px solid #7a5a36; }
+  .cell.alt { background: #a37b4e; }
+  .cell.barrel::after {
+    content: ''; position: absolute; left: 12px; top: 10px; right: 12px; bottom: 10px;
+    background: repeating-linear-gradient(0deg, #5a3a1c 0 8px, #3d2611 8px 10px);
+    border-radius: 8px; border: 2px solid #2b1a0a;
+  }
+  .cell.move   { box-shadow: inset 0 0 0 3px #6fd3ff; background-color: #6f9dbf; }
+  .cell.target { box-shadow: inset 0 0 0 3px #ff5a5a; background-color: #b66a5a; }
+  .cell.threat { background-image: linear-gradient(rgba(255,140,60,.35), rgba(255,140,60,.35)); }
+  .cell.origin { box-shadow: inset 0 0 0 3px #ffffff; }
+
+  #units, #fx { position: absolute; inset: 0; pointer-events: none; }
+  .unit {
+    position: absolute; width: var(--cell); height: var(--cell);
+    transition: transform .28s ease, opacity .3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .unit .disc {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: bold; color: #fff;
+    border: 3px solid rgba(255,255,255,.85); box-shadow: 0 3px 6px rgba(0,0,0,.5);
+  }
+  .unit.ally  .disc { background: #2f6fd6; }
+  .unit.enemy .disc { background: #c8323a; }
+  .unit.done  { opacity: .45; }
+  .unit.sel .disc { border-color: #ffe066; box-shadow: 0 0 0 3px #ffe066, 0 3px 6px rgba(0,0,0,.5); }
+  .unit .hp {
+    position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; background: rgba(0,0,0,.7); padding: 0 4px; border-radius: 3px; line-height: 14px;
+  }
+  .unit .empty {
+    position: absolute; top: 2px; right: 3px; font-size: 11px; font-weight: bold;
+    background: #222; color: #ffcf4a; border: 1px solid #ffcf4a; padding: 0 3px; border-radius: 3px;
+  }
+  .unit .star { position: absolute; top: 1px; left: 4px; font-size: 13px; color: #ffe066; text-shadow: 0 0 3px #000; }
+
+  .pop {
+    position: absolute; width: var(--cell); text-align: center; font-weight: bold; font-size: 20px;
+    color: #fff; text-shadow: 0 0 4px #000, 0 0 2px #000; animation: pop .9s ease-out forwards;
+  }
+  .pop.dmg { color: #ff6b6b; }
+  .pop.misfire { color: #ffd34a; font-size: 16px; }
+  .pop.info { color: #9be7ff; font-size: 16px; }
+  @keyframes pop { 0% { transform: translateY(10px); opacity: 0; } 20% { opacity: 1; }
+                   100% { transform: translateY(-26px); opacity: 0; } }
+
+  #weatherFx { position: absolute; inset: 0; pointer-events: none; transition: background .6s; }
+  #weatherFx.cloud { background: rgba(30,40,60,.25); }
+  #weatherFx.rain {
+    background:
+      repeating-linear-gradient(105deg, transparent 0 14px, rgba(200,220,255,.28) 14px 15px, transparent 15px 31px),
+      rgba(20,30,55,.35);
+    background-size: 64px 64px, auto;
+    animation: rain .35s linear infinite;
+  }
+  @keyframes rain { from { background-position: 0 0, 0 0; } to { background-position: -12px 64px, 0 0; } }
+
+  #banner {
+    position: absolute; left: 0; right: 0; top: 42%; text-align: center; pointer-events: none;
+    font-size: 26px; font-weight: bold; padding: 10px 0; background: rgba(0,0,0,.65);
+    opacity: 0; transition: opacity .3s;
+  }
+  #banner.show { opacity: 1; }
+
+  /* 右パネル */
+  #panel { width: 380px; display: flex; flex-direction: column; gap: 10px; }
+  .box { background: #172a40; border: 1px solid #2d4a6b; border-radius: 6px; padding: 10px 12px; }
+  #status { display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
+  #weather { font-weight: bold; }
+  #weather.rain { color: #8fd0ff; }
+  #weather.cloud { color: #b9c4d0; }
+  #selInfo { height: 126px; overflow: hidden; font-size: 14px; line-height: 1.6; }
+  #selInfo .nm { font-size: 18px; font-weight: bold; }
+  .bar { height: 8px; background: #33475e; border-radius: 4px; overflow: hidden; margin: 2px 0 4px; }
+  .bar > div { height: 100%; background: #5ad17a; }
+  .loaded { color: #7fe39a; } .unloaded { color: #ffcf4a; font-weight: bold; }
+  .btnrow { display: flex; gap: 8px; }
+  .btn {
+    flex: 1; font: inherit; font-size: 16px; padding: 9px 0; cursor: pointer;
+    background: #2f6fd6; color: #fff; border: none; border-radius: 5px;
+  }
+  .btn:hover:not(:disabled) { background: #4a86ea; }
+  .btn:disabled { background: #34465c; color: #7d8ea3; cursor: default; }
+  .btn.sub { background: #4a5a6e; }
+  .btn.sub:hover:not(:disabled) { background: #5d6f86; }
+  .btn.red { background: #c8323a; }
+  .btn.red:hover:not(:disabled) { background: #e04a52; }
+  #endTurn { background: #b8862b; font-weight: bold; }
+  #endTurn:hover:not(:disabled) { background: #d39d38; }
+  #endTurn.pulse { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 4px rgba(243,201,105,.5); } }
+  #hint { font-size: 13px; color: #b5c6d8; height: 36px; overflow: hidden; }
+  #hover { font-size: 13px; color: #c6d4e3; height: 146px; overflow: hidden; line-height: 1.5; }
+  #log { font-size: 14px; line-height: 1.65; height: calc(1.65em * 5 + 22px); overflow: hidden; }
+  #log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #log div:last-child { color: #fff; font-weight: bold; }
+  #log div { color: #a9bccf; }
+</style>
+</head>
+<body>
+
+<div id="titleScreen" class="screen">
+  <h1>蒼琥珀の海賊旗</h1>
+  <button class="bigbtn" id="startBtn">開始</button>
+</div>
+
+<div id="resultScreen" class="screen hidden">
+  <h2 id="resultTitle">勝利</h2>
+  <p id="resultReason"></p>
+  <p id="resultTurns"></p>
+  <button class="bigbtn" id="retryBtn">もう一度</button>
+</div>
+
+<div id="game" class="hidden">
+  <div id="boardWrap">
+    <div id="cells"></div>
+    <div id="units"></div>
+    <div id="weatherFx"></div>
+    <div id="fx"></div>
+    <div id="banner"></div>
+  </div>
+
+  <div id="panel">
+    <div class="box" id="status"><span id="turnText">ターン 1 / 10</span><span id="weather">☀ 晴れ</span></div>
+    <div class="box" id="selInfo"></div>
+    <div class="btnrow" id="actRow">
+      <button class="btn" id="btnAttack">攻撃</button>
+      <button class="btn" id="btnReload">装填</button>
+      <button class="btn" id="btnWait">待機</button>
+    </div>
+    <div class="btnrow hidden" id="chooseRow">
+      <button class="btn red" id="btnGun">銃</button>
+      <button class="btn red" id="btnMelee">近接</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn sub" id="btnCancel">キャンセル</button>
+      <button class="btn" id="endTurn">ターン終了</button>
+    </div>
+    <div id="hint"></div>
+    <div class="box" id="hover"></div>
+    <div class="box" id="log"></div>
+  </div>
+</div>
+
+<script>
+// =====================================================================
+//  状態
+// =====================================================================
+let units = [];      // 全ユニット
+let turn = 1;
+let phase = 'title'; // 'player' | 'enemy' | 'over'
+let sel = null;      // 選択中の味方
+let mode = 'idle';   // 'idle' | 'move' | 'action' | 'target' | 'choose'
+let origin = null;   // 選択時の位置（キャンセル用）
+let moveTiles = new Map();
+let targets = [];
+let pending = null;  // 銃と近接のどちらでも狙える相手
+let hoverUnit = null;
+let logs = [];
+
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const key = (x, y) => x + ',' + y;
+const inBounds = (x, y) => x >= 0 && y >= 0 && x < 8 && y < 8;
+const isBarrel = (x, y) => MAP[y][x] === 'X';
+const manhattan = (ax, ay, bx, by) => Math.abs(ax - bx) + Math.abs(ay - by);
+const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+const alive = side => units.filter(u => u.alive && u.def.side === side);
+const unitAt = (x, y) => units.find(u => u.alive && u.x === x && u.y === y);
+
+function weatherOf(t) {
+  if (t >= RAIN_START && t <= RAIN_END) return 'rain';
+  if (t === CLOUD_TURN) return 'cloud';
+  return 'sunny';
+}
+
+// =====================================================================
+//  初期化
+// =====================================================================
+function newGame() {
+  units = [];
+  let id = 0;
+  MAP.forEach((row, y) => [...row].forEach((ch, x) => {
+    const def = UNIT_DEFS[ch];
+    if (!def) return;
+    units.push({ id: id++, code: ch, def, name: def.name, x, y, hp: def.hp, loaded: true, acted: false, alive: true });
+  }));
+  // 同じ種類が複数いれば「銃兵A」「銃兵B」と呼び分ける
+  for (const code of Object.keys(UNIT_DEFS)) {
+    const same = units.filter(u => u.code === code);
+    if (same.length > 1) same.forEach((u, i) => u.name += String.fromCharCode(65 + i));
+  }
+  turn = 1; logs = []; sel = null; mode = 'idle'; hoverUnit = null;
+  $('units').innerHTML = ''; $('fx').innerHTML = '';
+  buildCells();
+  log('戦闘開始。中尉（★）を倒せば勝ち。');
+  startTurn();
+}
+
+function buildCells() {
+  const c = $('cells');
+  c.innerHTML = '';
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const d = document.createElement('div');
+    d.className = 'cell' + ((x + y) % 2 ? ' alt' : '') + (isBarrel(x, y) ? ' barrel' : '');
+    d.dataset.x = x; d.dataset.y = y;
+    d.addEventListener('click', () => onCellClick(x, y));
+    d.addEventListener('mouseenter', () => { hoverUnit = unitAt(x, y) || null; renderCells(); renderHover(); });
+    d.addEventListener('mouseleave', () => { hoverUnit = null; renderCells(); renderHover(); });
+    c.appendChild(d);
+  }
+}
+
+function startTurn() {
+  phase = 'player';
+  for (const u of alive('ally')) u.acted = false;
+  let msg = `ターン ${turn}`;
+  if (turn === CLOUD_TURN) { log('雲が出てきた……'); msg += ' — 雲が出てきた'; }
+  if (turn === RAIN_START) { log(`雨が降り出した！ 銃が${Math.round(RAIN_MISFIRE * 100)}%で不発になる`); msg += ' — 雨'; }
+  if (turn === RAIN_END + 1) { log('雨が上がった。'); msg += ' — 雨が上がった'; }
+  banner(msg);
+  render();
+}
+
+// =====================================================================
+//  移動範囲・距離
+// =====================================================================
+// 移動できるマス（key → 歩数）。樽・盤外・相手陣営のユニットは通れない。味方同士はすり抜け可、止まれない
+function reachable(u) {
+  const cost = new Map([[key(u.x, u.y), 0]]);
+  const q = [[u.x, u.y]];
+  while (q.length) {
+    const [x, y] = q.shift();
+    const c = cost.get(key(x, y));
+    if (c >= u.def.move) continue;
+    for (const [dx, dy] of DIRS) {
+      const nx = x + dx, ny = y + dy, k = key(nx, ny);
+      if (!inBounds(nx, ny) || isBarrel(nx, ny) || cost.has(k)) continue;
+      const o = unitAt(nx, ny);
+      if (o && o.def.side !== u.def.side) continue;
+      cost.set(k, c + 1);
+      q.push([nx, ny]);
+    }
+  }
+  const res = new Map();
+  for (const [k, c] of cost) {
+    const [x, y] = k.split(',').map(Number);
+    const o = unitAt(x, y);
+    if (!o || o === u) res.set(k, c);
+  }
+  return res;
+}
+
+// 地形だけを見た歩数（樽のみ障害。敵AIが「近づく」方向を決めるのに使う）
+function terrainDist(sx, sy) {
+  const d = Array.from({ length: 8 }, () => Array(8).fill(Infinity));
+  d[sy][sx] = 0;
+  const q = [[sx, sy]];
+  while (q.length) {
+    const [x, y] = q.shift();
+    for (const [dx, dy] of DIRS) {
+      const nx = x + dx, ny = y + dy;
+      if (!inBounds(nx, ny) || isBarrel(nx, ny) || d[ny][nx] !== Infinity) continue;
+      d[ny][nx] = d[y][x] + 1;
+      q.push([nx, ny]);
+    }
+  }
+  return d;
+}
+
+// =====================================================================
+//  攻撃の可否
+// =====================================================================
+function canGun(a, t, ax = a.x, ay = a.y) {
+  if (!a.def.gun || !a.loaded) return false;
+  const d = manhattan(ax, ay, t.x, t.y);
+  return d >= a.def.gun.min && d <= a.def.gun.max;
+}
+function canMelee(a, t, ax = a.x, ay = a.y) {
+  return !!a.def.melee && manhattan(ax, ay, t.x, t.y) <= MELEE_RANGE;
+}
+function attackTargets(a) {
+  const foes = alive(a.def.side === 'ally' ? 'enemy' : 'ally');
+  return foes.filter(t => canGun(a, t) || canMelee(a, t));
+}
+
+// =====================================================================
+//  行動の処理（味方・敵共通）
+// =====================================================================
+function fire(a, t) {
+  a.loaded = false;
+  const g = a.def.gun;
+  if (weatherOf(turn) === 'rain' && Math.random() < RAIN_MISFIRE) {
+    log(`${a.name}の${g.name}が不発！`);
+    popup(a.x, a.y, '不発', 'misfire');
+    return;
+  }
+  damage(t, g.power, `${a.name}の${g.name}`);
+}
+function melee(a, t) {
+  damage(t, a.def.melee.power, `${a.name}の${a.def.melee.name}`);
+}
+function reload(a) {
+  a.loaded = true;
+  log(`${a.name}は装填した。`);
+  popup(a.x, a.y, '装填', 'info');
+}
+function damage(t, p, src) {
+  t.hp = Math.max(0, t.hp - p);
+  popup(t.x, t.y, '-' + p, 'dmg');
+  if (t.hp === 0) {
+    t.alive = false;
+    log(`${src}が${t.name}に${p}ダメージ。${t.name}は倒れた！`);
+  } else {
+    log(`${src}が${t.name}に${p}ダメージ。`);
+  }
+}
+
+// 勝敗判定。決着したら true
+function checkEnd() {
+  if (phase === 'over') return true;
+  const boss = units.find(u => u.def.boss);
+  const leader = units.find(u => u.def.leader);
+  if (!boss.alive) { endGame(true, `${boss.name}を倒した！`); return true; }
+  if (!leader.alive) { endGame(false, `${leader.name}が倒れた……`); return true; }
+  return false;
+}
+
+function endGame(win, reason) {
+  phase = 'over'; sel = null; mode = 'idle';
+  render();
+  setTimeout(() => {
+    $('resultTitle').textContent = win ? '勝利' : '敗北';
+    $('resultTitle').style.color = win ? '#f3c969' : '#ff7b7b';
+    $('resultReason').textContent = reason;
+    $('resultTurns').textContent = `かかったターン数：${turn}`;
+    $('resultScreen').classList.remove('hidden');
+  }, 1000);
+}
+
+// =====================================================================
+//  プレイヤーの操作
+// =====================================================================
+function select(u) {
+  sel = u; origin = { x: u.x, y: u.y }; mode = 'move';
+  moveTiles = reachable(u);
+  render();
+}
+function deselect() {
+  if (sel && origin) { sel.x = origin.x; sel.y = origin.y; }
+  sel = null; origin = null; mode = 'idle'; targets = []; pending = null;
+  render();
+}
+const hasMoved = () => sel && origin && (sel.x !== origin.x || sel.y !== origin.y);
+
+function onCellClick(x, y) {
+  if (phase !== 'player') return;
+  const u = unitAt(x, y);
+
+  if (mode === 'target') {
+    if (u && targets.includes(u)) return onTargetClick(u);
+    mode = hasMoved() ? 'action' : 'move';   // 狙える相手以外をクリック → 攻撃をやめる
+    return render();
+  }
+  if (mode === 'choose') return;
+
+  if (mode === 'move') {
+    if (u === sel) return deselect();
+    if (u && u.def.side === 'ally' && !u.acted) return select(u);
+    if (moveTiles.has(key(x, y))) {
+      sel.x = x; sel.y = y; mode = 'action';
+      return render();
+    }
+    return;
+  }
+  if (mode === 'action') return; // 移動後は行動ボタンかキャンセルを選ぶ
+
+  if (u && u.def.side === 'ally' && !u.acted) select(u);
+}
+
+function onTargetClick(t) {
+  const g = canGun(sel, t), m = canMelee(sel, t);
+  if (g && m) { pending = t; mode = 'choose'; return render(); }
+  if (g) fire(sel, t); else melee(sel, t);
+  finishAction();
+}
+
+function finishAction() {
+  if (sel) sel.acted = true;
+  sel = null; origin = null; mode = 'idle'; targets = []; pending = null;
+  render();
+  checkEnd();
+}
+
+$('btnAttack').onclick = () => {
+  targets = attackTargets(sel);
+  mode = 'target';
+  render();
+};
+$('btnReload').onclick = () => { reload(sel); finishAction(); };
+$('btnWait').onclick = () => { log(`${sel.name}は待機した。`); finishAction(); };
+$('btnGun').onclick = () => { fire(sel, pending); finishAction(); };
+$('btnMelee').onclick = () => { melee(sel, pending); finishAction(); };
+$('btnCancel').onclick = () => {
+  if (mode === 'target' || mode === 'choose') { mode = hasMoved() ? 'action' : 'move'; pending = null; return render(); }
+  deselect();
+};
+$('endTurn').onclick = () => {
+  if (phase !== 'player') return;
+  if (sel) deselect();
+  enemyPhase();
+};
+
+// =====================================================================
+//  敵の手番
+// =====================================================================
+async function enemyPhase() {
+  phase = 'enemy';
+  render();
+  banner('敵の手番');
+  await sleep(ENEMY_DELAY_MS);
+  for (const e of alive('enemy')) {
+    if (!e.alive) continue;
+    await actEnemy(e);
+    render();
+    if (checkEnd()) return;
+    await sleep(ENEMY_DELAY_MS);
+  }
+  if (turn >= MAX_TURNS) {
+    endGame(false, `${MAX_TURNS}ターンが過ぎ、中尉を取り逃がした……`);
+    return;
+  }
+  turn++;
+  startTurn();
+}
+
+const byLowHp = list => [...list].sort((a, b) => a.hp - b.hp || a.id - b.id)[0];
+
+function gunTargetsAt(e, x, y) { return alive('ally').filter(a => canGun(e, a, x, y)); }
+function meleeTargetsAt(e, x, y) { return alive('ally').filter(a => canMelee(e, a, x, y)); }
+
+function nearestAlly(e) {
+  const d = terrainDist(e.x, e.y);
+  return [...alive('ally')].sort((a, b) => d[a.y][a.x] - d[b.y][b.x] || a.hp - b.hp)[0];
+}
+
+// 目標に地形上もっとも近づけるマスへ移動
+function moveToward(e, target) {
+  const tiles = reachable(e);
+  const dt = terrainDist(target.x, target.y);
+  let best = null;
+  for (const [k, c] of tiles) {
+    const [x, y] = k.split(',').map(Number);
+    const s = [dt[y][x], c];
+    if (!best || s[0] < best.s[0] || (s[0] === best.s[0] && s[1] < best.s[1])) best = { x, y, s };
+  }
+  if (best) { e.x = best.x; e.y = best.y; }
+}
+
+// 銃兵：装填済みなら、撃てる位置まで最小の歩数で移動。なければ最も近い味方へ近づく
+function moveGunner(e) {
+  if (e.loaded) {
+    let best = null;
+    for (const [k, c] of reachable(e)) {
+      const [x, y] = k.split(',').map(Number);
+      if (gunTargetsAt(e, x, y).length && (!best || c < best.c)) best = { x, y, c };
+    }
+    if (best) { e.x = best.x; e.y = best.y; return; }
+  }
+  moveToward(e, nearestAlly(e));
+}
+
+async function actEnemy(e) {
+  const ai = e.def.ai;
+
+  if (ai === 'officer') {
+    const t = gunTargetsAt(e, e.x, e.y);
+    if (t.length) return fire(e, byLowHp(t));
+    if (!e.loaded) return reload(e);
+    return; // 射程内に誰もいない
+  }
+
+  if (ai === 'gunner') {
+    let t = gunTargetsAt(e, e.x, e.y);
+    if (t.length) return fire(e, byLowHp(t));
+    if (!e.loaded) return reload(e);
+    let m = meleeTargetsAt(e, e.x, e.y);
+    if (m.length) return melee(e, byLowHp(m));
+    const bx = e.x, by = e.y;
+    moveGunner(e);
+    if (e.x !== bx || e.y !== by) { render(); await sleep(ENEMY_DELAY_MS * 0.6); }
+    t = gunTargetsAt(e, e.x, e.y);
+    if (t.length) return fire(e, byLowHp(t));
+    m = meleeTargetsAt(e, e.x, e.y);
+    if (m.length) return melee(e, byLowHp(m));
+    return;
+  }
+
+  if (ai === 'sailor') {
+    let m = meleeTargetsAt(e, e.x, e.y);
+    if (m.length) return melee(e, byLowHp(m));
+    const bx = e.x, by = e.y;
+    moveToward(e, nearestAlly(e));
+    if (e.x !== bx || e.y !== by) { render(); await sleep(ENEMY_DELAY_MS * 0.6); }
+    m = meleeTargetsAt(e, e.x, e.y);
+    if (m.length) return melee(e, byLowHp(m));
+  }
+}
+
+// =====================================================================
+//  表示
+// =====================================================================
+function log(s) {
+  logs.push(s);
+  if (logs.length > LOG_LINES) logs.shift();
+  $('log').innerHTML = logs.map(l => `<div>${l}</div>`).join('');
+}
+
+let bannerTimer = null;
+function banner(text) {
+  const b = $('banner');
+  b.textContent = text;
+  b.classList.add('show');
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => b.classList.remove('show'), 1100);
+}
+
+function popup(x, y, text, cls) {
+  const p = document.createElement('div');
+  p.className = 'pop ' + cls;
+  p.textContent = text;
+  p.style.left = x * CELL_SIZE + 'px';
+  p.style.top = y * CELL_SIZE + 8 + 'px';
+  $('fx').appendChild(p);
+  setTimeout(() => p.remove(), 950);
+}
+
+function render() {
+  renderCells();
+  renderUnits();
+  renderPanel();
+  renderHover();
+}
+
+function renderCells() {
+  const threat = new Set();
+  if (hoverUnit && hoverUnit.def.side === 'enemy' && mode !== 'target') {
+    // 調べている敵の、今いる場所からの攻撃範囲
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+      const d = manhattan(x, y, hoverUnit.x, hoverUnit.y);
+      const g = hoverUnit.def.gun && hoverUnit.loaded && d >= hoverUnit.def.gun.min && d <= hoverUnit.def.gun.max;
+      if (d > 0 && (g || d <= MELEE_RANGE)) threat.add(key(x, y));
+    }
+  }
+  for (const c of $('cells').children) {
+    const x = +c.dataset.x, y = +c.dataset.y, k = key(x, y);
+    c.classList.toggle('move', mode === 'move' && moveTiles.has(k));
+    c.classList.toggle('target', (mode === 'target' && targets.some(t => t.x === x && t.y === y)) ||
+                                 (mode === 'choose' && pending && pending.x === x && pending.y === y));
+    c.classList.toggle('origin', !!(origin && sel && origin.x === x && origin.y === y && hasMoved()));
+    c.classList.toggle('threat', threat.has(k));
+  }
+}
+
+function renderUnits() {
+  const layer = $('units');
+  for (const u of units) {
+    let el = layer.querySelector(`[data-id="${u.id}"]`);
+    if (!el) {
+      el = document.createElement('div');
+      el.dataset.id = u.id;
+      layer.appendChild(el);
+    }
+    if (!u.alive) { el.style.opacity = 0; continue; }
+    el.style.opacity = '';
+    el.className = `unit ${u.def.side}` + (u.acted && phase === 'player' ? ' done' : '') + (u === sel ? ' sel' : '');
+    el.style.transform = `translate(${u.x * CELL_SIZE}px, ${u.y * CELL_SIZE}px)`;
+    el.innerHTML =
+      `<div class="disc">${u.def.label}</div>` +
+      `<div class="hp">${u.hp}</div>` +
+      (u.def.gun && !u.loaded ? `<div class="empty">空</div>` : '') +
+      (u.def.leader || u.def.boss ? `<div class="star">★</div>` : '');
+  }
+}
+
+function unitInfoHTML(u) {
+  const pct = Math.round(u.hp / u.def.hp * 100);
+  const gun = u.def.gun
+    ? `${u.def.gun.name}：射程${u.def.gun.min}〜${u.def.gun.max}・威力${u.def.gun.power}　` +
+      (u.loaded ? '<span class="loaded">装填済み</span>' : '<span class="unloaded">未装填</span>')
+    : '銃なし';
+  return `<div class="nm">${u.name}${u.def.leader ? '（倒れたら敗北）' : ''}${u.def.boss ? '（倒せば勝利）' : ''}</div>` +
+    `HP ${u.hp} / ${u.def.hp}<div class="bar"><div style="width:${pct}%"></div></div>` +
+    `${gun}<br>${u.def.melee.name}：威力${u.def.melee.power}　移動 ${u.def.move}`;
+}
+
+function renderPanel() {
+  $('turnText').textContent = `ターン ${turn} / ${MAX_TURNS}`;
+  const w = weatherOf(turn);
+  const W = $('weather');
+  W.className = w;
+  W.textContent = w === 'rain' ? `☂ 雨（不発${Math.round(RAIN_MISFIRE * 100)}%）` : w === 'cloud' ? '☁ 曇り（次は雨）' : '☀ 晴れ';
+
+  $('selInfo').innerHTML = sel ? unitInfoHTML(sel) : '<span style="color:#7d8ea3">味方（青）をクリックして選んでください</span>';
+
+  const acting = phase === 'player' && sel && (mode === 'move' || mode === 'action');
+  $('btnAttack').disabled = !(acting && attackTargets(sel).length);
+  $('btnReload').disabled = !(acting && sel.def.gun && !sel.loaded);
+  $('btnWait').disabled = !acting;
+  $('btnCancel').disabled = !(phase === 'player' && sel);
+  $('endTurn').disabled = phase !== 'player';
+  $('endTurn').classList.toggle('pulse', phase === 'player' && alive('ally').every(u => u.acted));
+
+  const choosing = mode === 'choose' && pending;
+  $('actRow').classList.toggle('hidden', !!choosing);
+  $('chooseRow').classList.toggle('hidden', !choosing);
+  if (choosing) {
+    $('btnGun').textContent = `${sel.def.gun.name}で撃つ（${sel.def.gun.power}）`;
+    $('btnMelee').textContent = `${sel.def.melee.name}で斬る（${sel.def.melee.power}）`;
+  }
+
+  let hint = '';
+  if (phase === 'enemy') hint = '敵が動いています……';
+  else if (phase === 'player') {
+    if (mode === 'idle') hint = alive('ally').every(u => u.acted) ? '全員行動済み。「ターン終了」を押してください。' : '味方をクリック（行動済みは薄く表示）';
+    else if (mode === 'move') hint = '青いマスをクリックで移動。動かずに行動ボタンを押しても構いません。';
+    else if (mode === 'action') hint = '行動を選んでください（キャンセルで移動を取り消し）。';
+    else if (mode === 'target') hint = '赤く光る敵をクリック。';
+    else if (mode === 'choose') hint = '銃で撃つか、近接で攻撃するか選んでください。';
+  }
+  $('hint').textContent = hint;
+}
+
+function renderHover() {
+  const h = $('hover');
+  if (hoverUnit && hoverUnit !== sel) {
+    h.innerHTML = unitInfoHTML(hoverUnit) +
+      (hoverUnit.def.side === 'enemy' ? '<br><span style="color:#ffb27a">橙のマス：この敵が今いる場所から攻撃できる範囲</span>' : '');
+  } else {
+    h.innerHTML = '<span style="color:#7d8ea3">ユニットにマウスを乗せると詳しい情報が出ます</span>';
+  }
+}
+
+// =====================================================================
+//  画面遷移
+// =====================================================================
+$('startBtn').onclick = () => {
+  $('titleScreen').classList.add('hidden');
+  $('game').classList.remove('hidden');
+  newGame();
+};
+$('retryBtn').onclick = () => {
+  $('resultScreen').classList.add('hidden');
+  newGame();
+};
+document.documentElement.style.setProperty('--cell', CELL_SIZE + 'px');
+$('boardWrap').style.setProperty('--cell', CELL_SIZE + 'px');
+</script>
+</body>
+</html>
