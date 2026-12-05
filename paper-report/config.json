@@ -12,9 +12,7 @@
     "citations": 0.2
   },
   "model": "claude-haiku-5-5",
-  "required_keywords": [
-    "respiratory"
-  ],
+  "required_keywords": [],
   "study_type": {
     "type": "animal",
     "mode": "only"
