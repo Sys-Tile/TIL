@@ -1,8 +1,6 @@
 {
-  "theme": "6PPD-quinon",
-  "keywords": [
-    "6PPD-quinon"
-  ],
+  "theme": "6PPD-quinone",
+  "keywords": [],
   "lookback_days": 35,
   "max_candidates_per_source": 500,
   "top_n": 15,
@@ -12,9 +10,14 @@
     "citations": 0.2
   },
   "model": "claude-haiku-5-5",
-  "required_keywords": [],
+  "required_keywords": [
+    "mice",
+    "lung"
+  ],
   "study_type": {
     "type": "animal",
     "mode": "prefer"
-  }
+  },
+  "date_from": "2026-07-01",
+  "date_to": "2027-01-31"
 }
