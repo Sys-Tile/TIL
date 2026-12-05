@@ -160,6 +160,10 @@
   const bindRerun = () => $app.querySelectorAll("[data-rerun]").forEach((b) =>
     b.addEventListener("click", () => rerunReport(b)));
 
+  // 期間指定のレポートは ID ではなく期間で表示します
+  const reportLabel = (r) => (String(r.id).startsWith("range_") && r.period
+    ? `${r.period.from}〜${r.period.to}` : r.id);
+
   // ---------------------------------------------------------------- 画面: 一覧
   async function viewList() {
     setHeader("論文レポート", false);
@@ -179,7 +183,7 @@
     }
     $app.innerHTML = rerunButtonHTML + reports.map((r) => `
       <a class="card" href="#/r/${encodeURIComponent(r.id)}">
-        <h2>${esc(r.id)} ${esc(r.theme)}</h2>
+        <h2>${esc(reportLabel(r))} ${esc(r.theme)}</h2>
         <div class="meta">注目論文 ${num(r.paper_count)} 本 ・ 分析 ${num(r.analyzed)} 件</div>
         ${r.headline ? `<p class="clamp">${esc(r.headline)}</p>` : ""}
       </a>`).join("");
@@ -188,16 +192,17 @@
 
   // ---------------------------------------------------------------- 画面: レポート詳細
   async function viewReport(id, tab) {
-    setHeader(id, true);
+    setHeader(id.startsWith("range_") ? "期間指定" : id, true);
     spinner();
     let r;
     try { r = await getReport(id); } catch (e) {
       $app.innerHTML = `<p class="error">${esc(e.message)}</p>`;
       return;
     }
-    const tabs = [["papers", "論文"], ["trend", "トレンド"], ["stats", "集計"]];
+    const tabs = [["papers", "論文"], ["hits", "一覧"], ["trend", "トレンド"], ["stats", "集計"]];
     const current = tabs.some(([k]) => k === tab) ? tab : "papers";
-    const body = current === "trend" ? trendHTML(r) : current === "stats" ? statsHTML(r) : papersHTML(r);
+    const body = current === "trend" ? trendHTML(r) : current === "stats" ? statsHTML(r)
+      : current === "hits" ? hitsHTML(r) : papersHTML(r);
     $app.innerHTML = `
       <div class="tabs" role="tablist">
         ${tabs.map(([k, label]) => `<button role="tab" aria-selected="${k === current}" data-tab="${k}">${label}</button>`).join("")}
@@ -205,6 +210,17 @@
       ${body}
       ${rerunButtonHTML}`;
     bindRerun();
+    const filter = document.getElementById("h-filter");
+    if (filter) filter.addEventListener("input", () => {
+      const t = filter.value.trim().toLowerCase();
+      let shown = 0;
+      $app.querySelectorAll("[data-hit]").forEach((el) => {
+        const ok = !t || el.dataset.hit.includes(t);
+        el.hidden = !ok;
+        if (ok) shown++;
+      });
+      document.getElementById("h-count").textContent = shown;
+    });
     $app.querySelectorAll("[data-tab]").forEach((b) =>
       b.addEventListener("click", () => { location.replace(`#/r/${encodeURIComponent(id)}/${b.dataset.tab}`); }));
   }
@@ -219,6 +235,26 @@
           ${s ? `<p class="clamp">${esc(s.summary_ja)}</p>` : ""}
         </a>`;
     }).join("") || '<p class="empty">論文はありません</p>';
+  }
+
+  const STUDY_SHORT = { animal: "動物実験", human: "ヒト研究", in_vitro: "細胞実験" };
+  function hitsHTML(r) {
+    const hits = r.hits;
+    if (!hits) return '<p class="empty">このレポートには一覧がありません。<br>取り直すと作られます。</p>';
+    if (!hits.length) return '<p class="empty">条件に合う論文はありませんでした</p>';
+    const hitsTotal = r.stats?.source_hits || {};
+    return `
+      <p class="note">検索で取得した候補のうち、条件に合った論文です（関連度の高い順、最大500件）。
+        ヒット件数（PubMed ${num(hitsTotal.pubmed)} 件 / OpenAlex ${num(hitsTotal.openalex)} 件）が多いときは、全件ではありません。★は要約した論文です。</p>
+      <label>絞り込み<input type="text" id="h-filter" autocapitalize="off" placeholder="タイトル・雑誌名で絞り込み"></label>
+      <p class="note"><span id="h-count">${hits.length}</span> 件</p>
+      ${hits.map((h) => `
+        <a class="card hit" href="${safeUrl(h.url)}" target="_blank" rel="noopener"
+           data-hit="${esc(`${h.title} ${h.journal}`.toLowerCase())}">
+          <h3>${h.summarized ? "★ " : ""}${esc(h.title)}</h3>
+          <div class="meta">${esc([h.journal, h.published, `被引用 ${num(h.cited_by)}`,
+            (h.study_types || []).map((t) => STUDY_SHORT[t] || t).join("、")].filter(Boolean).join(" ・ "))}</div>
+        </a>`).join("")}`;
   }
 
   function trendHTML(r) {
@@ -428,12 +464,34 @@
         </select></label>
         <p class="note">「これだけ集める」は検索条件に加えて絞り込み、「優先する」は当てはまる論文の点数を上げ、「除外する」は当てはまる論文を外します。種類の判定は MeSH とアブストラクトの語による推定なので、取りこぼしや誤判定があります。</p>
         <div class="card"><p class="note">検索条件</p><p id="c-query">${esc(queryText(config))}</p></div>
+        <h3>検索期間</h3>
+        <label>期間の決め方<select id="c-pmode">
+          <option value="recent" ${config.date_from ? "" : "selected"}>直近の日数で指定</option>
+          <option value="range" ${config.date_from ? "selected" : ""}>日付で指定</option>
+        </select></label>
+        <div id="c-recent" ${config.date_from ? "hidden" : ""}>
+          <label>直近何日分<input type="number" id="c-days" min="7" max="1825" value="${Number(config.lookback_days) || 35}"></label>
+        </div>
+        <div id="c-range" ${config.date_from ? "" : "hidden"}>
+          <label>開始日<input type="date" id="c-from" value="${esc(config.date_from || "")}"></label>
+          <label>終了日<input type="date" id="c-to" value="${esc(config.date_to || "")}"></label>
+          <p class="note">日付での指定は「レポートを取り直す」のときだけ使われ、月ごとのレポートとは別のレポートとして作られます。既に紹介した論文も含めて選びます。毎月1日の自動作成は、いつも「直近の日数」で作られます。</p>
+        </div>
+        <p class="note">期間を長くすると、ヒット件数が多くなり、各データベースから関連度の高い500件までしか取り込めません。</p>
         <label>要約する本数<input type="number" id="c-topn" min="1" max="20" value="${Number(config.top_n) || 10}"></label>
         <button class="btn" id="c-save">変更を保存</button>`;
       // 再描画の前に、入力中のテーマ・本数・研究の種類を取り込んでおく（消えないように）
       const syncFields = () => {
         config.theme = document.getElementById("c-theme").value;
         config.top_n = Math.min(20, Math.max(1, Number(document.getElementById("c-topn").value) || 10));
+        config.lookback_days = Math.min(1825, Math.max(7, Number(document.getElementById("c-days").value) || 35));
+        if (document.getElementById("c-pmode").value === "range") {
+          config.date_from = document.getElementById("c-from").value || null;
+          config.date_to = document.getElementById("c-to").value || null;
+        } else {
+          config.date_from = null;
+          config.date_to = null;
+        }
         const t = document.getElementById("c-stype").value;
         config.study_type = t ? { type: t, mode: document.getElementById("c-smode").value } : null;
       };
@@ -452,6 +510,10 @@
         if (k && !config.keywords.includes(k) && !config.required_keywords.includes(k)) listOf(kind).push(k);
         renderConfig();
       }));
+      document.getElementById("c-pmode").addEventListener("change", (e) => {
+        document.getElementById("c-recent").hidden = e.target.value === "range";
+        document.getElementById("c-range").hidden = e.target.value !== "range";
+      });
       ["c-stype", "c-smode"].forEach((id) => document.getElementById(id).addEventListener("change", () => {
         syncFields();
         document.getElementById("c-query").textContent = queryText(config);
@@ -459,6 +521,10 @@
       document.getElementById("c-save").addEventListener("click", async (ev) => {
         syncFields();
         if (!config.keywords.length && !config.required_keywords.length) { msg("キーワードを1つ以上設定してください", true); return; }
+        if (document.getElementById("c-pmode").value === "range") {
+          if (!config.date_from || !config.date_to) { msg("開始日と終了日を入力してください", true); return; }
+          if (config.date_from > config.date_to) { msg("開始日が終了日より後になっています", true); return; }
+        }
         const cred = await credentials();
         if (!cred) return;
         ev.target.disabled = true;
@@ -469,13 +535,14 @@
             config: {
               theme: config.theme, keywords: config.keywords, required_keywords: config.required_keywords,
               study_type: config.study_type, top_n: config.top_n,
+              lookback_days: config.lookback_days, date_from: config.date_from, date_to: config.date_to,
             },
           });
           config = res.config;
           try { localStorage.setItem("cache:config.json", JSON.stringify(config)); } catch { /* 無視 */ }
           renderConfig();
-          if (!("required_keywords" in config)) {
-            msg("保存されましたが、変更用サーバーが古いため AND 条件と研究の種類は保存されていません。Worker を更新してください", true);
+          if (!("required_keywords" in config) || !("date_from" in config)) {
+            msg("保存されましたが、変更用サーバーが古いため 新しい項目（AND 条件・研究の種類・期間）が保存されていない可能性があります。Worker を更新してください", true);
           } else {
             msg("保存されました。次回のレポートから反映されます");
           }

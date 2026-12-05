@@ -82,7 +82,7 @@ ul.findings { margin: 6px 0 0; padding-left: 1.2em; }
 .chip button { border: 0; background: none; color: inherit; font-size: 15px; padding: 0 0 0 4px; cursor: pointer; }
 details summary { cursor: pointer; color: var(--accent); }
 .abstract { font-size: 14px; white-space: pre-wrap; }
-input[type=text], input[type=password], input[type=number], select {
+input[type=text], input[type=password], input[type=number], input[type=date], select {
   width: 100%; min-height: 44px; padding: 8px 12px; margin: 4px 0 10px; font-size: 16px;
   border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text);
 }
@@ -109,3 +109,6 @@ dialog { border: 0; border-radius: 16px; padding: 18px; width: min(92vw, 420px);
 dialog::backdrop { background: rgba(0,0,0,.45); }
 dialog h2 { margin: 0 0 4px; font-size: 18px; }
 .rerun { margin-top: 18px; }
+
+.hit h3 { font-size: 14px; color: var(--text); font-weight: 600; }
+[hidden] { display: none !important; }
