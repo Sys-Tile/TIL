@@ -1,0 +1,66 @@
+# 論文収集・要約レポート（大気汚染）
+
+設定したキーワードに関連する査読済み論文を毎月集め、上位10本を日本語で要約し、全体のトレンドレポートを作ります。
+処理は GitHub Actions で動き、結果はこのリポジトリの `paper-report/reports/` に保存されます。iPhone アプリはそれを読むだけなので、サーバーは不要です。
+
+```
+GitHub Actions（毎月1日 9:00 JST）
+  ├─ PubMed（E-utilities） ┐
+  ├─ OpenAlex              ┴→ 重複除去・既出除外 → スコア付け → 上位10本
+  ├─ Claude Haiku 5.5 で要約・翻訳、ヒット全件の集計からトレンド分析
+  └─ reports/YYYY-MM.json / .md をコミット
+iPhone アプリ（SwiftUI）
+  └─ GitHub API で reports/ を読む・config.json のキーワードを編集・手動実行
+```
+
+## 選定ルール
+
+- **査読済みのみ**: PubMed は `journal article[pt]` を必須にし、プレプリント・撤回・訂正・コメント・論説・レターを除外。OpenAlex は `type:article` かつ掲載先が `journal` のものに絞り、撤回論文とプレプリントサーバー名を除外します。
+- **スコア** = 新しさ×0.5 ＋ キーワード関連度×0.3 ＋ 引用数×0.2（`config.json` の `weights` で変更可）
+  - 新しさ: 対象期間（既定45日）の中で新しいほど高い
+  - キーワード関連度: タイトル一致は2点、アブストラクト・MeSH一致は1点
+  - 引用数: OpenAlex の被引用数（対数）
+- 過去のレポートで紹介した論文（`reports/seen.json`）は再掲しません。
+- トレンドレポートは上位10本だけでなく、ヒットした論文全体の集計（キーワード別件数・頻出用語・掲載誌・国・前月比）をもとに作ります。
+
+## セットアップ
+
+1. リポジトリの **Settings → Secrets and variables → Actions** に `ANTHROPIC_API_KEY` を登録します。
+   任意で `OPENALEX_API_KEY`（無料、[OpenAlex](https://openalex.org/) で取得）と `NCBI_API_KEY` も登録できます。
+2. **Actions → Monthly paper report → Run workflow** で一度手動実行して、`reports/` にレポートができることを確認します。
+3. スケジュール実行は **既定ブランチ** にあるワークフローだけが動きます。この変更が既定ブランチに入っている必要があります。
+
+ローカルで試すとき:
+
+```bash
+cd paper-report
+pip install -r requirements.txt
+python scripts/collect.py --no-llm      # Claude を呼ばずに収集・選定だけ
+ANTHROPIC_API_KEY=... python scripts/collect.py
+```
+
+## 費用の目安
+
+Claude Haiku 5.5（入力 $0.10 / 出力 $0.50 per 1M tokens）で、1回あたり入力 約3〜5万トークン、出力 約1万トークン程度の想定です。月数セント程度に収まる見込みですが、実際の使用量は各レポートの `usage` に記録されます。
+
+## iPhone アプリ
+
+`ios/` に SwiftUI のソースがあります（iOS 17 以上）。
+
+1. Mac に Xcode と [XcodeGen](https://github.com/yonaskolb/XcodeGen) を入れ、`cd paper-report/ios && xcodegen` で `PaperReport.xcodeproj` を作ります。
+2. Xcode でプロジェクトを開き、Signing でご自身の Apple ID のチームを選んで、iPhone を接続して実行します。
+   無料の Apple ID の場合、アプリは7日ごとに再インストールが必要です。Apple Developer Program（年額）なら1年有効です。
+3. アプリの設定画面で、オーナー `Sys-Tile`・リポジトリ `TIL` を確認します。キーワードの変更と「今すぐ作成」を使うには、
+   このリポジトリだけに **Contents: Read and write** と **Actions: Read and write** を付けた Fine-grained token を登録してください。
+
+### 画面
+
+- レポート一覧（月ごと）
+- レポート詳細: 「論文」（日本語タイトル・要約・主な知見・方法・意義・元URL）／「トレンド」／「集計」（キーワード別件数のグラフなど）
+- 設定: リポジトリ、トークン、テーマ・キーワード・本数の編集、手動実行
+
+## 注意
+
+- このリポジトリは公開リポジトリなので、レポートとキーワードは誰でも見られます。非公開にしたい場合はリポジトリを private にし、アプリにトークンを登録すれば読めます。
+- 要約はアブストラクトだけをもとにした機械要約です。重要な判断には必ず原文を確認してください。
+- 「査読済み」の判定は掲載先の種別による近似です。OpenAlex には査読の有無そのものを示す項目がないため、まれに査読のない雑誌記事が混じる可能性があります。

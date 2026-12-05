@@ -1,0 +1,656 @@
+"""月1回の論文収集・要約レポート生成スクリプト。
+
+流れ:
+  1. PubMed と OpenAlex から、設定したキーワードに合う査読誌掲載の論文を集める
+  2. DOI / PMID で重複をまとめ、過去に紹介した論文を除く
+  3. 新しさ > キーワード関連度 > 引用数 の重みでスコアを付け、上位 N 本を選ぶ
+  4. Claude (既定: claude-haiku-5-5) で上位 N 本を日本語で要約
+  5. ヒットした全件の集計をもとに、トレンドレポートを作る
+  6. reports/ に JSON と Markdown を書き出す
+
+環境変数:
+  ANTHROPIC_API_KEY  必須（--no-llm のときは不要）
+  OPENALEX_API_KEY   任意（無料キー。なくても月1回の実行なら足ります）
+  NCBI_API_KEY       任意
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from collections import Counter
+from dataclasses import asdict, dataclass, field
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG_PATH = ROOT / "config.json"
+REPORTS_DIR = ROOT / "reports"
+SEEN_PATH = REPORTS_DIR / "seen.json"
+INDEX_PATH = REPORTS_DIR / "index.json"
+
+USER_AGENT = "paper-report/1.0 (personal research digest)"
+
+# 査読を経ないプレプリントサーバー。OpenAlex 側で source.type=journal に絞った上で、念のため除外します。
+PREPRINT_HOSTS = (
+    "arxiv", "biorxiv", "medrxiv", "chemrxiv", "ssrn", "research square",
+    "researchsquare", "preprints.org", "eartharxiv", "essoar", "authorea",
+    "osf preprints", "zenodo", "techrxiv",
+)
+
+
+# ---------------------------------------------------------------------------
+# データ構造
+# ---------------------------------------------------------------------------
+
+@dataclass
+class Paper:
+    title: str
+    abstract: str = ""
+    doi: str | None = None
+    pmid: str | None = None
+    openalex_id: str | None = None
+    journal: str = ""
+    published: str | None = None  # YYYY-MM-DD
+    cited_by: int = 0
+    authors: list[str] = field(default_factory=list)
+    countries: list[str] = field(default_factory=list)
+    terms: list[str] = field(default_factory=list)  # MeSH / キーワード / トピック
+    sources: list[str] = field(default_factory=list)  # "pubmed", "openalex"
+    score: float = 0.0
+    score_detail: dict = field(default_factory=dict)
+
+    @property
+    def key(self) -> str:
+        if self.doi:
+            return "doi:" + self.doi.lower()
+        if self.pmid:
+            return "pmid:" + self.pmid
+        return "oa:" + (self.openalex_id or self.title.lower())
+
+    @property
+    def url(self) -> str:
+        if self.doi:
+            return "https://doi.org/" + self.doi
+        if self.pmid:
+            return f"https://pubmed.ncbi.nlm.nih.gov/{self.pmid}/"
+        return self.openalex_id or ""
+
+    @property
+    def pubmed_url(self) -> str | None:
+        return f"https://pubmed.ncbi.nlm.nih.gov/{self.pmid}/" if self.pmid else None
+
+
+# ---------------------------------------------------------------------------
+# HTTP
+# ---------------------------------------------------------------------------
+
+def http_get(url: str, params: dict, accept: str = "application/json", retries: int = 4) -> bytes:
+    full = url + "?" + urllib.parse.urlencode(params)
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(full, headers={"User-Agent": USER_AGENT, "Accept": accept})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return resp.read()
+        except Exception as e:  # noqa: BLE001 - ネットワークの一時エラーは再試行
+            last_err = e
+            time.sleep(2 ** attempt)
+    raise RuntimeError(f"GET failed: {url}: {last_err}")
+
+
+def normalize_doi(doi: str | None) -> str | None:
+    if not doi:
+        return None
+    doi = doi.strip()
+    doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", doi, flags=re.I)
+    return doi or None
+
+
+# ---------------------------------------------------------------------------
+# PubMed (NCBI E-utilities)
+# ---------------------------------------------------------------------------
+
+EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+
+
+def pubmed_query(keywords: list[str]) -> str:
+    kw = " OR ".join(f'"{k}"[tiab]' for k in keywords)
+    # 査読誌掲載の論文に絞る: Journal Article を必須にし、プレプリント・撤回・訂正などを除外
+    return (
+        f"({kw}) AND journal article[pt] "
+        "NOT preprint[pt] NOT retracted publication[pt] NOT published erratum[pt] "
+        "NOT comment[pt] NOT editorial[pt] NOT letter[pt] NOT news[pt]"
+    )
+
+
+def fetch_pubmed(keywords: list[str], start: date, end: date, limit: int) -> tuple[list[Paper], int]:
+    common = {"db": "pubmed"}
+    if os.environ.get("NCBI_API_KEY"):
+        common["api_key"] = os.environ["NCBI_API_KEY"]
+    search = json.loads(http_get(f"{EUTILS}/esearch.fcgi", {
+        **common,
+        "term": pubmed_query(keywords),
+        "datetype": "edat",  # PubMed に登録された日。新着を拾うにはこれが確実
+        "mindate": start.strftime("%Y/%m/%d"),
+        "maxdate": end.strftime("%Y/%m/%d"),
+        "retmax": limit,
+        "sort": "pub_date",
+        "retmode": "json",
+    }))
+    ids = search.get("esearchresult", {}).get("idlist", [])
+    total = int(search.get("esearchresult", {}).get("count", 0))
+    print(f"PubMed: {total} hits, fetching {len(ids)}", file=sys.stderr)
+    papers: list[Paper] = []
+    for i in range(0, len(ids), 100):
+        xml = http_get(f"{EUTILS}/efetch.fcgi", {**common, "id": ",".join(ids[i:i + 100]), "retmode": "xml"},
+                       accept="application/xml")
+        papers.extend(parse_pubmed_xml(xml))
+        time.sleep(0.4)
+    return papers, total
+
+
+MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], start=1)}
+
+
+def _pubmed_date(node: ET.Element | None) -> str | None:
+    if node is None:
+        return None
+    y = node.findtext("Year")
+    if not y:
+        return None
+    m = node.findtext("Month") or "1"
+    d = node.findtext("Day") or "1"
+    m = MONTHS.get(m[:3].lower(), None) if not m.isdigit() else int(m)
+    try:
+        return date(int(y), int(m or 1), int(d)).isoformat()
+    except ValueError:
+        return None
+
+
+def parse_pubmed_xml(xml: bytes) -> list[Paper]:
+    root = ET.fromstring(xml)
+    out: list[Paper] = []
+    for art in root.findall(".//PubmedArticle"):
+        mc = art.find("MedlineCitation")
+        if mc is None:
+            continue
+        a = mc.find("Article")
+        if a is None:
+            continue
+        ptypes = {(pt.text or "").lower() for pt in a.findall(".//PublicationType")}
+        if "preprint" in ptypes or "retracted publication" in ptypes:
+            continue
+        title = "".join(a.find("ArticleTitle").itertext()).strip() if a.find("ArticleTitle") is not None else ""
+        parts = []
+        for at in a.findall("Abstract/AbstractText"):
+            text = "".join(at.itertext()).strip()
+            label = at.get("Label")
+            parts.append(f"{label}: {text}" if label else text)
+        doi = None
+        for aid in art.findall("PubmedData/ArticleIdList/ArticleId"):
+            if aid.get("IdType") == "doi":
+                doi = normalize_doi(aid.text)
+        if not doi:
+            for eid in a.findall("ELocationID"):
+                if eid.get("EIdType") == "doi":
+                    doi = normalize_doi(eid.text)
+        published = (
+            _pubmed_date(a.find("ArticleDate"))
+            or _pubmed_date(a.find("Journal/JournalIssue/PubDate"))
+            or _pubmed_date(art.find("PubmedData/History/PubMedPubDate[@PubStatus='pubmed']"))
+        )
+        authors = []
+        for au in a.findall("AuthorList/Author")[:5]:
+            name = " ".join(filter(None, [au.findtext("ForeName"), au.findtext("LastName")])) or au.findtext("CollectiveName")
+            if name:
+                authors.append(name)
+        terms = [(k.text or "").strip() for k in mc.findall("KeywordList/Keyword")]
+        terms += [(m.text or "").strip() for m in mc.findall("MeshHeadingList/MeshHeading/DescriptorName")]
+        out.append(Paper(
+            title=title,
+            abstract="\n".join(parts),
+            doi=doi,
+            pmid=mc.findtext("PMID"),
+            journal=a.findtext("Journal/Title") or "",
+            published=published,
+            authors=authors,
+            terms=[t for t in terms if t],
+            sources=["pubmed"],
+        ))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# OpenAlex
+# ---------------------------------------------------------------------------
+
+OPENALEX = "https://api.openalex.org/works"
+OA_SELECT = ("id,doi,display_name,publication_date,cited_by_count,primary_location,"
+             "abstract_inverted_index,authorships,keywords,primary_topic,ids")
+
+
+def _oa_params(extra: dict) -> dict:
+    p = dict(extra)
+    if os.environ.get("OPENALEX_API_KEY"):
+        p["api_key"] = os.environ["OPENALEX_API_KEY"]
+    return p
+
+
+def rebuild_abstract(inv: dict | None) -> str:
+    if not inv:
+        return ""
+    pos: dict[int, str] = {}
+    for word, idxs in inv.items():
+        for i in idxs:
+            pos[i] = word
+    return " ".join(pos[i] for i in sorted(pos))
+
+
+def is_preprint_source(name: str) -> bool:
+    n = name.lower()
+    return any(h in n for h in PREPRINT_HOSTS)
+
+
+def parse_openalex_work(w: dict) -> Paper | None:
+    loc = w.get("primary_location") or {}
+    src = loc.get("source") or {}
+    if src.get("type") != "journal" or is_preprint_source(src.get("display_name") or ""):
+        return None
+    ids = w.get("ids") or {}
+    pmid = ids.get("pmid")
+    if pmid:
+        pmid = pmid.rstrip("/").split("/")[-1]
+    countries: set[str] = set()
+    authors = []
+    for au in (w.get("authorships") or []):
+        countries.update(au.get("countries") or [])
+        if len(authors) < 5 and (au.get("author") or {}).get("display_name"):
+            authors.append(au["author"]["display_name"])
+    terms = [k.get("display_name", "") for k in (w.get("keywords") or [])]
+    topic = w.get("primary_topic") or {}
+    if topic.get("display_name"):
+        terms.append(topic["display_name"])
+    return Paper(
+        title=w.get("display_name") or "",
+        abstract=rebuild_abstract(w.get("abstract_inverted_index")),
+        doi=normalize_doi(w.get("doi")),
+        pmid=pmid,
+        openalex_id=w.get("id"),
+        journal=src.get("display_name") or "",
+        published=w.get("publication_date"),
+        cited_by=int(w.get("cited_by_count") or 0),
+        authors=authors,
+        countries=sorted(countries),
+        terms=[t for t in terms if t],
+        sources=["openalex"],
+    )
+
+
+def fetch_openalex(keywords: list[str], start: date, end: date, limit: int) -> tuple[list[Paper], int]:
+    search = " OR ".join(f'"{k}"' for k in keywords)
+    filt = ",".join([
+        f"from_publication_date:{start.isoformat()}",
+        f"to_publication_date:{end.isoformat()}",
+        "type:article",
+        "primary_location.source.type:journal",
+        "is_retracted:false",
+        "is_paratext:false",
+    ])
+    data = json.loads(http_get(OPENALEX, _oa_params({
+        "search": search,
+        "filter": filt,
+        "sort": "publication_date:desc",
+        "per_page": min(limit, 200),
+        "select": OA_SELECT,
+    })))
+    total = (data.get("meta") or {}).get("count", 0)
+    results = data.get("results") or []
+    print(f"OpenAlex: {total} hits, fetched {len(results)}", file=sys.stderr)
+    papers = [p for p in (parse_openalex_work(w) for w in results) if p]
+    return papers, int(total)
+
+
+def fetch_openalex_citations(dois: list[str]) -> dict[str, tuple[int, dict]]:
+    """PubMed のみで見つかった論文の引用数などを DOI で補います。"""
+    out: dict[str, tuple[int, dict]] = {}
+    for i in range(0, len(dois), 50):
+        chunk = dois[i:i + 50]
+        try:
+            data = json.loads(http_get(OPENALEX, _oa_params({
+                "filter": "doi:" + "|".join(chunk),
+                "per_page": 50,
+                "select": OA_SELECT,
+            })))
+        except RuntimeError as e:
+            print(f"OpenAlex citation lookup skipped: {e}", file=sys.stderr)
+            continue
+        for w in data.get("results") or []:
+            d = normalize_doi(w.get("doi"))
+            if d:
+                out[d.lower()] = (int(w.get("cited_by_count") or 0), w)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 統合・スコアリング
+# ---------------------------------------------------------------------------
+
+def merge(papers: list[Paper]) -> list[Paper]:
+    by_key: dict[str, Paper] = {}
+    pmid_to_key: dict[str, str] = {}
+    for p in papers:
+        k = p.key
+        if p.pmid and p.pmid in pmid_to_key:
+            k = pmid_to_key[p.pmid]
+        if k not in by_key:
+            by_key[k] = p
+        else:
+            q = by_key[k]
+            q.abstract = q.abstract if len(q.abstract) >= len(p.abstract) else p.abstract
+            q.doi = q.doi or p.doi
+            q.pmid = q.pmid or p.pmid
+            q.openalex_id = q.openalex_id or p.openalex_id
+            q.journal = q.journal or p.journal
+            q.published = q.published or p.published
+            q.cited_by = max(q.cited_by, p.cited_by)
+            q.authors = q.authors or p.authors
+            q.countries = sorted(set(q.countries) | set(p.countries))
+            q.terms = list(dict.fromkeys(q.terms + p.terms))
+            q.sources = sorted(set(q.sources) | set(p.sources))
+        if p.pmid:
+            pmid_to_key[p.pmid] = k
+    return list(by_key.values())
+
+
+def keyword_hits(p: Paper, keywords: list[str]) -> tuple[list[str], float]:
+    title = p.title.lower()
+    body = (p.abstract + " " + " ".join(p.terms)).lower()
+    hits, raw = [], 0.0
+    for k in keywords:
+        kl = k.lower()
+        if kl in title:
+            hits.append(k)
+            raw += 2.0  # タイトルに出るものは関連度が高いとみなす
+        elif kl in body:
+            hits.append(k)
+            raw += 1.0
+    return hits, raw
+
+
+def score_papers(papers: list[Paper], keywords: list[str], weights: dict, today: date, lookback: int) -> None:
+    max_kw = max((keyword_hits(p, keywords)[1] for p in papers), default=1.0) or 1.0
+    max_cite = max((p.cited_by for p in papers), default=0)
+    for p in papers:
+        try:
+            age = (today - date.fromisoformat(p.published)).days if p.published else lookback
+        except ValueError:
+            age = lookback
+        recency = max(0.0, min(1.0, 1 - age / max(lookback, 1)))
+        hits, raw_kw = keyword_hits(p, keywords)
+        kw = raw_kw / max_kw
+        cite = math.log1p(p.cited_by) / math.log1p(max_cite) if max_cite > 0 else 0.0
+        p.score = (weights.get("recency", 0.5) * recency
+                   + weights.get("keyword", 0.3) * kw
+                   + weights.get("citations", 0.2) * cite)
+        p.score_detail = {"recency": round(recency, 3), "keyword": round(kw, 3),
+                          "citations": round(cite, 3), "matched_keywords": hits}
+
+
+def select_top(papers: list[Paper], n: int, seen: set[str]) -> list[Paper]:
+    fresh = [p for p in papers if p.key not in seen and p.title]
+    # 要約できるよう、アブストラクトのある論文を優先します（足りなければ無しも採用）
+    with_abs = sorted([p for p in fresh if len(p.abstract) > 200], key=lambda p: p.score, reverse=True)
+    without = sorted([p for p in fresh if len(p.abstract) <= 200], key=lambda p: p.score, reverse=True)
+    return (with_abs + without)[:n]
+
+
+# ---------------------------------------------------------------------------
+# 集計（トレンド分析の材料）
+# ---------------------------------------------------------------------------
+
+def compute_stats(papers: list[Paper], keywords: list[str], totals: dict) -> dict:
+    kw_counts = Counter()
+    for p in papers:
+        for k in keyword_hits(p, keywords)[0]:
+            kw_counts[k] += 1
+    term_counts = Counter(t.lower() for p in papers for t in set(p.terms))
+    journals = Counter(p.journal for p in papers if p.journal)
+    countries = Counter(c for p in papers for c in p.countries)
+    return {
+        "source_hits": totals,
+        "analyzed": len(papers),
+        "keyword_counts": dict(kw_counts.most_common()),
+        "top_terms": term_counts.most_common(40),
+        "top_journals": journals.most_common(15),
+        "top_countries": countries.most_common(15),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Claude
+# ---------------------------------------------------------------------------
+
+def _models():
+    from pydantic import BaseModel, Field
+
+    class PaperSummary(BaseModel):
+        title_ja: str = Field(description="論文タイトルの自然な日本語訳")
+        summary_ja: str = Field(description="研究の目的・方法・結果を3〜5文でまとめた日本語の要約")
+        key_findings_ja: list[str] = Field(description="主な知見を日本語で2〜4項目")
+        method_ja: str = Field(description="研究デザイン・データ・対象地域を1〜2文で")
+        significance_ja: str = Field(description="この研究が大気汚染研究や政策に持つ意味を1〜2文で")
+
+    class TrendItem(BaseModel):
+        title: str
+        description: str
+
+    class TrendReport(BaseModel):
+        overview_ja: str = Field(description="今月の研究動向の全体像を4〜6文で")
+        trends: list[TrendItem] = Field(description="主要なトレンド3〜6項目（日本語）")
+        emerging_topics: list[str] = Field(description="新しく目立ち始めたテーマ（日本語）")
+        change_from_last_month_ja: str = Field(description="前月との比較。前月データがなければその旨を書く")
+        caveats_ja: str = Field(description="データの限界や解釈上の注意（日本語）")
+
+    return PaperSummary, TrendReport
+
+
+SUMMARY_SYSTEM = (
+    "あなたは環境疫学・大気科学に詳しい研究アシスタントです。"
+    "与えられた論文の書誌情報とアブストラクトだけをもとに、日本語で正確に要約します。"
+    "アブストラクトに書かれていない数値や結論を補ってはいけません。"
+    "アブストラクトがない場合は、タイトルから読み取れる範囲にとどめ、その旨を要約に明記してください。"
+)
+
+TREND_SYSTEM = (
+    "あなたは大気汚染分野の研究動向を分析するアナリストです。"
+    "与えられた集計データと論文タイトル一覧から、今月の研究トレンドを日本語でまとめます。"
+    "集計に表れていない主張は避け、件数などの根拠を示しながら書いてください。"
+)
+
+
+class Summarizer:
+    def __init__(self, model: str):
+        import anthropic
+        self.client = anthropic.Anthropic()
+        self.model = model
+        self.PaperSummary, self.TrendReport = _models()
+        self.usage = {"input_tokens": 0, "output_tokens": 0}
+
+    def _parse(self, system: str, content: str, fmt, max_tokens: int):
+        resp = self.client.messages.parse(
+            model=self.model,
+            max_tokens=max_tokens,
+            system=system,
+            output_config={"effort": "low"},  # コストを抑えるため思考は最小限
+            messages=[{"role": "user", "content": content}],
+            output_format=fmt,
+        )
+        self.usage["input_tokens"] += resp.usage.input_tokens
+        self.usage["output_tokens"] += resp.usage.output_tokens
+        if resp.stop_reason == "refusal" or resp.parsed_output is None:
+            raise RuntimeError(f"model returned no parsed output (stop_reason={resp.stop_reason})")
+        return resp.parsed_output
+
+    def summarize(self, p: Paper) -> dict:
+        content = (
+            f"タイトル: {p.title}\n雑誌: {p.journal}\n発行日: {p.published}\n"
+            f"著者: {', '.join(p.authors)}\nキーワード: {', '.join(p.terms[:15])}\n\n"
+            f"アブストラクト:\n{p.abstract or '(なし)'}"
+        )
+        return self._parse(SUMMARY_SYSTEM, content, self.PaperSummary, 4000).model_dump()
+
+    def trend(self, theme: str, stats: dict, prev_stats: dict | None, titles: list[str]) -> dict:
+        content = (
+            f"テーマ: {theme}\n\n今月の集計:\n{json.dumps(stats, ensure_ascii=False, indent=1)}\n\n"
+            f"前月の集計:\n{json.dumps(prev_stats, ensure_ascii=False, indent=1) if prev_stats else '(なし)'}\n\n"
+            "今月ヒットした論文のタイトル一覧:\n" + "\n".join(f"- {t}" for t in titles)
+        )
+        return self._parse(TREND_SYSTEM, content, self.TrendReport, 8000).model_dump()
+
+
+# ---------------------------------------------------------------------------
+# 出力
+# ---------------------------------------------------------------------------
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def render_markdown(report: dict) -> str:
+    lines = [f"# {report['theme']} 論文レポート {report['id']}", "",
+             f"- 対象期間: {report['period']['from']} 〜 {report['period']['to']}",
+             f"- ヒット件数: PubMed {report['stats']['source_hits'].get('pubmed', 0)} 件 / "
+             f"OpenAlex {report['stats']['source_hits'].get('openalex', 0)} 件"
+             f"（重複除去後の分析対象 {report['stats']['analyzed']} 件）",
+             f"- キーワード: {', '.join(report['keywords'])}", ""]
+    t = report.get("trend")
+    if t:
+        lines += ["## トレンドレポート", "", t["overview_ja"], ""]
+        for item in t["trends"]:
+            lines += [f"### {item['title']}", "", item["description"], ""]
+        if t["emerging_topics"]:
+            lines += ["**新しく目立ち始めたテーマ:** " + "、".join(t["emerging_topics"]), ""]
+        lines += ["**前月との比較:** " + t["change_from_last_month_ja"], "",
+                  "**注意点:** " + t["caveats_ja"], ""]
+    lines += ["## 注目論文", ""]
+    for i, p in enumerate(report["papers"], 1):
+        s = p.get("summary") or {}
+        lines += [f"### {i}. {s.get('title_ja') or p['title']}", "",
+                  f"*{p['title']}*", "",
+                  f"- 雑誌: {p['journal']} / 発行日: {p['published']} / 被引用数: {p['cited_by']}",
+                  f"- URL: {p['url']}" + (f" / PubMed: {p['pubmed_url']}" if p.get("pubmed_url") else ""), ""]
+        if s:
+            lines += [s["summary_ja"], "", "**主な知見**", ""]
+            lines += [f"- {f}" for f in s["key_findings_ja"]]
+            lines += ["", f"**方法:** {s['method_ja']}", "", f"**意義:** {s['significance_ja']}", ""]
+    return "\n".join(lines)
+
+
+def paper_dict(p: Paper) -> dict:
+    d = asdict(p)
+    d.update(key=p.key, url=p.url, pubmed_url=p.pubmed_url)
+    d["abstract"] = p.abstract[:3000]
+    return d
+
+
+def run(args) -> int:
+    cfg = load_json(CONFIG_PATH, {})
+    keywords = cfg["keywords"]
+    lookback = int(cfg.get("lookback_days", 45))
+    limit = int(cfg.get("max_candidates_per_source", 200))
+    top_n = int(cfg.get("top_n", 10))
+    today = datetime.now(timezone.utc).date() if not args.date else date.fromisoformat(args.date)
+    start = today - timedelta(days=lookback)
+    report_id = args.report_id or today.strftime("%Y-%m")
+
+    pubmed, pubmed_total = fetch_pubmed(keywords, start, today, limit)
+    openalex, openalex_total = fetch_openalex(keywords, start, today, limit)
+    papers = merge(pubmed + openalex)
+
+    missing = [p.doi for p in papers if p.doi and "openalex" not in p.sources]
+    if missing:
+        found = fetch_openalex_citations(missing)
+        for p in papers:
+            if p.doi and p.doi.lower() in found:
+                cites, w = found[p.doi.lower()]
+                p.cited_by = max(p.cited_by, cites)
+                extra = parse_openalex_work(w)
+                if extra:
+                    p.countries = sorted(set(p.countries) | set(extra.countries))
+                    p.openalex_id = p.openalex_id or extra.openalex_id
+
+    score_papers(papers, keywords, cfg.get("weights", {}), today, lookback)
+    seen = set(load_json(SEEN_PATH, []))
+    top = select_top(papers, top_n, seen)
+    stats = compute_stats(papers, keywords, {"pubmed": pubmed_total, "openalex": openalex_total,
+                                             "pubmed_fetched": len(pubmed), "openalex_fetched": len(openalex)})
+
+    index = load_json(INDEX_PATH, {"reports": []})
+    prev = next((r for r in index["reports"] if r["id"] < report_id), None)
+    prev_stats = load_json(REPORTS_DIR / f"{prev['id']}.json", {}).get("stats") if prev else None
+
+    report = {
+        "id": report_id,
+        "theme": cfg.get("theme", ""),
+        "keywords": keywords,
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "period": {"from": start.isoformat(), "to": today.isoformat()},
+        "model": cfg.get("model", "claude-haiku-5-5"),
+        "stats": stats,
+        "papers": [paper_dict(p) for p in top],
+        "trend": None,
+    }
+
+    if not args.no_llm:
+        s = Summarizer(report["model"])
+        for d, p in zip(report["papers"], top):
+            try:
+                d["summary"] = s.summarize(p)
+            except Exception as e:  # noqa: BLE001 - 1本の失敗でレポート全体を止めない
+                print(f"summary failed for {p.key}: {e}", file=sys.stderr)
+                d["summary"] = None
+        titles = [p.title for p in sorted(papers, key=lambda p: p.score, reverse=True)][:300]
+        report["trend"] = s.trend(report["theme"], stats, prev_stats, titles)
+        report["usage"] = s.usage
+        print(f"Claude usage: {s.usage}", file=sys.stderr)
+
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    (REPORTS_DIR / f"{report_id}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    (REPORTS_DIR / f"{report_id}.md").write_text(render_markdown(report), encoding="utf-8")
+
+    if not args.no_llm:
+        SEEN_PATH.write_text(json.dumps(sorted(seen | {p.key for p in top}), ensure_ascii=False, indent=0),
+                             encoding="utf-8")
+    entry = {"id": report_id, "theme": report["theme"], "generated_at": report["generated_at"],
+             "paper_count": len(top), "analyzed": stats["analyzed"],
+             "headline": (report["trend"] or {}).get("overview_ja", "")[:120]}
+    index["reports"] = [entry] + [r for r in index["reports"] if r["id"] != report_id]
+    index["reports"].sort(key=lambda r: r["id"], reverse=True)
+    INDEX_PATH.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"wrote reports/{report_id}.json ({len(top)} papers, {stats['analyzed']} analyzed)", file=sys.stderr)
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--no-llm", action="store_true", help="Claude を呼ばずに収集・選定だけ行う（動作確認用）")
+    ap.add_argument("--date", help="基準日 YYYY-MM-DD（既定: 今日）")
+    ap.add_argument("--report-id", help="レポートID（既定: 基準日の YYYY-MM）")
+    return run(ap.parse_args())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

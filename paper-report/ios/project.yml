@@ -1,0 +1,26 @@
+name: PaperReport
+options:
+  bundleIdPrefix: com.example.paperreport
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    DEVELOPMENT_TEAM: ""   # Xcode で自分の Apple ID のチームを選んでください
+targets:
+  PaperReport:
+    type: application
+    platform: iOS
+    sources:
+      - PaperReport/Sources
+    info:
+      path: PaperReport/Info.plist
+      properties:
+        CFBundleDisplayName: 論文レポート
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.paperreport.app
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
