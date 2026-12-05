@@ -1,0 +1,20 @@
+{
+  "theme": "大気汚染",
+  "keywords": [
+    "air pollution",
+    "PM2.5",
+    "particulate matter",
+    "ozone",
+    "nitrogen dioxide",
+    "air quality"
+  ],
+  "lookback_days": 45,
+  "max_candidates_per_source": 200,
+  "top_n": 10,
+  "weights": {
+    "recency": 0.5,
+    "keyword": 0.3,
+    "citations": 0.2
+  },
+  "model": "claude-haiku-5-5"
+}
