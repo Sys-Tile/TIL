@@ -1,3 +1,12 @@
 {
- "reports": []
+ "reports": [
+  {
+   "id": "2026-12",
+   "theme": "大気汚染",
+   "generated_at": "2026-12-05T06:59:37+00:00",
+   "paper_count": 10,
+   "analyzed": 386,
+   "headline": "今月は大気汚染分野で1057件(PubMed)・10974件(OpenAlex)がヒットし、うち386件を分析対象とした。最多のキーワードはair pollution(131件)、particulate matter(118件)、PM2.5"
+  }
+ ]
 }
