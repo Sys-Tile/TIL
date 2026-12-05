@@ -43,5 +43,10 @@ jobs:
             echo "No changes"
           else
             git commit -m "Add paper report $(date -u +%Y-%m)"
-            git push
+            # 実行中にアプリからキーワードが保存されると push が拒否されるので、取り込んでから再送する
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
           fi

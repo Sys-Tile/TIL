@@ -65,6 +65,7 @@ class Paper:
     countries: list[str] = field(default_factory=list)
     terms: list[str] = field(default_factory=list)  # MeSH / キーワード / トピック
     sources: list[str] = field(default_factory=list)  # "pubmed", "openalex"
+    study_types: list[str] = field(default_factory=list)  # "animal" / "human" / "in_vitro"
     score: float = 0.0
     score_detail: dict = field(default_factory=dict)
 
@@ -116,14 +117,160 @@ def normalize_doi(doi: str | None) -> str | None:
 
 
 # ---------------------------------------------------------------------------
+# 検索条件（AND / OR）と研究の種類
+# ---------------------------------------------------------------------------
+
+# 研究の種類ごとに、検索に足す語（PubMed / OpenAlex）と、判定に使う MeSH・本文のパターンを決めます。
+# 判定は MeSH とタイトル・アブストラクトの語によるおおまかなもので、完全ではありません。
+STUDY_TYPES: dict[str, dict] = {
+    "animal": {
+        "label": "動物実験",
+        # animals[mh:noexp] は「動物を対象にした研究」に付く MeSH のチェックタグ（展開するとヒトも含むため noexp）
+        "pubmed": ('animals[mh:noexp] OR mice[tiab] OR mouse[tiab] OR murine[tiab] OR rat[tiab] OR rats[tiab] '
+                   'OR rodent*[tiab] OR zebrafish[tiab] OR fish[tiab] OR salmon[tiab] OR trout[tiab] '
+                   'OR "in vivo"[tiab] OR "animal model"[tiab]'),
+        "openalex": ('mice OR mouse OR murine OR rat OR rats OR rodent OR rodents OR zebrafish OR fish '
+                     'OR salmon OR trout OR "in vivo" OR "animal model"'),
+        "mesh": {"animals", "mice", "rats", "disease models, animal", "zebrafish", "mice, inbred c57bl",
+                 "rats, sprague-dawley", "rats, wistar", "fishes", "oncorhynchus kisutch", "salmon"},
+        "text": re.compile(r"\b(mice|mouse|murine|rats?|rodents?|zebrafish|larvae|fish|salmon|trout|medaka|"
+                           r"daphnia|c\. elegans|caenorhabditis|drosophila|rabbits?|piglets?|primates?|macaques?|"
+                           r"guinea pigs?|c57bl/6j?|sprague[- ]dawley|wistar|in vivo|animal models?)\b", re.I),
+    },
+    "human": {
+        "label": "ヒト研究（疫学・臨床）",
+        "pubmed": ('cohort[tiab] OR participants[tiab] OR patients[tiab] OR epidemiolog*[tiab] '
+                   'OR "case-control"[tiab] OR "cross-sectional"[tiab] OR residents[tiab] OR "population-based"[tiab]'),
+        "openalex": ('cohort OR participants OR patients OR epidemiological OR "case-control" '
+                     'OR "cross-sectional" OR residents OR "population-based"'),
+        "mesh": {"cohort studies", "cross-sectional studies", "case-control studies", "prospective studies",
+                 "retrospective studies", "epidemiologic studies", "longitudinal studies"},
+        "text": re.compile(r"\b(cohorts?|participants|patients|epidemiolog\w*|case[- ]control|cross[- ]sectional|"
+                           r"residents|population[- ]based|hospital admissions|mortality|odds ratios?|"
+                           r"hazard ratios?|relative risks?|children|pregnan\w*|adults)\b", re.I),
+    },
+    "in_vitro": {
+        "label": "細胞実験（in vitro）",
+        "pubmed": ('"in vitro"[tiab] OR "cell line"[tiab] OR "cell lines"[tiab] OR "cultured cells"[tiab] '
+                   'OR organoid*[tiab] OR cytotoxicity[tiab]'),
+        "openalex": '"in vitro" OR "cell line" OR "cell lines" OR "cultured cells" OR organoid OR cytotoxicity',
+        "mesh": {"in vitro techniques", "cell line", "cells, cultured", "cell line, tumor", "organoids",
+                 "hep g2 cells", "a549 cells"},
+        "text": re.compile(r"\b(in vitro|cell lines?|cultured cells|organoids?|cytotoxicity|hepg2|a549|beas-2b|"
+                           r"hacat|caco-2|hek293|primary cells)\b", re.I),
+    },
+}
+STUDY_MODES = ("only", "prefer", "exclude")
+
+
+def classify_study(p: Paper) -> list[str]:
+    """MeSH と本文の語から研究の種類を推定します（複数当てはまることもあります）。"""
+    mesh = {t.lower() for t in p.terms}
+    title = p.title
+    out = []
+    for name, st in STUDY_TYPES.items():
+        score = 0
+        if mesh & st["mesh"]:
+            score += 2
+        if st["text"].search(title):
+            score += 2
+        score += min(3, len(st["text"].findall(p.abstract)))
+        if score >= 2:
+            out.append(name)
+    return out
+
+
+@dataclass
+class Query:
+    """検索条件。any_of のどれか1つ（OR）と、all_of のすべて（AND）を満たす論文を探します。"""
+    any_of: list[str]
+    all_of: list[str] = field(default_factory=list)
+    study_type: str | None = None  # STUDY_TYPES のキー
+    study_mode: str = "prefer"     # only / prefer / exclude
+
+    @classmethod
+    def from_config(cls, cfg: dict) -> "Query":
+        st = cfg.get("study_type") or {}
+        t = st.get("type") if st.get("type") in STUDY_TYPES else None
+        mode = st.get("mode") if st.get("mode") in STUDY_MODES else "prefer"
+        q = cls(any_of=list(cfg.get("keywords") or []), all_of=list(cfg.get("required_keywords") or []),
+                study_type=t, study_mode=mode)
+        if not q.any_of and not q.all_of:
+            raise SystemExit("config.json: keywords か required_keywords を1つ以上設定してください")
+        return q
+
+    @property
+    def all_keywords(self) -> list[str]:
+        return list(dict.fromkeys(self.any_of + self.all_of))
+
+    def groups(self) -> list[list[str]]:
+        """AND でつなぐ OR グループの並び。"""
+        return ([self.any_of] if self.any_of else []) + [[k] for k in self.all_of]
+
+    def with_only(self, keyword: str) -> "Query":
+        """キーワード別の件数を数えるため、OR 側をそのキーワード1つにした条件。"""
+        return Query([keyword], self.all_of, self.study_type, self.study_mode)
+
+    def study_clause(self, source: str) -> str | None:
+        # 「これだけ集める」のときだけ検索条件に足します。除外・優先は取得後に判定します。
+        if self.study_type and self.study_mode == "only":
+            return STUDY_TYPES[self.study_type][source]
+        return None
+
+    def describe(self) -> str:
+        parts = []
+        if self.any_of:
+            parts.append("(" + " OR ".join(self.any_of) + ")" if len(self.any_of) > 1 else self.any_of[0])
+        parts += self.all_of
+        text = " AND ".join(parts)
+        if self.study_type:
+            label = STUDY_TYPES[self.study_type]["label"]
+            text += {"only": f"［{label}のみ］", "prefer": f"［{label}を優先］",
+                     "exclude": f"［{label}を除外］"}[self.study_mode]
+        return text
+
+    def on_topic(self, p: Paper) -> bool:
+        """キーワードがアブストラクトに一度出るだけの論文（他分野の論文など）を除きます。
+        OR 側は、タイトルか MeSH・著者キーワードに含まれるか、アブストラクトに2回以上出ることを条件にします。
+        AND 側の各キーワードは、タイトル・アブストラクト・MeSH のどこかに出ていれば十分とします。"""
+        title = p.title.lower()
+        terms = " | ".join(p.terms).lower()
+        abstract = p.abstract.lower()
+
+        def strong(k: str) -> bool:
+            kl = k.lower()
+            return kl in title or kl in terms or abstract.count(kl) >= 2
+
+        def anywhere(k: str) -> bool:
+            kl = k.lower()
+            return kl in title or kl in terms or kl in abstract
+
+        if self.any_of:
+            if not any(strong(k) for k in self.any_of):
+                return False
+        elif not any(strong(k) for k in self.all_of):
+            return False
+        return all(anywhere(k) for k in self.all_of)
+
+    def study_ok(self, p: Paper) -> bool:
+        if not self.study_type or self.study_mode == "prefer":
+            return True
+        has = self.study_type in p.study_types
+        return has if self.study_mode == "only" else not has
+
+
+# ---------------------------------------------------------------------------
 # PubMed (NCBI E-utilities)
 # ---------------------------------------------------------------------------
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 
 
-def pubmed_query(keywords: list[str]) -> str:
-    kw = " OR ".join(f'"{k}"[tiab]' for k in keywords)
+def pubmed_query(q: Query) -> str:
+    kw = " AND ".join("(" + " OR ".join(f'"{k}"[tiab]' for k in g) + ")" for g in q.groups())
+    extra = q.study_clause("pubmed")
+    if extra:
+        kw += f" AND ({extra})"
     # 査読誌掲載の論文に絞る: Journal Article を必須にし、プレプリント・撤回・訂正などを除外
     return (
         f"({kw}) AND journal article[pt] "
@@ -132,13 +279,13 @@ def pubmed_query(keywords: list[str]) -> str:
     )
 
 
-def fetch_pubmed(keywords: list[str], start: date, end: date, limit: int) -> tuple[list[Paper], int]:
+def fetch_pubmed(q: Query, start: date, end: date, limit: int) -> tuple[list[Paper], int]:
     common = {"db": "pubmed"}
     if os.environ.get("NCBI_API_KEY"):
         common["api_key"] = os.environ["NCBI_API_KEY"]
     search = json.loads(http_get(f"{EUTILS}/esearch.fcgi", {
         **common,
-        "term": pubmed_query(keywords),
+        "term": pubmed_query(q),
         "datetype": "edat",  # PubMed に登録された日。新着を拾うにはこれが確実
         "mindate": start.strftime("%Y/%m/%d"),
         "maxdate": end.strftime("%Y/%m/%d"),
@@ -297,8 +444,14 @@ def parse_openalex_work(w: dict) -> Paper | None:
     )
 
 
-def openalex_search(keywords: list[str]) -> str:
-    return " OR ".join(f'"{k}"' for k in keywords)
+def openalex_search(q: Query) -> str:
+    # OpenAlex の search は AND / OR / 括弧 / 引用符を使えます
+    # https://docs.openalex.org/how-to-use-the-api/get-lists-of-entities/search-entities#boolean-searches
+    text = " AND ".join("(" + " OR ".join(f'"{k}"' for k in g) + ")" for g in q.groups())
+    extra = q.study_clause("openalex")
+    if extra:
+        text += f" AND ({extra})"
+    return text
 
 
 def openalex_filter(start: date, end: date) -> str:
@@ -312,7 +465,7 @@ def openalex_filter(start: date, end: date) -> str:
     ])
 
 
-def fetch_openalex(keywords: list[str], start: date, end: date, limit: int) -> tuple[list[Paper], int]:
+def fetch_openalex(q: Query, start: date, end: date, limit: int) -> tuple[list[Paper], int]:
     """期間全体から関連度順に取得します（per_page は最大100、page×per_page は1万件まで）。"""
     papers: list[Paper] = []
     total = 0
@@ -320,7 +473,7 @@ def fetch_openalex(keywords: list[str], start: date, end: date, limit: int) -> t
     for page in range(1, pages + 1):
         try:
             data = json.loads(http_get(OPENALEX, _oa_params({
-                "search": openalex_search(keywords),
+                "search": openalex_search(q),
                 "filter": openalex_filter(start, end),
                 "sort": "relevance_score:desc",
                 "per_page": 100,
@@ -342,7 +495,7 @@ def fetch_openalex(keywords: list[str], start: date, end: date, limit: int) -> t
     return papers, total
 
 
-def full_counts(keywords: list[str], start: date, end: date) -> dict:
+def full_counts(q: Query, start: date, end: date) -> dict:
     """取得した数百件ではなく、ヒット全件についての集計を API の件数・集計機能で取ります。
     どれかが失敗しても、ほかの集計は続けます。"""
     out: dict = {"keyword_counts_pubmed": {}, "keyword_counts_openalex": {}}
@@ -350,15 +503,17 @@ def full_counts(keywords: list[str], start: date, end: date) -> dict:
               "mindate": start.strftime("%Y/%m/%d"), "maxdate": end.strftime("%Y/%m/%d")}
     if os.environ.get("NCBI_API_KEY"):
         common["api_key"] = os.environ["NCBI_API_KEY"]
-    for k in keywords:
+    # OR 側のキーワードごとに「そのキーワード AND 必須キーワード」の件数を数えます
+    for k in (q.any_of or q.all_of[:1]):
+        sub = q.with_only(k) if q.any_of else q
         try:
-            r = json.loads(http_get(f"{EUTILS}/esearch.fcgi", {**common, "term": pubmed_query([k])}))
+            r = json.loads(http_get(f"{EUTILS}/esearch.fcgi", {**common, "term": pubmed_query(sub)}))
             out["keyword_counts_pubmed"][k] = int(r["esearchresult"]["count"])
         except (RuntimeError, KeyError, ValueError) as e:
             print(f"PubMed count skipped for {k}: {e}", file=sys.stderr)
         try:
             r = json.loads(http_get(OPENALEX, _oa_params({
-                "search": openalex_search([k]), "filter": openalex_filter(start, end), "per_page": 1,
+                "search": openalex_search(sub), "filter": openalex_filter(start, end), "per_page": 1,
                 "select": "id"})))
             out["keyword_counts_openalex"][k] = int(r["meta"]["count"])
         except (RuntimeError, KeyError, ValueError) as e:
@@ -369,7 +524,7 @@ def full_counts(keywords: list[str], start: date, end: date) -> dict:
                         ("keywords", "keywords.id")):
         try:
             r = json.loads(http_get(OPENALEX, _oa_params({
-                "search": openalex_search(keywords), "filter": openalex_filter(start, end),
+                "search": openalex_search(q), "filter": openalex_filter(start, end),
                 "group_by": field})))
             groups = r.get("group_by") or []
             out[f"top_{name}"] = [[g.get("key_display_name") or g.get("key"), int(g.get("count", 0))]
@@ -446,7 +601,8 @@ def keyword_hits(p: Paper, keywords: list[str]) -> tuple[list[str], float]:
     return hits, raw
 
 
-def score_papers(papers: list[Paper], keywords: list[str], weights: dict, today: date, lookback: int) -> None:
+def score_papers(papers: list[Paper], q: Query, weights: dict, today: date, lookback: int) -> None:
+    keywords = q.all_keywords
     max_kw = max((keyword_hits(p, keywords)[1] for p in papers), default=1.0) or 1.0
     max_cite = max((p.cited_by for p in papers), default=0)
     for p in papers:
@@ -463,31 +619,23 @@ def score_papers(papers: list[Paper], keywords: list[str], weights: dict, today:
                    + weights.get("citations", 0.2) * cite)
         p.score_detail = {"recency": round(recency, 3), "keyword": round(kw, 3),
                           "citations": round(cite, 3), "matched_keywords": hits}
+        if q.study_type and q.study_mode == "prefer":
+            # 「優先する」: 当てはまる論文に加点します（既定 0.3。新しさの重み 0.5 より小さくしています）
+            bonus = 1.0 if q.study_type in p.study_types else 0.0
+            p.score += weights.get("study_type", 0.3) * bonus
+            p.score_detail["study_type"] = bonus
 
 
 PROTOCOL_RE = re.compile(r"\b(study protocol|protocol for|trial protocol|a protocol|rationale and design)\b", re.I)
-
-
-def is_on_topic(p: Paper, keywords: list[str]) -> bool:
-    """キーワードがアブストラクトに一度出るだけの論文（他分野の論文など）を除きます。
-    タイトルか MeSH・著者キーワードに含まれる、またはアブストラクトに2回以上出ることを条件にします。"""
-    title = p.title.lower()
-    terms = " | ".join(p.terms).lower()
-    abstract = p.abstract.lower()
-    for k in keywords:
-        kl = k.lower()
-        if kl in title or kl in terms or abstract.count(kl) >= 2:
-            return True
-    return False
 
 
 def is_protocol(p: Paper) -> bool:
     return bool(PROTOCOL_RE.search(p.title)) or "study protocol" in p.abstract.lower()[:300]
 
 
-def select_top(papers: list[Paper], n: int, seen: set[str], keywords: list[str]) -> list[Paper]:
+def select_top(papers: list[Paper], n: int, seen: set[str], q: Query) -> list[Paper]:
     fresh = [p for p in papers
-             if p.key not in seen and p.title and is_on_topic(p, keywords) and not is_protocol(p)]
+             if p.key not in seen and p.title and q.on_topic(p) and q.study_ok(p) and not is_protocol(p)]
     # 要約できるよう、アブストラクトのある論文を優先します（足りなければ無しも採用）
     with_abs = sorted([p for p in fresh if len(p.abstract) > 200], key=lambda p: p.score, reverse=True)
     without = sorted([p for p in fresh if len(p.abstract) <= 200], key=lambda p: p.score, reverse=True)
@@ -506,6 +654,7 @@ def compute_stats(papers: list[Paper], keywords: list[str], totals: dict) -> dic
     term_counts = Counter(t.lower() for p in papers for t in set(p.terms))
     journals = Counter(p.journal for p in papers if p.journal)
     countries = Counter(c for p in papers for c in p.countries)
+    study = Counter(t for p in papers for t in p.study_types)
     return {
         "source_hits": totals,
         "analyzed": len(papers),
@@ -513,6 +662,8 @@ def compute_stats(papers: list[Paper], keywords: list[str], totals: dict) -> dic
         "top_terms": term_counts.most_common(40),
         "top_journals": journals.most_common(15),
         "top_countries": countries.most_common(15),
+        # 研究の種類（推定）の内訳。1本が複数に当てはまることがあります
+        "study_types": {STUDY_TYPES[k]["label"]: study.get(k, 0) for k in STUDY_TYPES},
     }
 
 
@@ -561,23 +712,29 @@ TREND_SYSTEM = (
 
 
 class Summarizer:
-    def __init__(self, model: str):
+    def __init__(self, model: str, fallback_model: str | None = None):
         import anthropic
         # 月1回のバッチ処理なので、長めのタイムアウトで非ストリーミング呼び出しを許可します
         self.client = anthropic.Anthropic(timeout=900.0)
         self.model = model
+        self.fallback_model = fallback_model
+        self.used_fallback = False
         self.PaperSummary, self.TrendReport = _models()
         self.usage = {"input_tokens": 0, "output_tokens": 0}
 
     def _parse(self, system: str, content: str, fmt, max_tokens: int):
-        """構造化出力で呼び出します。思考トークンも max_tokens に含まれるため、
-        出力が途中で切れたときは上限を倍にして1回だけやり直します。"""
+        """構造化出力で呼び出します。
+        - 思考トークンも max_tokens に含まれるため、出力が途中で切れたら上限を倍にしてやり直します。
+        - 安全判定で断られた（refusal）ときは同じモデルで1回やり直し、それでも断られたら
+          fallback_model（既定: claude-sonnet-5-5）で1回だけ試します。Haiku には自動の代替がないためです。"""
         from pydantic import ValidationError
         last_err: Exception | None = None
-        for limit in (max_tokens, max_tokens * 2):
+        model, limit = self.model, max_tokens
+        refusals = 0
+        for _ in range(4):
             try:
                 resp = self.client.messages.parse(
-                    model=self.model,
+                    model=model,
                     max_tokens=limit,
                     system=system,
                     output_config={"effort": "low"},  # コストを抑えるため思考は最小限
@@ -587,14 +744,27 @@ class Summarizer:
             except ValidationError as e:  # 出力が途中で切れて JSON が壊れた
                 last_err = e
                 print(f"truncated output at max_tokens={limit}, retrying", file=sys.stderr)
+                limit *= 2
                 continue
             self.usage["input_tokens"] += resp.usage.input_tokens
             self.usage["output_tokens"] += resp.usage.output_tokens
             if resp.stop_reason == "max_tokens":
                 last_err = RuntimeError("hit max_tokens")
+                limit *= 2
                 continue
-            if resp.stop_reason == "refusal" or resp.parsed_output is None:
+            if resp.stop_reason == "refusal":
+                refusals += 1
+                last_err = RuntimeError(f"refused by {model}")
+                print(f"::warning::{model} declined the request (attempt {refusals})", file=sys.stderr)
+                if refusals == 2 and self.fallback_model and self.fallback_model != model:
+                    model = self.fallback_model
+                elif refusals > 2:
+                    break
+                continue
+            if resp.parsed_output is None:
                 raise RuntimeError(f"model returned no parsed output (stop_reason={resp.stop_reason})")
+            if model != self.model:
+                self.used_fallback = True
             return resp.parsed_output
         raise RuntimeError(f"structured output failed: {last_err}")
 
@@ -632,7 +802,7 @@ def render_markdown(report: dict) -> str:
              f"- ヒット件数: PubMed {report['stats']['source_hits'].get('pubmed', 0)} 件 / "
              f"OpenAlex {report['stats']['source_hits'].get('openalex', 0)} 件"
              f"（重複除去後の分析対象 {report['stats']['analyzed']} 件）",
-             f"- キーワード: {', '.join(report['keywords'])}", ""]
+             f"- 検索条件: {(report.get('query') or {}).get('text') or ', '.join(report['keywords'])}", ""]
     t = report.get("trend")
     if t:
         lines += ["## トレンドレポート", "", t["overview_ja"], ""]
@@ -645,10 +815,12 @@ def render_markdown(report: dict) -> str:
     full = report["stats"].get("full") or {}
     if full.get("keyword_counts_pubmed") or full.get("keyword_counts_openalex"):
         lines += ["## ヒット全件の集計", "", "| キーワード | PubMed | OpenAlex |", "|---|---|---|"]
-        for k in report["keywords"]:
+        for k in full.get("keyword_counts_openalex") or full.get("keyword_counts_pubmed") or {}:
             lines.append(f"| {k} | {full.get('keyword_counts_pubmed', {}).get(k, '-')} | "
                          f"{full.get('keyword_counts_openalex', {}).get(k, '-')} |")
         lines.append("")
+        if (report.get("query") or {}).get("all_of"):
+            lines += ["（件数は各キーワードに必須キーワードを AND した条件での数です）", ""]
         for label, key in (("国", "top_countries"), ("掲載誌", "top_journals"), ("キーワード", "top_keywords")):
             if full.get(key):
                 lines += [f"**{label}（上位）:** " + "、".join(f"{n} {c}" for n, c in full[key][:10]), ""]
@@ -675,7 +847,9 @@ def paper_dict(p: Paper) -> dict:
 
 def run(args) -> int:
     cfg = load_json(CONFIG_PATH, {})
-    keywords = cfg["keywords"]
+    q = Query.from_config(cfg)
+    keywords = q.all_keywords
+    print(f"query: {q.describe()}", file=sys.stderr)
     lookback = int(cfg.get("lookback_days", 45))
     limit = int(cfg.get("max_candidates_per_source", 200))
     top_n = int(cfg.get("top_n", 10))
@@ -683,8 +857,8 @@ def run(args) -> int:
     start = today - timedelta(days=lookback)
     report_id = args.report_id or today.strftime("%Y-%m")
 
-    pubmed, pubmed_total = fetch_pubmed(keywords, start, today, limit)
-    openalex, openalex_total = fetch_openalex(keywords, start, today, limit)
+    pubmed, pubmed_total = fetch_pubmed(q, start, today, limit)
+    openalex, openalex_total = fetch_openalex(q, start, today, limit)
     papers = merge(pubmed + openalex)
 
     missing = [p.doi for p in papers if p.doi and "openalex" not in p.sources]
@@ -699,18 +873,20 @@ def run(args) -> int:
                     p.countries = sorted(set(p.countries) | set(extra.countries))
                     p.openalex_id = p.openalex_id or extra.openalex_id
 
-    score_papers(papers, keywords, cfg.get("weights", {}), today, lookback)
+    for p in papers:
+        p.study_types = classify_study(p)
+    score_papers(papers, q, cfg.get("weights", {}), today, lookback)
     seen = set(load_json(SEEN_PATH, []))
     # 同じ月を作り直すときは、その月に一度選んだ論文を「既出」として扱わない
     redo = load_json(REPORTS_DIR / f"{report_id}.json", {})
     seen -= {p.get("key") for p in redo.get("papers", [])}
-    top = select_top(papers, top_n, seen, keywords)
-    on_topic = [p for p in papers if is_on_topic(p, keywords)]
+    top = select_top(papers, top_n, seen, q)
+    on_topic = [p for p in papers if q.on_topic(p) and q.study_ok(p)]
     print(f"on-topic: {len(on_topic)} / {len(papers)}", file=sys.stderr)
     stats = compute_stats(on_topic, keywords, {"pubmed": pubmed_total, "openalex": openalex_total,
                                              "pubmed_fetched": len(pubmed), "openalex_fetched": len(openalex)})
 
-    stats["full"] = full_counts(keywords, start, today)
+    stats["full"] = full_counts(q, start, today)
 
     index = load_json(INDEX_PATH, {"reports": []})
     prev = next((r for r in index["reports"] if r["id"] < report_id), None)
@@ -720,6 +896,8 @@ def run(args) -> int:
         "id": report_id,
         "theme": cfg.get("theme", ""),
         "keywords": keywords,
+        "query": {"any_of": q.any_of, "all_of": q.all_of, "study_type": q.study_type,
+                  "study_mode": q.study_mode, "text": q.describe()},
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "period": {"from": start.isoformat(), "to": today.isoformat()},
         "model": cfg.get("model", "claude-haiku-5-5"),
@@ -729,7 +907,7 @@ def run(args) -> int:
     }
 
     if not args.no_llm:
-        s = Summarizer(report["model"])
+        s = Summarizer(report["model"], cfg.get("fallback_model", "claude-sonnet-5-5"))
         for d, p in zip(report["papers"], top):
             try:
                 d["summary"] = s.summarize(p)
@@ -738,11 +916,12 @@ def run(args) -> int:
                 d["summary"] = None
         titles = [p.title for p in sorted(papers, key=lambda p: p.score, reverse=True)][:300]
         try:
-            report["trend"] = s.trend(report["theme"], stats, prev_stats, titles)
+            report["trend"] = s.trend(f"{report['theme']}（検索条件: {q.describe()}）", stats, prev_stats, titles)
         except Exception as e:  # noqa: BLE001 - トレンドが失敗しても論文の要約は保存する
             print(f"::warning::trend report failed: {e}", file=sys.stderr)
             report["trend_error"] = str(e)
         report["usage"] = s.usage
+        report["used_fallback_model"] = s.used_fallback
         print(f"Claude usage: {s.usage}", file=sys.stderr)
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
