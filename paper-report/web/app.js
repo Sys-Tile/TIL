@@ -1,12 +1,14 @@
 /* 論文レポート PWA
- * GitHub リポジトリの paper-report/reports/ を読み込んで表示します。サーバーは不要です。
- * キーワード編集と手動実行には GitHub のトークンを使います（この端末の localStorage にだけ保存）。
+ * GitHub リポジトリの paper-report/reports/ を読み込んで表示します。
+ * キーワード編集と手動実行は、名前とパスワードで Cloudflare Worker に依頼します
+ * （GitHub のトークンは Worker 側だけが持ち、このアプリには置きません）。
  */
 (() => {
   "use strict";
 
   const BASE_PATH = "paper-report";
-  const WORKFLOW = "paper-report.yml";
+  // 変更用 Cloudflare Worker の URL（デプロイ後に設定画面で入力するか、ここに書いておきます）
+  const DEFAULT_WORKER_URL = "";
   const $app = document.getElementById("app");
   const $title = document.getElementById("title");
   const $back = document.getElementById("back");
@@ -16,13 +18,16 @@
     get owner() { return localStorage.getItem("owner") || "Sys-Tile"; },
     get repo() { return localStorage.getItem("repo") || "TIL"; },
     get branch() { return localStorage.getItem("branch") || ""; },
-    get token() { return localStorage.getItem("token") || ""; },
+    get worker() { return localStorage.getItem("worker") || DEFAULT_WORKER_URL; },
+    get name() { return localStorage.getItem("name") || ""; },
     save(values) {
       for (const [k, v] of Object.entries(values)) {
         if (v) localStorage.setItem(k, v.trim()); else localStorage.removeItem(k);
       }
     },
   };
+
+  localStorage.removeItem("token"); // 旧版で保存していたトークンを消す
 
   // ---------------------------------------------------------------- 表示ユーティリティ
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
@@ -62,29 +67,24 @@
     return reportCache.get(id);
   }
 
-  // GitHub API（設定の編集・手動実行用）
-  async function gh(path, opts = {}) {
-    const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
-    if (settings.token) headers.Authorization = `Bearer ${settings.token}`;
-    if (opts.body) headers["Content-Type"] = "application/json";
-    const res = await fetch(`https://api.github.com${path}`, { ...opts, headers, cache: "no-store" });
-    if (!res.ok) {
-      const text = await res.text();
-      throw new Error(`GitHub API エラー (${res.status}): ${text.slice(0, 160)}`);
+  // 変更用 Worker（パスワードで認証し、GitHub への反映は Worker が行う）
+  async function callWorker(action, payload) {
+    if (!settings.worker) throw new Error("設定画面で「変更用サーバーのURL」を入力してください");
+    let res;
+    try {
+      res = await fetch(`${settings.worker.replace(/\/+$/, "")}/${action}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        cache: "no-store",
+      });
+    } catch {
+      throw new Error("変更用サーバーに接続できませんでした。URL とネットワークを確認してください");
     }
-    return res.status === 204 ? null : res.json();
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `エラーが発生しました (HTTP ${res.status})`);
+    return data;
   }
-  const repoPath = () => `/repos/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}`;
-  async function resolvedBranch() {
-    if (settings.branch) return settings.branch;
-    return (await gh(repoPath())).default_branch;
-  }
-  const b64decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
-  const b64encode = (str) => {
-    let bin = "";
-    for (const byte of new TextEncoder().encode(str)) bin += String.fromCharCode(byte);
-    return btoa(bin);
-  };
 
   // ---------------------------------------------------------------- 画面: 一覧
   async function viewList() {
@@ -231,14 +231,12 @@
   async function viewSettings() {
     setHeader("設定", true);
     $app.innerHTML = `
-      <div class="section-title">リポジトリ</div>
+      <div class="section-title">変更する人の確認</div>
       <div class="card">
-        <label>オーナー<input type="text" id="s-owner" autocapitalize="off" autocomplete="off" value="${esc(settings.owner)}"></label>
-        <label>リポジトリ<input type="text" id="s-repo" autocapitalize="off" autocomplete="off" value="${esc(settings.repo)}"></label>
-        <label>ブランチ（空欄で既定ブランチ）<input type="text" id="s-branch" autocapitalize="off" autocomplete="off" value="${esc(settings.branch)}"></label>
-        <label>GitHub トークン（キーワード変更・手動実行に使用）<input type="password" id="s-token" autocomplete="off" value="${esc(settings.token)}"></label>
-        <p class="note">閲覧だけならトークンは不要です。使う場合は、このリポジトリだけに Contents と Actions の Read and write を付けた Fine-grained token にし、有効期限を短めにしてください。トークンはこの端末のブラウザにだけ保存されます。</p>
-        <button class="btn" id="s-save">保存</button>
+        <p class="note">キーワードの変更と手動作成は、登録された人だけができます。閲覧には不要です。</p>
+        <label>名前<input type="text" id="a-name" autocapitalize="off" autocomplete="username" value="${esc(settings.name)}"></label>
+        <label>パスワード<input type="password" id="a-pw" autocomplete="current-password"></label>
+        <p class="note">パスワードはこのアプリには保存しません。共用の端末では、iPhone のパスワード保存も使わないでください。</p>
       </div>
       <div class="section-title">テーマとキーワード</div>
       <div class="card" id="cfg"><p class="note">読み込み中…</p></div>
@@ -247,41 +245,46 @@
         <button class="btn secondary" id="s-run">今すぐレポートを作成</button>
         <p class="note">GitHub Actions で実行され、数分後に一覧に表示されます（同じ月のレポートは作り直されます）。</p>
       </div>
-      <p id="s-msg" class="note" role="status"></p>`;
+      <p id="s-msg" class="note" role="status"></p>
+      <details class="card">
+        <summary>接続先（通常は変更不要）</summary>
+        <label>変更用サーバーのURL<input type="text" id="s-worker" autocapitalize="off" autocomplete="off" placeholder="https://paper-report.xxxx.workers.dev" value="${esc(settings.worker)}"></label>
+        <label>オーナー<input type="text" id="s-owner" autocapitalize="off" autocomplete="off" value="${esc(settings.owner)}"></label>
+        <label>リポジトリ<input type="text" id="s-repo" autocapitalize="off" autocomplete="off" value="${esc(settings.repo)}"></label>
+        <label>ブランチ（空欄で既定ブランチ）<input type="text" id="s-branch" autocapitalize="off" autocomplete="off" value="${esc(settings.branch)}"></label>
+        <button class="btn" id="s-save">保存</button>
+      </details>`;
     const msg = (t, isErr) => { const el = document.getElementById("s-msg"); el.textContent = t; el.className = isErr ? "error" : "note"; };
-    const saveRepo = () => settings.save({
-      owner: document.getElementById("s-owner").value,
-      repo: document.getElementById("s-repo").value,
-      branch: document.getElementById("s-branch").value,
-      token: document.getElementById("s-token").value,
+    const credentials = () => {
+      const name = document.getElementById("a-name").value.trim();
+      const password = document.getElementById("a-pw").value;
+      if (!name || !password) throw new Error("名前とパスワードを入力してください");
+      settings.save({ name });
+      return { name, password };
+    };
+    document.getElementById("s-save").addEventListener("click", () => {
+      settings.save({
+        worker: document.getElementById("s-worker").value,
+        owner: document.getElementById("s-owner").value,
+        repo: document.getElementById("s-repo").value,
+        branch: document.getElementById("s-branch").value,
+      });
+      reportCache.clear();
+      msg("保存しました");
+      loadConfig();
     });
-    document.getElementById("s-save").addEventListener("click", () => { saveRepo(); reportCache.clear(); msg("保存しました"); loadConfig(); });
     document.getElementById("s-run").addEventListener("click", async (ev) => {
-      saveRepo();
-      if (!settings.token) { msg("手動実行にはトークンが必要です", true); return; }
       ev.target.disabled = true;
       try {
-        const ref = await resolvedBranch();
-        await gh(`${repoPath()}/actions/workflows/${WORKFLOW}/dispatches`, { method: "POST", body: JSON.stringify({ ref }) });
+        await callWorker("run", credentials());
         msg("レポート作成を開始しました。数分後に一覧を開き直してください。");
       } catch (e) { msg(e.message, true); } finally { ev.target.disabled = false; }
     });
 
     let config = null;
-    let sha = "";
     async function loadConfig() {
-      const box = document.getElementById("cfg");
-      try {
-        const ref = settings.branch ? `?ref=${encodeURIComponent(settings.branch)}` : "";
-        const meta = await gh(`${repoPath()}/contents/${BASE_PATH}/config.json${ref}`);
-        sha = meta.sha;
-        config = JSON.parse(b64decode(meta.content));
-        renderConfig();
-      } catch (e) {
-        // 未認証でも読めますが、失敗したら raw から表示だけします
-        try { config = await fetchJSON("config.json"); sha = ""; renderConfig(); }
-        catch { box.innerHTML = `<p class="error">${esc(e.message)}</p>`; }
-      }
+      try { config = await fetchJSON("config.json"); renderConfig(); }
+      catch (e) { document.getElementById("cfg").innerHTML = `<p class="error">${esc(e.message)}</p>`; }
     }
     function renderConfig() {
       const box = document.getElementById("cfg");
@@ -291,7 +294,7 @@
         <label>キーワードを追加（英語推奨）<input type="text" id="c-new" autocapitalize="off" placeholder="例: black carbon"></label>
         <button class="btn secondary" id="c-add">追加</button>
         <label>要約する本数<input type="number" id="c-topn" min="1" max="20" value="${Number(config.top_n) || 10}"></label>
-        <button class="btn" id="c-save">キーワードを GitHub に保存</button>`;
+        <button class="btn" id="c-save">変更を保存</button>`;
       box.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
         config.keywords.splice(Number(b.dataset.del), 1); renderConfig();
       }));
@@ -302,28 +305,19 @@
         renderConfig();
       });
       document.getElementById("c-save").addEventListener("click", async (ev) => {
-        saveRepo();
-        if (!settings.token) { msg("キーワードの保存にはトークンが必要です", true); return; }
         if (!config.keywords.length) { msg("キーワードを1つ以上設定してください", true); return; }
         config.theme = document.getElementById("c-theme").value;
         config.top_n = Math.min(20, Math.max(1, Number(document.getElementById("c-topn").value) || 10));
         ev.target.disabled = true;
         try {
-          if (!sha) {
-            const ref = settings.branch ? `?ref=${encodeURIComponent(settings.branch)}` : "";
-            sha = (await gh(`${repoPath()}/contents/${BASE_PATH}/config.json${ref}`)).sha;
-          }
-          const branch = await resolvedBranch();
-          await gh(`${repoPath()}/contents/${BASE_PATH}/config.json`, {
-            method: "PUT",
-            body: JSON.stringify({
-              message: "Update paper report keywords",
-              content: b64encode(JSON.stringify(config, null, 2) + "\n"),
-              sha, branch,
-            }),
+          const res = await callWorker("config", {
+            ...credentials(),
+            config: { theme: config.theme, keywords: config.keywords, top_n: config.top_n },
           });
+          config = res.config;
+          try { localStorage.setItem("cache:config.json", JSON.stringify(config)); } catch { /* 無視 */ }
+          renderConfig();
           msg("保存しました。次回のレポートから反映されます。");
-          await loadConfig();
         } catch (e) { msg(e.message, true); } finally { ev.target.disabled = false; }
       });
     }

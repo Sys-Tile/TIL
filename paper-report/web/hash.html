@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>パスワード登録用の文字列を作る</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="bar"><span style="width:44px"></span><h1>パスワード登録用の文字列</h1><span style="width:44px"></span></header>
+  <main>
+    <div class="card">
+      <p class="note">変更を許可する人の名前とパスワードから、Cloudflare Worker の Secret「USERS」に登録する文字列を作ります。
+        計算はこのブラウザの中だけで行い、パスワードはどこにも送信・保存しません。</p>
+      <label>名前（ログイン時に入力します）<input type="text" id="name" autocapitalize="off" autocomplete="off"></label>
+      <label>パスワード（12文字以上を推奨）<input type="password" id="pw" autocomplete="new-password"></label>
+      <label>パスワード（確認）<input type="password" id="pw2" autocomplete="new-password"></label>
+      <button class="btn" id="add">この人を追加</button>
+      <p id="msg" class="note" role="status"></p>
+    </div>
+    <div class="section-title">USERS に貼り付ける内容</div>
+    <div class="card">
+      <textarea id="out" readonly rows="6" style="width:100%;font-family:ui-monospace,monospace;font-size:13px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px">{}</textarea>
+      <button class="btn secondary" id="copy">コピー</button>
+      <p class="note">複数の人を登録するときは、続けて「この人を追加」を押してください。全員分がまとめて1つの文字列になります。
+        既存の登録に人を足すときは、全員分を作り直して USERS を上書きしてください（ハッシュから元のパスワードは戻せないため）。</p>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const users = {};
+      const $ = (id) => document.getElementById(id);
+      const toB64 = (bytes) => btoa(String.fromCharCode(...bytes));
+      async function hash(password) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+        const bits = new Uint8Array(await crypto.subtle.deriveBits(
+          { name: "PBKDF2", hash: "SHA-256", salt, iterations: 100000 }, key, 256));
+        return `pbkdf2$100000$${toB64(salt)}$${toB64(bits)}`;
+      }
+      $("add").addEventListener("click", async () => {
+        const name = $("name").value.trim();
+        const pw = $("pw").value;
+        if (!name) { $("msg").textContent = "名前を入力してください"; return; }
+        if (pw.length < 12) { $("msg").textContent = "パスワードは12文字以上にしてください"; return; }
+        if (pw !== $("pw2").value) { $("msg").textContent = "確認用のパスワードが一致しません"; return; }
+        users[name] = await hash(pw);
+        $("out").value = JSON.stringify(users, null, 1);
+        $("pw").value = $("pw2").value = $("name").value = "";
+        $("msg").textContent = `${name} さんを追加しました（${Object.keys(users).length} 人）`;
+      });
+      $("copy").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText($("out").value); $("msg").textContent = "コピーしました"; }
+        catch { $("out").select(); $("msg").textContent = "選択しました。手動でコピーしてください"; }
+      });
+    })();
+  </script>
+</body>
+</html>
