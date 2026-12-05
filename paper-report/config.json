@@ -1,11 +1,11 @@
 {
   "theme": "6PPD-quinon",
   "keywords": [
-    "6PPD"
+    "6PPD-quinon"
   ],
   "lookback_days": 35,
   "max_candidates_per_source": 500,
-  "top_n": 10,
+  "top_n": 15,
   "weights": {
     "recency": 0.5,
     "keyword": 0.3,
@@ -15,6 +15,6 @@
   "required_keywords": [],
   "study_type": {
     "type": "animal",
-    "mode": "only"
+    "mode": "prefer"
   }
 }
