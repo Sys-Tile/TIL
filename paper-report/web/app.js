@@ -8,7 +8,7 @@
 
   const BASE_PATH = "paper-report";
   // 変更用 Cloudflare Worker の URL（デプロイ後に設定画面で入力するか、ここに書いておきます）
-  const DEFAULT_WORKER_URL = "";
+  const DEFAULT_WORKER_URL = "https://paper-report.sys-tile.workers.dev";
   const $app = document.getElementById("app");
   const $title = document.getElementById("title");
   const $back = document.getElementById("back");
