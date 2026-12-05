@@ -1,15 +1,11 @@
 {
  "id": "2026-12",
- "theme": "大気汚染",
+ "theme": "6PPDQ",
  "keywords": [
-  "air pollution",
-  "PM2.5",
-  "particulate matter",
-  "nitrogen dioxide",
-  "air quality",
-  "respiratory"
+  "respiratory",
+  "6PPDQ"
  ],
- "generated_at": "2026-12-05T11:38:51+00:00",
+ "generated_at": "2026-12-05T11:41:38+00:00",
  "period": {
   "from": "2026-10-31",
   "to": "2026-12-05"
@@ -17,512 +13,492 @@
  "model": "claude-haiku-5-5",
  "stats": {
   "source_hits": {
-   "pubmed": 4445,
-   "openalex": 24081,
-   "pubmed_fetched": 500,
+   "pubmed": 3881,
+   "openalex": 18690,
+   "pubmed_fetched": 499,
    "openalex_fetched": 500
   },
-  "analyzed": 848,
+  "analyzed": 834,
   "keyword_counts": {
-   "air pollution": 558,
-   "PM2.5": 542,
-   "particulate matter": 495,
-   "air quality": 495,
-   "respiratory": 218,
-   "nitrogen dioxide": 148
+   "respiratory": 830,
+   "6PPDQ": 4
   },
   "top_terms": [
    [
-    "pm2.5",
-    409
-   ],
-   [
-    "air pollution",
-    386
-   ],
-   [
-    "particulate matter",
-    310
-   ],
-   [
-    "air quality and health impacts",
-    213
-   ],
-   [
     "humans",
-    146
+    147
    ],
    [
-    "pm10",
-    139
-   ],
-   [
-    "nitrogen dioxide",
-    136
-   ],
-   [
-    "air pollutants",
-    120
-   ],
-   [
-    "ozone",
-    114
-   ],
-   [
-    "environmental exposure",
-    87
-   ],
-   [
-    "air quality",
-    78
+    "respiratory syncytial virus",
+    91
    ],
    [
     "female",
-    75
-   ],
-   [
-    "sulfur dioxide",
-    73
+    90
    ],
    [
     "male",
-    70
+    90
    ],
    [
-    "air quality monitoring and forecasting",
-    68
+    "respiratory tract infections",
+    75
    ],
    [
-    "carbon monoxide",
-    64
-   ],
-   [
-    "china",
-    60
-   ],
-   [
-    "environmental monitoring",
+    "respiratory viral infections research",
     54
    ],
    [
-    "seasonal variation",
-    53
-   ],
-   [
-    "atmospheric chemistry and aerosols",
-    52
-   ],
-   [
-    "middle aged",
-    45
-   ],
-   [
-    "urban air pollution",
-    45
-   ],
-   [
-    "adult",
-    37
+    "sars-cov-2",
+    47
    ],
    [
     "aged",
-    36
+    44
+   ],
+   [
+    "middle aged",
+    43
    ],
    [
     "risk factors",
-    35
+    43
    ],
    [
-    "vehicle emissions",
-    35
+    "infant",
+    43
    ],
    [
-    "oxidative stress",
-    32
+    "child",
+    41
    ],
    [
-    "ambient air pollution",
-    32
+    "child, preschool",
+    37
    ],
    [
-    "urban air quality",
-    31
+    "adult",
+    36
+   ],
+   [
+    "retrospective studies",
+    34
+   ],
+   [
+    "acute respiratory distress syndrome",
+    33
+   ],
+   [
+    "respiratory support and mechanisms",
+    33
    ],
    [
     "asthma",
-    30
+    33
    ],
    [
-    "air quality index",
-    30
-   ],
-   [
-    "indoor air quality",
-    29
-   ],
-   [
-    "air quality monitoring",
-    28
-   ],
-   [
-    "air pollution exposure",
-    27
-   ],
-   [
-    "volatile organic compounds",
-    27
-   ],
-   [
-    "nitrogen oxides",
-    26
-   ],
-   [
-    "climate change",
-    25
-   ],
-   [
-    "environmental health",
-    23
-   ],
-   [
-    "animals",
-    23
+    "mechanical ventilation",
+    32
    ],
    [
     "adolescent",
+    32
+   ],
+   [
+    "hospitalization",
+    32
+   ],
+   [
+    "influenza",
+    29
+   ],
+   [
+    "chronic obstructive pulmonary disease",
+    28
+   ],
+   [
+    "covid-19",
+    26
+   ],
+   [
+    "respiratory diseases",
+    26
+   ],
+   [
+    "lung function",
+    26
+   ],
+   [
+    "respiratory failure",
+    25
+   ],
+   [
+    "animals",
+    25
+   ],
+   [
+    "acute respiratory infections",
+    25
+   ],
+   [
+    "respiratory infections",
+    24
+   ],
+   [
+    "respiratory syncytial virus infections",
     23
+   ],
+   [
+    "children",
+    23
+   ],
+   [
+    "infant, newborn",
+    22
+   ],
+   [
+    "lower respiratory tract infection",
+    22
+   ],
+   [
+    "pneumonia",
+    20
+   ],
+   [
+    "dyspnea",
+    20
+   ],
+   [
+    "mortality",
+    19
+   ],
+   [
+    "respiratory mechanics",
+    18
+   ],
+   [
+    "respiratory viruses",
+    18
+   ],
+   [
+    "covid-19 pandemic",
+    18
    ]
   ],
   "top_journals": [
    [
-    "Environmental science & technology",
-    25
-   ],
-   [
-    "Environmental pollution (Barking, Essex : 1987)",
-    21
-   ],
-   [
-    "Frontiers in public health",
-    19
-   ],
-   [
-    "BMC public health",
-    16
-   ],
-   [
-    "Environmental research",
+    "Cureus",
     15
    ],
    [
     "Scientific Reports",
-    14
-   ],
-   [
-    "Atmospheric Environment",
     12
    ],
    [
-    "Journal of hazardous materials",
-    11
-   ],
-   [
-    "Atmosphere",
-    11
-   ],
-   [
-    "Atmospheric Pollution Research",
-    11
-   ],
-   [
-    "Air Quality Atmosphere & Health",
-    10
-   ],
-   [
-    "Sustainability",
+    "BMC pediatrics",
     9
    ],
    [
-    "Toxics",
+    "Frontiers in medicine",
     8
    ],
    [
-    "Environmental monitoring and assessment",
+    "Viruses",
     8
    ],
    [
-    "Environmental health perspectives",
-    8
+    "BMC infectious diseases",
+    7
+   ],
+   [
+    "Vaccines",
+    6
+   ],
+   [
+    "BMC Pulmonary Medicine",
+    6
+   ],
+   [
+    "Frontiers in pediatrics",
+    5
+   ],
+   [
+    "Annals of the American Thoracic Society",
+    5
+   ],
+   [
+    "Frontiers in cellular and infection microbiology",
+    5
+   ],
+   [
+    "Pediatrics",
+    5
+   ],
+   [
+    "International journal of infectious diseases : IJID : official publication of the International Society for Infectious Diseases",
+    5
+   ],
+   [
+    "BMJ case reports",
+    5
+   ],
+   [
+    "PloS one",
+    5
    ]
   ],
   "top_countries": [
    [
     "CN",
-    238
+    154
    ],
    [
     "US",
-    150
-   ],
-   [
-    "IN",
-    64
+    135
    ],
    [
     "GB",
-    51
+    54
    ],
    [
-    "KR",
-    36
+    "IN",
+    37
    ],
    [
     "IT",
-    27
-   ],
-   [
-    "CA",
-    27
-   ],
-   [
-    "AU",
-    27
-   ],
-   [
-    "DE",
-    24
-   ],
-   [
-    "FR",
-    23
-   ],
-   [
-    "TH",
-    23
+    34
    ],
    [
     "BR",
-    23
+    31
    ],
    [
-    "NG",
-    23
+    "DE",
+    31
    ],
    [
-    "ID",
+    "JP",
+    28
+   ],
+   [
+    "CA",
+    26
+   ],
+   [
+    "ES",
+    26
+   ],
+   [
+    "NL",
+    25
+   ],
+   [
+    "TR",
+    25
+   ],
+   [
+    "FR",
+    24
+   ],
+   [
+    "AU",
     22
    ],
    [
-    "TW",
+    "CH",
     19
    ]
   ],
   "full": {
    "keyword_counts_pubmed": {
-    "air pollution": 351,
-    "PM2.5": 148,
-    "particulate matter": 321,
-    "nitrogen dioxide": 52,
-    "air quality": 217,
-    "respiratory": 3858
+    "respiratory": 3858,
+    "6PPDQ": 23
    },
    "keyword_counts_openalex": {
-    "air pollution": 3457,
-    "PM2.5": 1622,
-    "particulate matter": 2538,
-    "nitrogen dioxide": 614,
-    "air quality": 3222,
-    "respiratory": 18661
+    "respiratory": 18661,
+    "6PPDQ": 34
    },
    "top_countries": [
     [
      "China",
-     4754
+     3657
     ],
     [
      "United States",
-     3336
+     2744
     ],
     [
      "India",
-     1693
+     1255
     ],
     [
      "United Kingdom",
-     1356
-    ],
-    [
-     "Indonesia",
-     1062
+     1052
     ],
     [
      "Germany",
-     880
+     702
     ],
     [
-     "Italy",
-     765
+     "Indonesia",
+     665
     ],
     [
      "Japan",
-     721
+     632
+    ],
+    [
+     "Italy",
+     599
     ],
     [
      "Brazil",
-     716
+     583
     ],
     [
      "Spain",
-     708
+     552
     ],
     [
      "Turkey",
-     695
+     547
     ],
     [
      "Canada",
-     659
+     541
     ],
     [
      "Australia",
-     616
+     483
     ],
     [
      "South Korea",
-     600
+     445
     ],
     [
      "France",
-     558
+     444
     ],
     [
      "Saudi Arabia",
-     417
-    ],
-    [
-     "Nigeria",
-     366
-    ],
-    [
-     "Netherlands",
-     350
-    ],
-    [
-     "Pakistan",
-     345
+     318
     ],
     [
      "Switzerland",
-     344
+     286
     ],
     [
-     "Poland",
-     335
+     "Netherlands",
+     274
     ],
     [
      "Russia",
-     315
+     268
     ],
     [
-     "Iran",
-     292
+     "Pakistan",
+     263
     ],
     [
-     "Thailand",
-     282
+     "Poland",
+     258
     ],
     [
      "Sweden",
-     279
+     225
     ],
     [
-     "Malaysia",
-     250
+     "Nigeria",
+     217
     ],
     [
-     "Egypt",
-     242
+     "Iran",
+     207
+    ],
+    [
+     "Thailand",
+     199
     ],
     [
      "Mexico",
-     241
+     194
     ],
     [
-     "Bangladesh",
-     219
+     "Egypt",
+     184
     ],
     [
      "Taiwan",
-     219
+     166
+    ],
+    [
+     "Belgium",
+     165
+    ],
+    [
+     "Denmark",
+     165
     ]
    ],
    "top_journals": [
     [
      "Scientific Reports",
-     576
+     439
     ],
     [
      "Cureus",
-     425
+     419
     ],
     [
      "Frontiers in Medicine",
-     214
+     208
     ],
     [
      "Frontiers in Immunology",
-     198
+     194
     ],
     [
      "PLoS ONE",
-     188
+     172
     ],
     [
      "Annals of Oncology",
-     156
-    ],
-    [
-     "Frontiers in Public Health",
-     126
+     150
     ],
     [
      "Frontiers in Pharmacology",
-     118
+     115
+    ],
+    [
+     "Frontiers in Public Health",
+     105
     ],
     [
      "Journal of Clinical Medicine",
-     101
+     99
     ],
     [
      "Frontiers in Pediatrics",
-     98
+     97
     ],
     [
      "Nature Communications",
-     94
-    ],
-    [
-     "International Journal of Molecular Sciences",
-     91
-    ],
-    [
-     "Frontiers in Microbiology",
-     81
+     82
     ],
     [
      "Clinical Case Reports",
      81
     ],
     [
-     "BMC Pulmonary Medicine",
-     71
+     "International Journal of Molecular Sciences",
+     78
+    ],
+    [
+     "Frontiers in Microbiology",
+     73
     ],
     [
      "Diagnostics",
-     71
-    ],
-    [
-     "BMJ Open",
      71
     ],
     [
@@ -530,98 +506,94 @@
      70
     ],
     [
-     "World Journal of Pharmaceutical Research",
-     70
+     "BMC Pulmonary Medicine",
+     69
     ],
     [
      "Medicine",
-     68
+     66
     ],
     [
-     "International Journal of Drug Delivery Technology",
-     67
+     "BMJ Open",
+     66
+    ],
+    [
+     "World Journal of Pharmaceutical Research",
+     65
     ],
     [
      "Animals",
-     64
-    ],
-    [
-     "Nephrology Dialysis Transplantation",
-     63
-    ],
-    [
-     "Frontiers in Cardiovascular Medicine",
      62
     ],
     [
-     "Frontiers in Oncology",
-     61
-    ],
-    [
-     "Frontiers in Nutrition",
+     "Nephrology Dialysis Transplantation",
      60
     ],
     [
-     "Sustainability",
+     "Frontiers in Cardiovascular Medicine",
      59
     ],
     [
-     "RSC Advances",
+     "Frontiers in Oncology",
      58
+    ],
+    [
+     "International Journal of Drug Delivery Technology",
+     58
+    ],
+    [
+     "Frontiers in Nutrition",
+     55
     ],
     [
      "Microorganisms",
-     58
+     55
     ],
     [
-     "Atmospheric Environment",
-     54
+     "Bioinformation",
+     51
+    ],
+    [
+     "Advanced Science",
+     48
+    ],
+    [
+     "Children",
+     47
     ]
    ],
    "top_keywords": [
     [
-     "PM2.5",
-     590
-    ],
-    [
      "oxidative stress",
-     571
+     507
     ],
     [
      "COVID-19 pandemic",
-     504
-    ],
-    [
-     "air pollution",
-     402
+     487
     ],
     [
      "chronic obstructive pulmonary disease",
-     380
+     375
     ],
     [
      "risk factors",
-     376
+     360
     ],
     [
      "older adults",
-     353
-    ],
-    [
-     "sex differences",
-     317
+     312
     ],
     [
      "prognostic factors",
      300
     ],
     [
-     "quality of life",
-     281
+     "sex differences",
+     277
     ],
     [
      "length of hospital stay",
-     273
+     271
     ],
     [
      "SARS-CoV-2",
@@ -632,771 +604,656 @@
      269
     ],
     [
-     "mortality",
-     263
+     "quality of life",
+     265
     ],
     [
      "mechanical ventilation",
-     259
+     257
+    ],
+    [
+     "mortality",
+     254
     ],
     [
      "risk stratification",
-     256
-    ],
-    [
-     "seasonal variation",
-     243
+     247
     ],
     [
      "asthma",
-     242
-    ],
-    [
-     "particulate matter",
      239
-    ],
-    [
-     "reactive oxygen species",
-     239
-    ],
-    [
-     "inflammation",
-     237
     ],
     [
      "antimicrobial resistance",
-     232
+     220
     ],
     [
      "comorbidities",
-     226
+     220
     ],
     [
-     "obesity",
-     222
-    ],
-    [
-     "C-reactive protein",
-     216
-    ],
-    [
-     "children",
-     215
+     "reactive oxygen species",
+     219
     ],
     [
      "in-hospital mortality",
-     215
+     214
+    ],
+    [
+     "C-reactive protein",
+     211
+    ],
+    [
+     "inflammation",
+     204
+    ],
+    [
+     "obesity",
+     204
     ],
     [
      "respiratory syncytial virus",
      204
     ],
     [
+     "children",
+     202
+    ],
+    [
      "acute kidney injury",
-     203
+     200
+    ],
+    [
+     "differential diagnosis",
+     197
+    ],
+    [
+     "PM2.5",
+     188
     ],
     [
      "biomarkers",
-     199
+     186
+    ],
+    [
+     "mitochondrial dysfunction",
+     185
+    ],
+    [
+     "postoperative complications",
+     183
     ]
    ]
   }
  },
  "papers": [
   {
-   "title": "Spatio-temporal associations between air pollution and daily mortality: A multi-model analysis in the Apulia region, Southern Italy",
-   "abstract": "The analysis of mortality represents a critical epidemiological tool for understanding the effects of environmental pollution on public health. This study utilizes comprehensive daily mortality data from ISTAT for all Italian municipalities spanning from January 1, 2011, to November 30, 2024, integrated with high-resolution air quality data from ARPA Puglia’s monitoring network. Through an advanced multi-model statistical framework incorporating Distributed Lag Nonlinear Models (DLNM), Cox proportional hazards models, and Gompertz mortality models, we systematically analyze associations between atmospheric pollutants (PM10, PM2.5, NO2, SO2, O3) and daily mortality across Apulia region. Our comprehensive methodological approach includes seasonal stratification, municipality-level comparative analyses, and focused investigation of SO2 impacts in the industrial city of Taranto. Results reveal statistically significant associations between pollutant concentration peaks and increased mortality rates, particularly for respiratory and cardiovascular diseases, with notable spatial heterogeneity across municipalities and temporal variations across seasons. The study provides robust epidemiological evidence supporting the implementation of targeted air quality interventions in Apulia Region in southern Italian urban areas.",
-   "doi": "10.1080/23737484.2026.2763572",
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7118336117",
-   "journal": "Communications in Statistics Case Studies Data Analysis and Applications",
-   "published": "2026-12-02",
-   "cited_by": 0,
-   "authors": [
-    "Stefano Cervellera",
-    "Massimiliano Giacalone",
-    "Maria Longobardi",
-    "Gianfranco Piscopo",
-    "Carlo Cusatelli"
-   ],
-   "countries": [
-    "IT"
-   ],
-   "terms": [
-    "air pollution",
-    "daily mortality",
-    "particulate matter",
-    "PM10",
-    "PM2.5",
-    "nitrogen dioxide",
-    "sulfur dioxide",
-    "ozone",
-    "respiratory mortality",
-    "cardiovascular mortality",
-    "spatiotemporal variation",
-    "seasonal variation",
-    "Taranto",
-    "Apulia",
-    "air quality interventions",
-    "Air Quality and Health Impacts"
-   ],
-   "sources": [
-    "openalex"
-   ],
-   "score": 0.7196428571428571,
-   "score_detail": {
-    "recency": 0.914,
-    "keyword": 0.875,
-    "citations": 0.0,
-    "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "particulate matter",
-     "nitrogen dioxide",
-     "air quality",
-     "respiratory"
-    ]
-   },
-   "key": "doi:10.1080/23737484.2026.2763572",
-   "url": "https://doi.org/10.1080/23737484.2026.2763572",
-   "pubmed_url": null,
-   "summary": {
-    "title_ja": "プーリア州における大気汚染と日別死亡の時空間的関連：南イタリアにおけるマルチモデル分析",
-    "summary_ja": "本研究は、ISTATが提供するイタリア全市町村の2011年1月1日から2024年11月30日までの日別死亡データと、ARPAプーリアの高解像度大気質データを統合し、南イタリアのプーリア州における大気汚染物質（PM10、PM2.5、NO2、SO2、O3）と日別死亡の関連を分析している。分析には分布ラグ非線形モデル（DLNM）、Cox比例ハザードモデル、ゴンペルツ死亡モデルを組み合わせたマルチモデル手法が用いられ、季節別の層別化、市町村レベルの比較、工業都市タラントにおけるSO2の影響の検討が行われた。汚染物質濃度のピークと死亡率上昇との間に統計的に有意な関連があり、特に呼吸器系および循環器系疾患で顕著であること、市町村間の空間的な不均一性や季節による時間的変動があることが示された。",
-    "key_findings_ja": [
-     "大気汚染物質の濃度ピークと死亡率の増加の間に統計的に有意な関連が認められた",
-     "関連は特に呼吸器疾患および循環器疾患による死亡で顕著であった",
-     "市町村間で空間的な不均一性が見られた",
-     "季節によって時間的な変動が認められた"
-    ],
-    "method_ja": "ISTATの日別死亡データ（2011年1月〜2024年11月、全市町村）とARPAプーリアの大気質データを統合し、DLNM、Cox比例ハザードモデル、ゴンペルツモデルを用いて分析した。季節別の層別化、市町村比較、タラントにおけるSO2の詳細な検討を含む。なお、アブストラクトに基づく要約であり、具体的な効果量や数値は記載されていない。",
-    "significance_ja": "プーリア州の大気汚染が死亡に及ぼす影響について疫学的証拠を提示し、特に南イタリアの都市部、とりわけ工業都市タラントにおける標的を絞った大気質改善政策の根拠を支持するものである。"
-   }
-  },
-  {
-   "title": "Personalized air quality monitoring during pregnancy and fetal growth: findings in the ECHO cohort.",
-   "abstract": "Air pollution exposure during pregnancy is of particular concern, as this period represents a critical window for both maternal and child health. We examined associations between personalized air pollution exposure during pregnancy and fetal growth in an urban setting. Participants were pregnant women in the Environmental influences on Child Health Outcomes Cohort site in New York City (2016-2023) who used portable commercial air monitors during pregnancy (average 13 days of use; 79.7% in the first trimester) and had fetal biometry from routine obstetric ultrasounds (n = 320). Associations between air quality parameters (daily averages and two functional principal components reflecting daily variation) and fetal measures at 20, 30, and 36 gestational weeks were estimated using linear regression models. Overall, personalized nitrogen dioxide (NO2) and fine particulate matter (PM2.5) exposures were low compared with ambient levels in the area and recommended daily maximum thresholds. We found limited evidence for associations between air pollutants and fetal growth after correction for multiple comparisons. Higher NO2 exposure was associated with larger estimated fetal weight, whereas higher total volatile organic compound and PM2.5 were not associated with fetal biometry. Although data showed spikes of NO2 exposure, associations were driven by steady daytime exposure rather than peaks. These findings highlight the importance of sustaining low levels of traffic-related pollutants and strengthening policies and interventions aimed at better air quality indoors and outdoors.",
-   "doi": "10.1017/S2040174426101019",
-   "pmid": "43128260",
-   "openalex_id": "https://openalex.org/W7242481835",
-   "journal": "Journal of developmental origins of health and disease",
+   "title": "Alveolar Immune Profiling Identifies Distinct Subphenotypes of Acute Respiratory Failure.",
+   "abstract": "BACKGROUND. Acute respiratory failure causes millions of deaths each year, underscoring the need for improved understanding of its pathophysiology and for strategies to identify treatment- responsive subphenotypes. Although peripheral blood biomarkers have been used to define acute respiratory failure subphenotypes, it remains unclear whether lung-specific molecular profiles can identify biologically and clinically meaningful subphenotypes. METHODS. We applied latent profile analysis to twenty-five soluble proteins measured in alveolar fluid collected from 466 patients with acute respiratory failure to identify subphenotypes. We developed a parsimonious classifier to assign subphenotypes in two external cohorts with early (<72 hours) respiratory failure, and evaluated associations between subphenotypes in early respiratory failure and mortality across all cohorts using an individual participant meta-analysis (n = 257). In a subset of 48 participants, we characterized immune cell populations using spectral flow cytometry. RESULTS. A four-class model provided the best fit (Vuong-Lo-Mendell-Rubin p -value = 0.02). Twenty-eight-day mortality differed significantly across the four subphenotypes. The lowest- mortality subphenotype (12.7%) was characterized by elevated levels of soluble PD-L1, enrichment of T cell-related chemokines, and the highest proportion of memory CD8 + T cells. A second subphenotype exhibited low inflammatory protein levels, higher proportions of exhausted T cell subsets, and intermediate mortality (22.1%). The highest-mortality subphenotype (29.4%) showed increased levels of pyrogenic and neutrophil-associated mediators. Meta-analysis identified similar associations between alveolar subphenotypes and mortality across three cohorts of patients with early respiratory failure. CONCLUSION. Lung-specific molecular profiling identified subphenotypes of acute respiratory failure with distinct immune features and clinical outcomes, supporting its integration into future precision-medicine approaches.",
+   "doi": "10.1172/jci.insight.204733",
+   "pmid": "43131096",
+   "openalex_id": "https://openalex.org/W7124280456",
+   "journal": "JCI insight",
    "published": "2026-12-03",
-   "cited_by": 0,
+   "cited_by": 1,
    "authors": [
-    "Akhgar Ghassabian",
-    "Yelena Afanasyeva",
-    "Wenqing Yang",
-    "Rhea Saini",
-    "Shilpi Mehta-Lee"
+    "Eric D Morrell",
+    "Ted Liu",
+    "Marika Orlov",
+    "Leonoor S Boers",
+    "Neha A Sathe"
    ],
    "countries": [
+    "NL",
     "US"
    ],
    "terms": [
-    "Air pollution",
-    "air monitor",
-    "birth cohort",
-    "fetal growth",
-    "Humans",
-    "Female",
-    "Pregnancy",
-    "Fetal Development",
-    "Air Pollution",
-    "Air Pollutants",
-    "Maternal Exposure",
-    "Environmental Monitoring",
-    "Particulate Matter",
-    "Adult",
-    "New York City",
-    "Cohort Studies",
-    "Nitrogen Dioxide",
-    "Air Quality and Health Impacts"
+    "Clinical Research",
+    "Molecular epidemiology",
+    "Pulmonology",
+    "acute respiratory failure",
+    "subphenotypes",
+    "soluble protein",
+    "soluble PD-L1",
+    "T cell exhaustion",
+    "memory CD8+ T cells",
+    "mortality prediction",
+    "precision medicine",
+    "Respiratory Support and Mechanisms"
    ],
    "sources": [
     "openalex",
     "pubmed"
    ],
-   "score": 0.6964285714285714,
+   "score": 0.8316345705613676,
    "score_detail": {
     "recency": 0.943,
-    "keyword": 0.75,
-    "citations": 0.0,
+    "keyword": 1.0,
+    "citations": 0.301,
     "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "particulate matter",
-     "nitrogen dioxide",
-     "air quality"
+     "respiratory"
     ]
    },
-   "key": "doi:10.1017/s2040174426101019",
-   "url": "https://doi.org/10.1017/S2040174426101019",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43128260/",
+   "key": "doi:10.1172/jci.insight.204733",
+   "url": "https://doi.org/10.1172/jci.insight.204733",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131096/",
    "summary": {
-    "title_ja": "妊娠中の個人別大気質モニタリングと胎児発育：ECHOコホートの知見",
-    "summary_ja": "ニューヨーク市のECHOコホートに参加した妊婦を対象に、携帯型市販大気モニターで測定した個人別の大気汚染曝露と、超音波検査による胎児計測値（妊娠20・30・36週）との関連を線形回帰で検討した。対象は320名で、平均13日間の測定が行われた。多重比較補正後、大気汚染物質と胎児発育の関連は限定的な証拠しか得られなかった。個人別のNO2およびPM2.5曝露は、地域の周囲濃度や推奨される1日上限値と比べて低かった。",
+    "title_ja": "急性呼吸不全の肺胞免疫プロファイリングによる明確な亜表現型の同定",
+    "summary_ja": "本研究は、急性呼吸不全(ARF)患者の肺胞液に含まれる可溶性タンパク質25種を用いた潜在プロファイル解析により、肺特異的な分子プロファイルから生物学的・臨床的に意味のある亜表現型を同定することを目的とした。466例の患者データを解析し、4クラスモデルが最適と判定された。早期(72時間以内)ARF患者を対象とした2つの外部コホートには簡便な分類器を適用し、3コホートの個人参加者メタ解析(n=257)で28日死亡率との関連を評価した。さらに48例で分光フローサイトメトリーにより免疫細胞集団を解析した。",
     "key_findings_ja": [
-     "多重比較補正後、大気汚染物質と胎児発育の関連は限定的であった",
-     "NO2曝露が高いほど推定胎児体重が大きい傾向が見られた",
-     "総揮発性有機化合物（TVOC）およびPM2.5は胎児計測値と関連しなかった",
-     "NO2の一時的なスパイクではなく、日中の持続的な曝露が関連を左右していた"
+     "4クラスモデルが最も良く適合し、28日死亡率は4つの亜表現型間で有意に異なった。",
+     "最も死亡率が低い亜表現型(12.7%)は、可溶性PD-L1、T細胞関連ケモカインが高値で、メモリーCD8陽性T細胞の割合が最も高かった。",
+     "低炎症タンパク質レベルで疲弊T細胞subsetの割合が高い亜表現型は中等度の死亡率(22.1%)を示した。",
+     "最も死亡率が高い亜表現型(29.4%)は、起炎性メディエーターと好中球関連メディエーターが増加していた。"
     ],
-    "method_ja": "ECHOコホートのニューヨーク市サイトで2016〜2023年に登録された妊婦のうち、携帯型市販大気モニターを使用し、定期超音波検査から胎児計測値が得られた320名を解析した。日平均値と日内変動を表す2つの機能的主成分を曝露指標として、線形回帰で胎児計測値との関連を推定した。",
-    "significance_ja": "個人レベルの大気質測定により、妊娠中の交通関連汚染物質（特にNO2）を低く保つことの重要性が示唆された。屋内外の大気質改善に向けた政策や介入を強化する根拠として位置づけられる。"
+    "method_ja": "466例のARF患者の肺胞液で測定した可溶性タンパク質25種に潜在プロファイル解析を適用した。外部2コホートの早期ARF患者には簡便な分類器を用い、3コホートの個人参加者メタ解析で死亡率との関連を検討した。48例ではスペクトラルフローサイトメトリーで免疫細胞を解析した。",
+    "significance_ja": "肺局所の分子プロファイルに基づく亜表現型が、免疫特徴と予後の違いを反映することを示し、ARFの精密医療への応用可能性を支持する。ただし本要約はアブストラクトに基づくもので、治療反応性との関係は本文での確認が必要である。"
    }
   },
   {
-   "title": "Distribution of Air Pollution Sources on Changes in Public Health in North Konawe Regency",
-   "abstract": "Background: North Konawe Regency is one of the regions with the most nickel mining companies in Southeast Sulawesi Province, and has attracted national and international attention due to its rich natural resources, particularly its abundant nickel reserves. The emergence of the mining industry in this area has brought benefits such as increased regional income (PAD) and improved logistics, such as heavy equipment providers, but these mining benefits have also caused losses such as environmental damage, which has led to increased air pollution and health problems for the community. Objective: The objective of this study is to determine the impact of air pollution from industry in North Konawe Regency and its impact on public health. Method: This study uses a descriptive method with data sourced from the Southeast Sulawesi Provincial Statistics Agency. Result: The results of the study found that North Konawe is the area with the highest air pollution in Southeast Sulawesi, with most of it originating from industry. This pollution is created by the use of heavy equipment that produces emission gases such as carbon monoxide (CO), nitrogen dioxide (NO2), sulphur dioxide (SO2), Particulate Matter (PM2.5), and dust mass. These emission gases have adverse effects on human health. Conclusion: Based on the results of this study, it can be concluded that industrial development, particularly mining using heavy equipment, contributes to increased air pollution and health problems among the community in North Konawe. Keywords: carbon monoxide, sulphur dioxide, nitrogen dioxide, dust, particulate matter, Indonesia, air pollution",
-   "doi": "10.36685/jehs.v3i3.1832",
+   "title": "Respiratory non-tuberculous mycobacterial detection in Southeast Asia: systematic review and meta-analysis",
+   "abstract": "Background Respiratory NTM detection is increasingly recognized in Southeast Asia, but its frequency and reported species distribution remain incompletely characterized. Because detection in respiratory specimens does not by itself establish infection or NTM pulmonary disease (NTM-PD), evidence should be interpreted within the diagnostic populations studied. Methods We searched PubMed, Scopus, ProQuest, Embase, medRxiv, and additional sources from August 27 to September 4, 2025. Eligible studies enrolled persons aged ≥ 15 years in Southeast Asia and reported laboratory-detected respiratory NTM positivity or species distribution from clinical respiratory specimens. We excluded non-human or environmental studies, exclusively extrapulmonary NTM, case reports or series, reviews, and non-analytic reports. Risk of bias was classified according to the number of low-risk items across a 10-domain prevalence-study tool. Logit-transformed proportions were synthesized using DerSimonian–Laird random-effects models, with Paule–Mandel estimation and modified Hartung–Knapp inference as a robustness analysis. We assessed heterogeneity, prediction intervals, subgroup and sensitivity analyses, exploratory univariable meta-regression, and funnel-plot asymmetry using Egger’s test. Sixteen studies from seven Southeast Asian countries contributed a combined reported denominator of 67,236 participants or respiratory specimens, including 4,226 NTM-positive results. The overall pooled proportion was 3.87% (95% CI 2.25–6.57%), with extreme heterogeneity (I²=99.57%) and a wide 95% prediction interval (0.36–31.04%). In the post hoc denominator-stratified analysis, pooled detection was 3.45% (95% CI 1.71–6.83%) among 14 participant-based studies and 7.06% (95% CI 1.86–23.37%) among two specimen-based studies. Substantial heterogeneity persisted in both subgroups. Species-level information was available from only five studies, limiting inference about regional species distribution. The geographic association identified through univariable meta-regression was exploratory and unadjusted. Conclusions Respiratory NTM detection varied substantially across diagnostic settings and analytical units in Southeast Asia. The overall pooled estimate should be interpreted descriptively rather than as a uniform regional detection probability or prevalence of NTM pulmonary disease. Standardized diagnostic approaches, consistent denominator reporting, and expanded species-level identification are needed to improve the comparability and clinical interpretation of regional evidence. PROSPERO registration https://www.crd.york.ac.uk/PROSPERO/view/CRD420251138890.",
+   "doi": "10.1186/s12879-026-14804-3",
    "pmid": null,
-   "openalex_id": "https://openalex.org/W7242431779",
-   "journal": "Journal of Epidemiology and Health Science",
-   "published": "2026-12-03",
-   "cited_by": 0,
+   "openalex_id": "https://openalex.org/W7221771087",
+   "journal": "BMC Infectious Diseases",
+   "published": "2026-12-01",
+   "cited_by": 1,
    "authors": [
-    "Helsi Yuliatni",
-    "Hanin Mutiah",
-    "Indri Anaopa Silondae"
+    "Amanda Chairunnissa Harahap",
+    "Isya Abiyyu Mumtaz",
+    "Zalfaa Aurelia",
+    "Muhammad Prasetio Wardoyo",
+    "Erlina Burhan"
    ],
    "countries": [
     "ID"
    ],
    "terms": [
-    "Air Quality and Health Impacts"
+    "pulmonary NTM infection",
+    "species distribution",
+    "diagnostic testing",
+    "Southeast Asia",
+    "diagnostic standardization",
+    "regional variation in prevalence",
+    "species identification",
+    "Mycobacterium research and diagnosis"
    ],
    "sources": [
     "openalex"
    ],
-   "score": 0.6964285714285714,
-   "score_detail": {
-    "recency": 0.943,
-    "keyword": 0.75,
-    "citations": 0.0,
-    "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "particulate matter",
-     "nitrogen dioxide",
-     "air quality"
-    ]
-   },
-   "key": "doi:10.36685/jehs.v3i3.1832",
-   "url": "https://doi.org/10.36685/jehs.v3i3.1832",
-   "pubmed_url": null,
-   "summary": {
-    "title_ja": "南コナウェ県における大気汚染源の分布と公衆衛生への影響",
-    "summary_ja": "南コナウェ県はニッケル鉱山会社が最も多い地域の一つであり、鉱業の発展により地域所得の増加や物流の改善などの利益がある一方、環境破壊や大気汚染、住民の健康問題が生じている。本研究は、産業由来の大気汚染が公衆衛生に与える影響を明らかにすることを目的とした記述的研究である。データは東南スラウェシ州統計局から得られた。",
-    "key_findings_ja": [
-     "南コナウェ県は東南スラウェシ州で最も大気汚染が深刻な地域であり、その大部分は産業に由来する。",
-     "重機の使用により、一酸化炭素(CO)、二酸化窒素(NO2)、二酸化硫黄(SO2)、PM2.5、粉じんなどの排出ガスが生じている。",
-     "これらの排出ガスは人の健康に悪影響を及ぼすと結論づけられている。",
-     "特に重機を用いた鉱業を含む産業開発が、大気汚染の増加と住民の健康問題に寄与している。"
-    ],
-    "method_ja": "記述的研究デザインを用い、東南スラウェシ州統計局のデータを使用した。アブストラクトには具体的な測定値や統計解析の詳細は示されていない。",
-    "significance_ja": "鉱業など産業活動が地域の大気汚染と健康被害を増大させうることを示し、ニッケル鉱業地域における排出規制や住民の健康対策を検討する際の基礎情報となる。"
-   }
-  },
-  {
-   "title": "Gravimetrically measured water content of filter sampled fine particulate matter at low relative humidity: insight from the surface particulate matter network (SPARTAN)",
-   "abstract": "Accurate measurements of the composition of fine particulate matter (PM 2.5) are important for understanding its sources and health impacts. Water, a portion of PM 2.5 mass, is difficult to measure, especially at the low laboratory relative humidity (RH) used during PM 2.5 mass measurements. We describe developments to the Surface PARTiculate mAtter Network (SPARTAN) to better characterize the chemical composition of PM 2.5 on polytetrafluoroethylene filters. A robotic weighing facility is used to estimate water content of PM 2.5 sampled at three sites (Fajardo, Puerto Rico; Bujumbura, Burundi; Abu Dhabi, United Arab Emirates), and the chemical composition is used to attribute water content to three hygroscopic categories: high growth (sodium chloride), medium growth (ammonium-nitrate-sulfate-potassium), and low growth (organics). The growth rates are tested using two additional sites (Beijing, China; Halifax, Canada). The water content at 35 % RH is estimated to be 16.5 % (11.6 %–26.5 %, 95 % confidence) for the high growth category, 3.9 % (3.0 %–4.2 %, 95 % confidence) for medium growth, and 1.0 % (0.6 %–1.3 %, 95 % confidence) for low growth. We calculate the average water content at 35 % RH for 2442 filters from 24 globally distributed sites from December 2019 to September 2024 to be 2.06 % (0.85 %–5.47 %, range), where 58 % of the aerosol water is associated with the medium growth category (22 % low growth, 19 % high growth).",
-   "doi": "10.5194/amt-19-7933-2026",
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7165532478",
-   "journal": "Atmospheric measurement techniques",
-   "published": "2026-12-02",
-   "cited_by": 2,
-   "authors": [
-    "Christopher R. Oxford",
-    "Haihui Zhu",
-    "Maya Mehrotra",
-    "Xuan Liu",
-    "Yuxuan Ren"
-   ],
-   "countries": [
-    "AE",
-    "AU",
-    "BD",
-    "BI",
-    "CA",
-    "CN",
-    "ET",
-    "ID",
-    "IL",
-    "IN",
-    "KR",
-    "MX",
-    "NG",
-    "PR",
-    "TW",
-    "US",
-    "ZA"
-   ],
-   "terms": [
-    "PM2.5",
-    "aerosol water content",
-    "low relative humidity",
-    "hygroscopic growth",
-    "aerosol chemical composition",
-    "sodium chloride",
-    "ammonium nitrate",
-    "sulfate",
-    "potassium",
-    "organic aerosol",
-    "Spartans",
-    "Atmospheric chemistry and aerosols"
-   ],
-   "sources": [
-    "openalex"
-   ],
-   "score": 0.682557863953573,
-   "score_detail": {
-    "recency": 0.914,
-    "keyword": 0.375,
-    "citations": 0.565,
-    "matched_keywords": [
-     "PM2.5",
-     "particulate matter"
-    ]
-   },
-   "key": "doi:10.5194/amt-19-7933-2026",
-   "url": "https://doi.org/10.5194/amt-19-7933-2026",
-   "pubmed_url": null,
-   "summary": {
-    "title_ja": "低相対湿度でフィルター採取した微小粒子状物質（PM2.5）の重量法による水分含有量：SPARTANネットワークからの知見",
-    "summary_ja": "本研究は、大気微小粒子状物質（PM2.5）の化学組成をより正確に把握するため、地表粒子状物質ネットワーク（SPARTAN）の手法を改良したものである。ポリテトラフルオロエチレン（PTFE）フィルター上のPM2.5について、ロボット式秤量施設で水分含有量を推定し、ファジャルド（プエルトリコ）、ブジュンブラ（ブルンジ）、アブダビ（UAE）の3地点で測定した。化学組成に基づき、高吸湿性（塩化ナトリウム）、中吸湿性（硝酸アンモニウム・硫酸塩・カリウム）、低吸湿性（有機物）の3区分に水分を割り当てた。成長率は北京とハリファクスの2地点で検証された。2019年12月から2024年9月までの24地点2442フィルターの平均水分含有量は35％RHで2.06％（範囲0.85〜5.47％）と推定され、そのうち約58％が中吸湿性区分に由来する。",
-    "key_findings_ja": [
-     "35％RHにおける水分含有量は、高吸湿性区分で16.5％（95％信頼区間11.6〜26.5％）、中吸湿性区分で3.9％（3.0〜4.2％）、低吸湿性区分で1.0％（0.6〜1.3％）と推定された。",
-     "24地点2442フィルターの平均水分含有量は35％RHで2.06％（範囲0.85〜5.47％）であった。",
-     "エアロゾル水分の約58％は中吸湿性区分、約22％は低吸湿性区分、約19％は高吸湿性区分に関連していた。"
-    ],
-    "method_ja": "PTFEフィルターに採取したPM2.5をロボット式秤量施設で重量測定し、化学組成から3つの吸湿性区分に分類して水分含有量を推定した。成長率は追加の2地点（北京、ハリファクス）で検証された。",
-    "significance_ja": "実験室の低相対湿度条件で行われるPM2.5質量測定では水分が失われやすく測定が難しいため、本研究の手法は質量濃度と化学組成の整合性を高める上で有用である。大規模ネットワークのデータに基づく水分推定は、PM2.5の健康影響評価や規制モニタリングの精度向上に寄与しうる。"
-   }
-  },
-  {
-   "title": "Análise da movimentação de navios no porto de Santos e seu impacto ambiental no ar da região",
-   "abstract": "This study analyzed the relationship between ship traffic at the Port of Santos and the emission of atmospheric pollutants (PM2.5, PM10, NO2, NOx and SO2) between 2021 and 2024. Using qualitative and descriptive bibliographic research, public data from CETESB and the Santos Export Terminal (TES) were processed in Excel and analyzed through Power BI charts, comparing monthly average and total emissions with ship movement. Results showed stronger seasonal correlation between NOx, SO2 and PM10 with periods of higher ship traffic, mainly between June and August, while PM2.5 behaved more independently, linked to other urban and industrial sources. It is concluded that port activity influences regional air quality, though it is not the exclusive source, reinforcing the need for an environmental management plan that also considers climatic and external factors.",
-   "doi": null,
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7119357544",
-   "journal": "Revista Datapoint",
-   "published": "2026-12-01",
-   "cited_by": 2,
-   "authors": [
-    "Jorge Fernando Sampaio Santana",
-    "Claudia Maria Sodero Salles",
-    "Maria Aparecida Santos Macedo"
-   ],
-   "countries": [
-    "BR"
-   ],
-   "terms": [
-    "ship traffic",
-    "Santos port",
-    "air pollution",
-    "air pollutant emissions",
-    "PM2.5",
-    "PM10",
-    "nitrogen oxides",
-    "sulfur dioxide",
-    "seasonal variation",
-    "port environmental management",
-    "air quality",
-    "Maritime Transport Emissions and Efficiency"
-   ],
-   "sources": [
-    "openalex"
-   ],
-   "score": 0.6682721496678588,
+   "score": 0.8030631419899391,
    "score_detail": {
     "recency": 0.886,
-    "keyword": 0.375,
-    "citations": 0.565,
+    "keyword": 1.0,
+    "citations": 0.301,
     "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "air quality"
-    ]
-   },
-   "key": "oa:https://openalex.org/W7119357544",
-   "url": "https://openalex.org/W7119357544",
-   "pubmed_url": null,
-   "summary": {
-    "title_ja": "サントス港における船舶の動きと周辺大気への環境影響の分析",
-    "summary_ja": "本研究は、2021年から2024年にかけてのサントス港の船舶交通量と大気汚染物質（PM2.5、PM10、NO2、NOx、SO2）の排出量との関係を分析したものです。CETESBとサントス輸出ターミナル（TES）の公開データを用い、Excelで処理してPower BIのグラフで月平均値と総排出量を船舶の動きと比較する定性的・記述的な文献研究として行われました。結果として、NOx、SO2、PM10は船舶交通量が多い時期、主に6月から8月にかけて季節的な相関が強く見られた一方、PM2.5は都市や産業など他の発生源と関連して、より独立した挙動を示しました。港湾活動は地域の大気質に影響を与えるものの、唯一の発生源ではないと結論づけられ、気候要因などの外部要因も考慮した環境管理計画の必要性が示されています。",
-    "key_findings_ja": [
-     "NOx、SO2、PM10は船舶交通量が多い時期（主に6月〜8月）と季節的な相関が強い",
-     "PM2.5は船舶交通とは比較的独立した挙動を示し、都市・産業由来の他の発生源と関連すると考えられる",
-     "港湾活動は地域の大気質に影響するが、唯一の発生源ではない",
-     "気候要因などを含む港湾環境管理計画の必要性が示されている"
-    ],
-    "method_ja": "CETESBおよびサントス輸出ターミナル（TES）の公開データを用い、2021〜2024年の大気汚染物質と船舶移動を、Excelでの処理とPower BIのグラフによって月平均・総量ベースで比較した定性的・記述的な文献研究です。",
-    "significance_ja": "港湾の船舶由来の大気汚染が地域の大気質に寄与しうることを示し、港湾環境管理において気象など外部要因を含めた総合的な計画の必要性を裏付けます。ただしアブストラクトに記載された範囲での要約であり、具体的な数値は示されていません。"
-   }
-  },
-  {
-   "title": "Air pollution in the context of building structure and density in selected Polish cities",
-   "abstract": "The aim of the study was to determine the differentiation of mean annual concentrations of particulate matter PM2.5 and PM10, benzo(a)pyrene (BaP), nitrogen dioxide (NO₂), and benzene (C₆H₆) in 2018–2024 in the context of the structure and intensity of development in Gdańsk, Kraków, and Łódź. The analysis also took into account reported pollutant emissions and mean annual wind speed. Data from GIOŚ, KOBiZE, IMGW-PIB, and building data from BDOT10k were used. The highest mean annual concentrations of all analysed pollutants were recorded in Kraków, where the share of built-up area was 49%, and the lowest in Gdańsk, where this share was 30%. After accounting for differences between cities, significant positive correlations between reported emissions and concentration were found for BaP (ρ = 0.90), NO₂ (ρ = 0.60), and PM10 (ρ = 0.55). However, in models accounting for the city effect, reported emissions were not significantly associated with the concentration of any of the analysed pollutants. The mean annual wind speed was highest in Gdańsk (3.98 m/s) and lowest in Kraków (3.08 m/s). The height structure of buildings differed between cities but did not directly correspond to the observed differentiation in concentrations. The results indicate that the differentiation of mean annual air pollutant concentrations between cities co-occurs with differences in building intensity and wind speed. Due to the limited number of cities analysed, these relationships should not be interpreted as causal.",
-   "doi": "10.12911/22998993/235834",
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7224090081",
-   "journal": "Journal of Ecological Engineering",
-   "published": "2026-12-01",
-   "cited_by": 0,
-   "authors": [
-    "Dariusz Jerzy Góra",
-    "Agnieszka Ziernicka‐Wojtaszek",
-    "Radosław Czernych",
-    "Piotr Kępa",
-    "Krzysztof Pastuszak"
-   ],
-   "countries": [
-    "PL"
-   ],
-   "terms": [
-    "air pollution",
-    "particulate matter",
-    "PM2.5",
-    "PM10",
-    "benzo[a]pyrene",
-    "nitrogen dioxide",
-    "benzene",
-    "built-up areas",
-    "wind speed",
-    "pollutant emissions",
-    "urban air quality",
-    "Gdańsk",
-    "Kraków",
-    "Łódź",
-    "Air Quality and Health Impacts"
-   ],
-   "sources": [
-    "openalex"
-   ],
-   "score": 0.6678571428571428,
-   "score_detail": {
-    "recency": 0.886,
-    "keyword": 0.75,
-    "citations": 0.0,
-    "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "particulate matter",
-     "nitrogen dioxide",
-     "air quality"
-    ]
-   },
-   "key": "doi:10.12911/22998993/235834",
-   "url": "https://doi.org/10.12911/22998993/235834",
-   "pubmed_url": null,
-   "summary": {
-    "title_ja": "ポーランド都市における建物の構造と密度を踏まえた大気汚染",
-    "summary_ja": "2018〜2024年のグダニスク、クラクフ、ウッチにおけるPM2.5、PM10、ベンゾ(a)ピレン、二酸化窒素、ベンゼンの年平均濃度の差異を、市街地の構造と開発密度の観点から分析した。報告排出量と年平均風速も考慮され、GIOŚ、KOBiZE、IMGW-PIB、BDOT10kの建物データを用いている。クラクフで全対象物質の年平均濃度が最も高く、市街地面積割合は49%、グダニスクは最も低く30%であった。都市間の差を考慮した後、BaP、NO2、PM10では報告排出量と濃度の有意な正の相関が認められた一方、都市効果を含むモデルでは排出量と濃度の有意な関連は見られなかった。",
-    "key_findings_ja": [
-     "クラクフで全ての分析対象物質の年平均濃度が最も高く、グダニスクで最も低かった",
-     "都市間の差を考慮した後、報告排出量とBaP(ρ=0.90)、NO2(ρ=0.60)、PM10(ρ=0.55)の間に有意な正の相関があった",
-     "都市効果を含めたモデルでは、報告排出量はいずれの物質の濃度とも有意に関連しなかった",
-     "年平均風速はグダニスクで最も高く(3.98 m/s)、クラクフで最も低かった(3.08 m/s)",
-     "建物の高さ構造は都市間で異なるが、濃度の差とは直接対応しなかった"
-    ],
-    "method_ja": "三都市の大気質観測データ(GIOŚ)、排出量データ(KOBiZE)、風速データ(IMGW-PIB)と、BDOT10kの建物データを組み合わせて解析した。都市間の差を考慮した相関分析およびモデル解析が行われている。",
-    "significance_ja": "建物密度や風速が都市間の大気汚染の差と同時に見られることを示す一方、都市数が限られるため因果関係として解釈すべきではないと著者らは述べている。都市計画や大気汚染対策を考える際の基礎的な知見となりうる。"
-   }
-  },
-  {
-   "title": "Effects of fine particulate matter and its chemical constituents on fever clinic visits in Jinshan District, Shanghai, China: a time-series study",
-   "abstract": "Fever clinic visits provide a timely syndromic indicator for acute respiratory and infectious illnesses, yet the short-term health effects of specific PM 2.5 constituents remain insufficiently characterized. We assessed associations between PM 2.5 mass, PM 2.5 -bound chemical constituents, and daily fever clinic visits in Jinshan District, Shanghai, China. Daily fever clinic records from district-level medical institutions were linked with PM 2.5 component monitoring and meteorological data in 2024. A time-series framework using generalized linear model with quasi-Poisson regression and natural cubic splines was applied to estimate single-day lag effects (lag0-lag7) and moving-average cumulative lag effects (lag01-lag07), with adjustment for temporal patterns, day of week, public holidays, and meteorological covariates. Stratified analyses were conducted by sex, age group, and season. During the study period, 77,637 fever clinic visits were recorded, and the mean PM 2.5 concentration was 32.03 μg/m 3 . PM 2.5 , arsenic, cadmium, chromium, lead, manganese, nitrate, and ammonium were positively associated with fever clinic visits, with distinct lag patterns across constituents. Cadmium showed the largest estimated association among the evaluated components, while nitrate and ammonium showed delayed associations consistent with the role of secondary inorganic aerosols. Susceptibility patterns differed across demographic and seasonal strata, with stronger associations generally observed among people aged 15–64 years and component-specific seasonal differences. These findings suggest that short-term exposure to PM 2.5 -bound toxic metals and secondary inorganic ions may contribute to fever-related health-care demand, supporting the need for component-specific air-pollution surveillance and early-warning strategies.",
-   "doi": "10.1186/s12889-026-30489-4",
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7172309801",
-   "journal": "BMC Public Health",
-   "published": "2026-12-01",
-   "cited_by": 0,
-   "authors": [
-    "Kairui Wang",
-    "Wenjing Zhao",
-    "Di Fu",
-    "Mingjia Xv",
-    "Canlei Song"
-   ],
-   "countries": [
-    "CN"
-   ],
-   "terms": [
-    "PM2.5",
-    "acute respiratory illness",
-    "toxic metals",
-    "cadmium",
-    "arsenic",
-    "secondary inorganic aerosol",
-    "nitrate",
-    "ammonium",
-    "short-term air pollution exposure",
-    "health care demand",
-    "seasonal variation",
-    "Jinshan District, Shanghai",
-    "Air Quality and Health Impacts"
-   ],
-   "sources": [
-    "openalex"
-   ],
-   "score": 0.6678571428571428,
-   "score_detail": {
-    "recency": 0.886,
-    "keyword": 0.75,
-    "citations": 0.0,
-    "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "particulate matter",
-     "air quality",
      "respiratory"
     ]
    },
-   "key": "doi:10.1186/s12889-026-30489-4",
-   "url": "https://doi.org/10.1186/s12889-026-30489-4",
+   "key": "doi:10.1186/s12879-026-14804-3",
+   "url": "https://doi.org/10.1186/s12879-026-14804-3",
    "pubmed_url": null,
    "summary": {
-    "title_ja": "中国上海市金山区における微小粒子状物質（PM2.5）およびその化学成分が発熱外来受診に及ぼす影響：時系列研究",
-    "summary_ja": "2024年の金山区の地区レベル医療機関における日次発熱外来受診記録を、PM2.5質量濃度、PM2.5結合化学成分、気象データと連結して解析した。準ポアソン回帰と自然三次スプラインを用いた一般化線形モデルにより、単日ラグ効果（lag0〜lag7）と移動平均による累積ラグ効果（lag01〜lag07）を推定し、曜日、祝日、気象要因などを調整した。期間中の発熱外来受診は77,637件、PM2.5平均濃度は32.03 μg/m3であった。性別、年齢層、季節による層別解析も実施された。",
+    "title_ja": "東南アジアにおける呼吸器非結核性抗酸菌の検出：系統的レビューとメタアナリシス",
+    "summary_ja": "本研究は、東南アジアの臨床呼吸器検体における非結核性抗酸菌（NTM）の検出頻度と菌種分布を統合的に評価した系統的レビューおよびメタアナリシスである。2025年8月下旬から9月上旬にかけてPubMedなど複数のデータベースを検索し、7か国の16研究（対象または検体の合計67,236件、NTM陽性4,226件）を解析した。プールされた検出割合は3.87%（95%CI 2.25–6.57%）だったが、異質性は極めて高く（I²=99.57%）、予測区間は0.36–31.04%と広かった。著者らは、この値を地域の一様な検出確率やNTM肺疾患の有病率として解釈すべきではないと結論づけている。",
     "key_findings_ja": [
-     "PM2.5、ヒ素、カドミウム、クロム、鉛、マンガン、硝酸塩、アンモニウムは発熱外来受診と正の関連を示し、成分ごとにラグパターンが異なった。",
-     "評価した成分の中ではカドミウムが最も大きな推定関連を示した。",
-     "硝酸塩とアンモニウムは遅延した関連を示し、二次無機エアロゾルの役割と整合的であった。",
-     "感受性は層によって異なり、一般に15〜64歳でより強い関連がみられ、成分ごとに季節差があった。"
+     "プールされた呼吸器NTM検出割合は3.87%（95%CI 2.25–6.57%）であった",
+     "異質性は極めて高く（I²=99.57%）、予測区間は0.36–31.04%と広かった",
+     "participant基準の研究では検出割合3.45%、検体基準の研究では7.06%（事後的な分母別解析）",
+     "菌種情報は5研究からしか得られず、地域ごとの菌種分布の推定には限界がある"
     ],
-    "method_ja": "2024年の金山区の日次発熱外来受診データを、PM2.5およびその成分、気象データと連結した時系列解析である。準ポアソン回帰とスプラインを用いた一般化線形モデルで、単日および累積ラグ効果を推定した。",
-    "significance_ja": "成分別の大気汚染監視や早期警報の必要性を示唆し、有害金属や二次無機イオンへの短期曝露が発熱関連の医療需要に寄与する可能性を示した点で意義がある。ただし本要約はアブストラクトに基づくものであり、具体的な相対リスク値は本文を参照する必要がある。"
+    "method_ja": "PubMed、Scopus、ProQuest、Embase、medRxivなどを検索し、東南アジアで15歳以上を対象とし呼吸器検体からNTMを検出または菌種分布を報告した研究を対象とした。ロジット変換した割合をDerSimonian–Laird変量効果モデルで統合し、Paule–Mandel推定と修正Hartung–Knapp法で頑健性を確認した。地域差の検討は単変量メタ回帰による探索的解析であり、調整はされていない。",
+    "significance_ja": "呼吸器検体でのNTM検出は必ずしも感染や肺NTM症を意味しないため、診断基準や分母の報告を統一することの重要性を示している。地域の疫学データを比較可能にするため、標準化された診断手法と菌種同定の拡充が求められるという点で、政策や臨床検査体制の整備に示唆を与える。"
    }
   },
   {
-   "title": "Long-term exposure to carbonaceous PM2.5 constituents and mortality across 116 diseases among 501 973 adults.",
-   "abstract": "Existing research on air pollution and health has largely focused on fine particulate matter (PM2.5) and limited health outcomes, leaving the systematic toxicity profile of its carbonaceous constituents poorly characterized, particularly in the context of long-term exposure. In this study, Cox proportional hazards models with time-varying covariates were applied to examine the association between long-term exposure to two major carbonaceous components of PM2.5 [elemental carbon (EC) and organic matter (OM)] and mortality from 19 broad cause categories and 97 subcategories in a UK cohort with 501,973 adults. We observed significant associations of EC and OM with mortality from major categories including circulatory diseases, respiratory diseases, mental and behavioral disorders, and genitourinary diseases, with each IQR increase corresponding to an excess mortality risk of 5.9%-27.9% for EC and 4.8%-25.5% for OM. Among the 12 subcategory diseases showing significantly elevated mortality risks with increasing pollutant exposure, the highest HRs per IQR increase in pollutants were identified for peptic ulcer [EC: HR = 1.608 (95%CI: 1.141-2.266); OM: 1.606 (1.169-2.206)], followed by hypertensive heart disease [EC: 1.534 (1.220-1.930); OM: 1.493 (1.202-1.853)]. Age, sex, BMI, living area, ethnicity, alcohol consumption and smoking status were the potential modifiers, though evidence for vulnerable population was inconsistent across diseases. These findings reveal substantial heterogeneity in associations of long-term exposure to PM2.5 carbonaceous components with a broad range of health outcomes, and support further investigation of source- and component-specific interventions and risk-reduction strategies to enhance public health protection.",
-   "doi": "10.1016/j.ecoenv.2026.121127",
-   "pmid": "43131601",
-   "openalex_id": "https://openalex.org/W7242425169",
-   "journal": "Ecotoxicology and environmental safety",
-   "published": "2026-12-03",
+   "title": "Mitochondrial Dysfunction Precedes Decline in Respiratory Muscle Contractile Function in Amyotrophic Lateral Sclerosis Mice.",
+   "abstract": "Amyotrophic Lateral Sclerosis (ALS) is a debilitating motor neuron degenerative disease characterized by progressive motor neuron loss and destruction of the neuromuscular junction (NMJ), eventually leading to muscle paralysis. As the majority of patients with ALS ultimately succumb to respiratory failure, it is essential to understand the mechanisms for the decline in respiratory function during disease. Here, we conducted a longitudinal study using a well characterized hSOD1G93A ALS mouse model to identify early signs of defects and to shed light on potential mechanisms for diaphragm dysfunction. Oxygen consumption of mitochondria isolated from the diaphragm muscles of hSOD1G93A mice was impaired at high energy demands at 12 weeks old, and a further decline in hSOD1G93A diaphragm function was observed at advanced (18 weeks old) and close to end stages (22 weeks old), compared with age-matched littermate controls without ALS. A progressive decrease in mitochondrial content in the diaphragm muscle was also detected. This mitochondrial functional decline parallels the pattern of the dismantlement of NMJ structure and precedes the impairment of diaphragm ex vivo and in vivo contractile function. A decrease in muscle strength in ALS-resistant soleus muscles mirrored the timeline of diaphragm muscles, which did not occur until close to disease end stage. Collectively, these findings demonstrate that mitochondrial bioenergetic dysfunction and a decrease in mitochondrial abundance are early features of diaphragm pathology that precedes overt contractile dysfunction during ALS disease progression, establishing a framework for future mechanistic and therapeutic studies targeting respiratory muscle dysfunction.",
+   "doi": "10.1096/fj.202601879RR",
+   "pmid": "43122568",
+   "openalex_id": "https://openalex.org/W7242163558",
+   "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+   "published": "2026-12-15",
    "cited_by": 0,
    "authors": [
-    "Bixia Li",
-    "Jinjian Chen",
-    "Mengmeng Li",
-    "Di Liu",
-    "Siru Yang"
+    "Michael T Rua",
+    "Eric M Kunz",
+    "Renjia Zhong",
+    "Erin N Harris",
+    "Kyoungrae Kim"
+   ],
+   "countries": [
+    "US"
+   ],
+   "terms": [
+    "amyotrophic lateral sclerosis",
+    "diaphragm",
+    "mitochondria bioenergetics",
+    "muscle contraction",
+    "neuromuscular junction",
+    "Animals",
+    "Amyotrophic Lateral Sclerosis",
+    "Muscle Contraction",
+    "Mice",
+    "Diaphragm",
+    "Mitochondria",
+    "Mice, Transgenic",
+    "Neuromuscular Junction",
+    "Disease Models, Animal",
+    "Respiratory Muscles",
+    "Oxygen Consumption",
+    "Male",
+    "Humans",
+    "Female",
+    "Mitochondria, Muscle",
+    "mitochondrial dysfunction",
+    "mitochondrial bioenergetics",
+    "mitochondrial content",
+    "respiratory failure",
+    "soleus muscle",
+    "muscle strength",
+    "Amyotrophic Lateral Sclerosis Research"
+   ],
+   "sources": [
+    "openalex",
+    "pubmed"
+   ],
+   "score": 0.8,
+   "score_detail": {
+    "recency": 1.0,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "respiratory"
+    ]
+   },
+   "key": "doi:10.1096/fj.202601879rr",
+   "url": "https://doi.org/10.1096/fj.202601879RR",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43122568/",
+   "summary": {
+    "title_ja": "ALSマウスにおいて呼吸筋の収縮機能低下に先行するミトコンドリア機能不全",
+    "summary_ja": "筑発性側索硬化症(ALS)モデルであるhSOD1G93Aマウスを用い、横断的ではなく経時的(縦断的)に解析した研究である。横隔膜から単離したミトコンドリアの酸素消費は、12週齢で高いエネルギー需要時に低下し、18週齢および22週齢(終末期近く)でさらに低下した。横隔膜のミトコンドリア含量も段階的に減少し、この変化はNMJ構造の崩壊の進行と並行していた。ミトコンドリア機能低下は、横隔膜の生体外および生体内での収縮機能低下より前に現れた。",
+    "key_findings_ja": [
+     "12週齢のhSOD1G93Aマウスでは、横隔膜ミトコンドリアの酸素消費が高エネルギー需要時に低下していた",
+     "横隔膜のミトコンドリア含量は疾患進行とともに段階的に減少していた",
+     "ミトコンドリア機能とNMJ構造の変化は、横隔膜の収縮機能低下に先行していた",
+     "ALS耐性とされるヒラメ筋の筋力低下は、終末期近くまで生じず、横隔膜の経過と同様の時間経過を示した"
+    ],
+    "method_ja": "hSOD1G93AマウスとALS非罹患の同腹対照マウスを12、18、22週齢で比較した縦断的研究である。横隔膜から単離したミトコンドリアの呼吸能、ミトコンドリア含量、NMJ構造、横隔膜の離体・生体内収縮機能、ヒラメ筋の筋力を評価した。",
+    "significance_ja": "ALSの多くの患者は呼吸不全で死亡するため、呼吸筋機能低下の早期機構を理解することは重要である。ミトコンドリア機能障害が収縮機能低下に先行することは、呼吸筋を標的とした機序研究や治療介入の枠組みを示唆する。"
+   }
+  },
+  {
+   "title": "Provenance-Aware Knowledge Base for Semantic and Dynamic Analysis of Respiratory Protection Events",
+   "abstract": "Although public incident narratives contain operational evidence that can com plement experimental research on human respiratory protection, they do not directly provide validated device-reliability parameters. This study constructs and evaluates a provenance-aware research knowledge base from respiratory-related U.S. Nuclear Regulatory Commission event notifications. The frozen 1999–2026 archive yielded 930 high-recall candidates and 111 pro visionally evidence-confirmed event numbers containing 1314 ordered narrative segments. We represented the narrative segments using term frequency–inverse document frequency (TF–IDF) weighting followed by truncated singular value decomposition (SVD). Stability-guided cluster ing with soft membership yielded 19 semantic types. We considered transitions only between adjacent segments within the same event. The full validation gate retained 0 directed associa tions, indicating that edge multiplicity was controlled rather than tuned for a visually convenient graph. Because segment-level holding times were unavailable, a descriptive absorbing discrete- time Markov model; the cumulative probability of entering an exposure- or failure/misuse- mapped narrative state by step 5 was 0.413 with a 95% Event-Number bootstrap interval of 0.338–0.482. Sensitivity, ablation, temporal holdout, and synthetic experiments were reported jointly, with a mean F1 of 0.943 across the tested sample size and noise grid. The resulting pro visional corpus, semantic dictionary, screened transition-pair metrics, dynamic step descriptors, uncertainty estimates, and provenance records provide traceable inputs for respiratory appa ratus simulation, sensor and cartridge experiments, monitoring priorities, and future artificial intelligence (AI) models.",
+   "doi": "10.14716/ijtech.v17i6.8254",
+   "pmid": null,
+   "openalex_id": "https://openalex.org/W7241608247",
+   "journal": "International Journal of Technology",
+   "published": "2026-11-30",
+   "cited_by": 1,
+   "authors": [
+    "Yurii Gromov",
+    "Vasiliy Pogonin",
+    "Rodionov Dmitrii",
+    "Evgenii Konnikov"
    ],
    "countries": [],
    "terms": [
-    "Cause-specific mortality",
-    "Cohort study",
-    "Elemental carbon",
-    "Organic matter",
-    "PM(2.5) constituents"
+    "respiratory protection",
+    "knowledge base",
+    "provenance",
+    "TF-IDF",
+    "truncated singular value decomposition",
+    "device reliability",
+    "Industrial and Mining Safety"
+   ],
+   "sources": [
+    "openalex"
+   ],
+   "score": 0.7887774277042249,
+   "score_detail": {
+    "recency": 0.857,
+    "keyword": 1.0,
+    "citations": 0.301,
+    "matched_keywords": [
+     "respiratory"
+    ]
+   },
+   "key": "doi:10.14716/ijtech.v17i6.8254",
+   "url": "https://doi.org/10.14716/ijtech.v17i6.8254",
+   "pubmed_url": null,
+   "summary": {
+    "title_ja": "呼吸用保護具イベントの意味的・動的解析のための来歴認識型知識ベース",
+    "summary_ja": "米国原子力規制委員会（NRC）の呼吸器関連イベント通知を用いて、来歴（provenance）を記録する研究用知識ベースを構築し評価した研究である。1999～2026年の凍結アーカイブから930件の高再現候補、そのうち暫定的に証拠確認された111のイベント番号（1314の順序付き叙述セグメント）を得た。叙述セグメントはTF-IDFとトランケート特異値分解（SVD）で表現し、安定性を考慮したソフトメンバーシップのクラスタリングにより19の意味タイプを得た。同一イベント内の隣接セグメント間の遷移のみを考慮したが、検証ゲートを通過した有向関連は0件であった。滞在時間が利用できないため、記述的な吸収型離散時間マルコフモデルを用い、ステップ5までに暴露または故障・誤用に対応する状態へ到達する累積確率は0.413（95%ブートストラップ区間0.338～0.482）であった。",
+    "key_findings_ja": [
+     "930件の候補と111件の暫定的に確認されたイベント番号（1314セグメント）から知識ベースを構築した",
+     "叙述セグメントを19の意味タイプに分類した",
+     "検証ゲートを通過した有向関連は0件で、エッジ数は見た目の都合ではなく統制されていた",
+     "ステップ5までに暴露または故障・誤用状態へ到達する累積確率は0.413（95%区間0.338～0.482）であった",
+     "感度・アブレーション・時間的ホールドアウト・合成データ実験を併せて報告し、サンプルサイズとノイズ条件の範囲で平均F1は0.943であった"
+    ],
+    "method_ja": "NRCの呼吸器関連イベント通知を対象に、TF-IDFとトランケートSVDで叙述セグメントを表現し、安定性誘導型のソフトクラスタリングで意味タイプを作成した。遷移は同一イベント内の隣接セグメント間に限定し、記述的な吸収型マルコフモデルで動的な到達確率を推定した。",
+    "significance_ja": "公開された事故叙述から呼吸用保護具の運用上の証拠を追跡可能な形で整理する手法を示しており、装置シミュレーションやセンサー・カートリッジ実験、監視の優先順位付け、将来のAIモデルの入力として利用できる可能性がある。ただし、要約は抄録に基づくものであり、著者らも公開事故記録は直接的な機器信頼性パラメータを与えないと述べている点に留意が必要である。"
+   }
+  },
+  {
+   "title": "Total respiratory tract immunization drives optimal combined mucosal and systemic antigen-specific immune responses.",
+   "abstract": "Intranasal vaccines aim to enhance immunity in the respiratory tract, but primarily target the nasal mucosa (NM), prompting the question of whether lungs should also be targeted. Furthermore, phenotypic differences between tissue-resident memory T cells (TRM) in the NM versus lungs are poorly defined. We used peptide:MHC tetramers to characterize SARS-CoV-2 spike-specific CD8+ and CD4+ T cells in the NM and lungs following different vaccination boosting strategies. Total respiratory tract (TRT) boosting induced larger spike-specific TRM populations in not only the lungs, but also NM, compared to upper respiratory tract (URT) boosting. TRT also elicited spike-specific serum IgG1 responses equivalent to intramuscular (IM) boosting, and mucosal IgA responses superior to URT and IM boosting. Single-cell RNAseq and flow cytometry revealed tissue-specific signatures indicative of a higher state of activation for spike-specific TRM in the NM than lungs, including higher expression of pro-inflammatory cytokines. The majority of TRM expressed CXCR3 and CXCR6, the latter being more important for tissue residency. Tetramer hashing and TCRseq revealed epitope-specific biases of CD4+ T cell differentiation towards distinct subsets. In sum, TRT boosting substantially outperformed URT and IM at inducing antigen-specific cellular and humoral adaptive immune responses in both the upper and lower respiratory tract, suggesting that lung targeting should be an important consideration for strategies to improve vaccines against respiratory pathogens.",
+   "doi": "10.1016/j.mucimm.2026.100438",
+   "pmid": "43139227",
+   "openalex_id": null,
+   "journal": "Mucosal immunology",
+   "published": "2026-12-04",
+   "cited_by": 0,
+   "authors": [
+    "Juliana Barreto de Albuquerque",
+    "Neal P Smith",
+    "YeePui Yeung",
+    "Isabela J Kernin",
+    "Nandini Samanta"
+   ],
+   "countries": [],
+   "terms": [
+    "Airborne pathogens",
+    "Lung",
+    "Mucosal vaccine",
+    "Nasal mucosa",
+    "Respiratory tract",
+    "T cells",
+    "TCR specificity",
+    "Tissue-resident T cells"
    ],
    "sources": [
     "pubmed"
    ],
-   "score": 0.6589285714285714,
+   "score": 0.7857142857142857,
    "score_detail": {
-    "recency": 0.943,
-    "keyword": 0.625,
+    "recency": 0.971,
+    "keyword": 1.0,
     "citations": 0.0,
     "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "particulate matter",
      "respiratory"
     ]
    },
-   "key": "doi:10.1016/j.ecoenv.2026.121127",
-   "url": "https://doi.org/10.1016/j.ecoenv.2026.121127",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131601/",
+   "key": "doi:10.1016/j.mucimm.2026.100438",
+   "url": "https://doi.org/10.1016/j.mucimm.2026.100438",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43139227/",
    "summary": {
-    "title_ja": "PM2.5の炭素性成分への長期曝露と501,973人の成人における116疾患の死亡率",
-    "summary_ja": "英国の成人501,973人のコホートを対象に、PM2.5の主要な炭素性成分である元素状炭素(EC)と有機物(OM)への長期曝露と、19の大分類・97の小分類の疾患による死亡との関連を、時変共変量を用いたCox比例ハザードモデルで検討した。ECとOMは循環器疾患、呼吸器疾患、精神・行動障害、泌尿生殖器疾患などの主要分類の死亡と有意に関連し、IQR増加あたりの超過死亡リスクはECで5.9%〜27.9%、OMで4.8%〜25.5%であった。研究は成分ごとの健康影響の不均一性を示し、年齢、性別、BMI、居住地域、民族、飲酒、喫煙が潜在的な修飾因子であるとしているが、脆弱集団に関する結果は疾患間で一貫していなかった。",
+    "title_ja": "全呼吸器路（総呼吸器路）免疫は、粘膜および全身の抗原特異的免疫応答を最適に誘導する",
+    "summary_ja": "経鼻ワクチンは主に鼻粘膜（NM）を標的とするが、肺も標的とすべきかが問われている。本研究では、SARS-CoV-2スパイクに特異的なCD8+およびCD4+T細胞を、ペプチド:MHCテトラマーを用いて、異なるブースター戦略後の鼻粘膜と肺で解析した。全呼吸器路（TRT）ブースターは、上気道（URT）ブースターと比べ、肺だけでなく鼻粘膜でもスパイク特異的な組織常在メモリーT細胞（TRM）集団を大きく誘導した。TRTは筋肉内（IM）ブースターと同等の血清IgG1応答を誘導し、粘膜IgA応答はURTやIMより優れていた。",
     "key_findings_ja": [
-     "ECとOMは循環器、呼吸器、精神・行動障害、泌尿生殖器疾患など主要分類の死亡リスク上昇と関連した。",
-     "IQR増加あたりの超過死亡リスクはECで5.9%〜27.9%、OMで4.8%〜25.5%。",
-     "有意な上昇を示した12の小分類のうち、消化性潰瘍の関連が最も強く(EC: HR 1.608、OM: HR 1.606)、次いで高血圧性心疾患(EC: 1.534、OM: 1.493)であった。",
-     "修飾因子の結果は疾患間で一貫せず、脆弱集団の特定は確定的ではない。"
+     "TRTブースターは、URTブースターより肺と鼻粘膜の両方でスパイク特異的TRMを多く誘導した",
+     "TRTは血清IgG1応答でIMブースターと同等で、粘膜IgA応答はURTやIMより優れていた",
+     "鼻粘膜のスパイク特異的TRMは肺より活性化状態が高く、炎症性サイトカインの発現が高かった",
+     "多くのTRMはCXCR3とCXCR6を発現し、組織残留にはCXCR6がより重要であった",
+     "テトラマーハッシング及びTCRseqにより、CD4+T細胞の分化が特定のエピトープ特異的に異なるサブセットへ偏ることが示された"
     ],
-    "method_ja": "英国の大規模コホート(501,973人)を用い、時変共変量を含むCox比例ハザードモデルで、EC・OM長期曝露と19大分類・97小分類の死因別死亡との関連を解析した。",
-    "significance_ja": "PM2.5の総量ではなく炭素性成分ごとに、多様な疾患の死亡リスクを体系的に評価した点で、成分・発生源別の政策や予防策を検討する基礎となる知見を与える。ただし本要約はアブストラクトに基づくものであり、本文の詳細は未確認である。"
+    "method_ja": "SARS-CoV-2スパイク特異的T細胞を、ペプチド:MHCテトラマーで鼻粘膜と肺において解析した。ワクチンのブースター方法としてTRT、URT、IMを比較し、一細胞RNAシーケンスやフローサイトメトリー、TCRseqを用いた。対象はマウスの実験系と考えられるが、アブストラクトには詳細な動物種の記載はない。",
+    "significance_ja": "肺を標的とすることが呼吸器病原体に対するワクチン戦略の重要な検討事項であることを示唆し、経鼻ワクチンの設計に示唆を与える。ただし本要約はアブストラクトに基づくもので、詳細な条件や定量的結果は原文の確認が必要である。"
    }
   },
   {
-   "title": "Air pollution assessment in several residential districts of Babylon Province",
-   "abstract": "Manmade activities may affect air qualification standards and causing air pollution that bears impacts on both public health and environment. The current was designed to examine certain air pollutants such as particulate matter (PM2.5), carbon monoxide (CO), nitrogen dioxide (NO 2 ) and sulfur dioxide (SO 2 ) for 12 months in three environmentally different locations of Nader3, Al-Jazaer and Zwair districts within Al-Hilla city, Babylon province, Iraq. The examined air variables were measured by using portable particulate monitor device while air gases of CO, NO 2 and SO 2 were evaluated by using portable multi gas meter. All readings were taken on 12 months representing all seasons where the data of each three months of each season were used to calculate the mean value ± standard deviation of examined pollutants. The obtained results have shown that Nader3 site had highest mean values of PM 2.5, CO and SO 2 during all seasons and Al-Jazaer location showed highest mean value of NO 2 again during all seasons while Zwair district had the lowest mean values of all examined pollutants during all seasons. Obviously, Nader3 site gave mean air PM values varying from 68.33±15.4 µg/m 3 during summer season to 120.3±17.1 µg/m 3 during autumn season while air CO had mean values ranging from 0.598±0.28 ppm to 1.54±0.077 ppm in winter and autumn seasons respectively, also, this location showed mean values of SO 2 varying from 0.033±0.003 ppm in spring to 0.039±0.0047 ppm in autumn. Meanwhile, Al-gazaer site gave mean NO 2 values laid between 0.035 ± 0.0018 ppm and 0.029 ± 0.0018 ppm in autumn and spring seasons respectively. Finally, Zwair site had the lowest mean values of all examined air pollutants where in case of PM 2.5, the mean values varied from 26.3±6.57 µg/m 3 in spring season to 33.0±6.567 µg/m 3 in winter season whilst for CO, the mean values ranged from 0.041±0.026 ppm to 0.158±0.019 ppm in spring and summer seasons respectively but these data of NO 2 were recorded to vary from 0.004±0.0004 ppm in summer season to 0.023±0.005 ppm in spring season while this location had lowest mean SO 2 values ranging from 0.001±0.0007 ppm in summer season to 0.003±0.001ppm in both winter and autumn seasons.",
-   "doi": "10.12912/27197050/242424",
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7241607270",
-   "journal": "Ecological Engineering & Environmental Technology",
-   "published": "2026-11-30",
+   "title": "Effects of Neighborhood Composition on Mortality in People with HIV: Gamma Frailty Analysis of HIV and Respiratory-Related Deaths Pre-(2018-2019) and Early (2020) COVID-19 Pandemic in Florida.",
+   "abstract": "Although HIV-related mortality has declined among people with HIV (PWH) in the United States, regional differences persist, influenced in part by neighborhood factors related to structural and systemic inequities. Pandemic response during early 2020 resulted in substantial disruption in most regions, which may have worsened mortality outcomes among PWH. Our study employs a gamma frailty model to assess which neighborhood contextual factors significantly impacted HIV- and respiratory-related mortality pre-pandemic (2018-2019) compared to the early pandemic (2020) among PWH in Florida. The study utilized de-identified surveillance records to analyze individual- and weighted community-level variables and their effects on mortality measured as adjusted hazard ratios (aHR) and 95% confidence intervals (CI). After controlling for individual-level factors, higher mortality pre-pandemic was associated with the community-level factors of low availability of intensive care unit beds (HIV: aHR 2.82 95%CI[2.30,3.45]; respiratory: aHR 2.58 95%CI[1.65,4.05]), high socioeconomic disadvantages (HIV: 2.26 95%CI[1.84,2.79]; respiratory: aHR 1.95 95%CI[1.21,3.13]), higher proportions of technophobes (HIV: 1.33 95%CI[1.12,1.59]; respiratory: aHR 1.60 95%CI[1.07,2.39]), and medical system avoiders (HIV: 2.31 95%CI[1.84,2.89]; respiratory: aHR 2.23 95%CI[1.33,3.75]). However, during the early pandemic, increased risk was primarily linked to living in communities with less access to emergency community relief services for HIV-related deaths (aHR=1.61 95%CI[1.24,2.10]) and primary care providers for respiratory-related deaths (aHR=1.75 95%CI[1.17, 2.64]). Some neighborhood factors significantly influence HIV- and respiratory-related mortality among PWH, but the pandemic's disruptions eliminated the protective effects of better-resourced communities. To prevent avoidable deaths, it is crucial to invest in community infrastructure in under-resourced areas and ensure uninterrupted care during emergencies.",
+   "doi": "10.1007/s10461-026-05361-6",
+   "pmid": "43137890",
+   "openalex_id": null,
+   "journal": "AIDS and behavior",
+   "published": "2026-12-04",
    "cited_by": 0,
    "authors": [
-    "Sedik A. K. Al-Hiyaly",
-    "Zena H. Ali",
-    "Lina Hussein Ali",
-    "Faten Mezher Radhi"
+    "Giselle A Barreto",
+    "Shelbie Raposo",
+    "Patrice S Lewis",
+    "Daisy Ramirez-Ortiz",
+    "Tendai Gwanzura"
+   ],
+   "countries": [],
+   "terms": [],
+   "sources": [
+    "pubmed"
+   ],
+   "score": 0.7857142857142857,
+   "score_detail": {
+    "recency": 0.971,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "respiratory"
+    ]
+   },
+   "key": "doi:10.1007/s10461-026-05361-6",
+   "url": "https://doi.org/10.1007/s10461-026-05361-6",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43137890/",
+   "summary": {
+    "title_ja": "フロリダ州におけるHIV感染者の死亡率に対する近隣地域特性の影響：COVID-19パンデミック前（2018～2019年）と初期（2020年）のガンマ・フレイルティ解析（HIVおよび呼吸器関連死）",
+    "summary_ja": "本研究は、米国フロリダ州のHIV感染者（PWH）において、HIV関連および呼吸器関連の死亡に影響した近隣地域の文脈要因を、パンデミック前（2018～2019年）とパンデミック初期（2020年）で比較したものである。匿名化された監視記録を用い、ガンマ・フレイルティモデルで個人レベルおよび重み付けされた地域レベルの変数を分析し、調整ハザード比（aHR）と95%信頼区間で評価している。パンデミック前は、集中治療室病床が少ないこと、社会経済的不利が大きいこと、技術への抵抗感を持つ住民の割合が高いこと、医療制度を避ける住民の割合が高いことが、死亡率の上昇と関連していた。2020年初期には、HIV関連死では緊急地域支援サービスへのアクセスが乏しいこと、呼吸器関連死では一次医療提供者へのアクセスが乏しいことがリスク増加と関連していた。",
+    "key_findings_ja": [
+     "パンデミック前は、ICU病床の少なさ、社会経済的不利、技術への抵抗感を持つ住民の割合の高さ、医療制度回避者の割合の高さが、HIV関連および呼吸器関連の死亡率上昇と関連していた。",
+     "HIV関連死のaHRはICU病床の少なさで2.82、社会経済的不利で2.26、医療制度回避者の割合で2.31であった。",
+     "2020年初期には、緊急地域支援サービスが乏しい地域でHIV関連死のリスクが上昇した（aHR 1.61）。",
+     "2020年初期には、一次医療提供者が乏しい地域で呼吸器関連死のリスクが上昇した（aHR 1.75）。",
+     "パンデミックの混乱により、資源の豊かな地域がもっていた保護的効果が失われたと結論づけられている。"
+    ],
+    "method_ja": "匿名化された監視記録を用いたフロリダ州のHIV感染者のデータを解析し、ガンマ・フレイルティモデルで個人レベル要因と重み付けされた地域レベル要因の影響を、パンデミック前とパンデミック初期で比較した。アブストラクトに基づく範囲で記載している。",
+    "significance_ja": "地域の資源不足や医療へのアクセス格差がHIV感染者の死亡リスクを高めることを示し、パンデミックのような緊急時にも継続的な医療提供を確保するため、不利な地域のコミュニティインフラへの投資の重要性を示唆している。"
+   }
+  },
+  {
+   "title": "Trends in bacterial respiratory infections in the U.S. Navy Personnel at the United States Naval Academy, 2023-2025: epidemiology, testing, and antimicrobial prescription practices.",
+   "abstract": "UNLABELLED: After declining in 2020-2021, bacterial acute respiratory infections (ARIs) prevalence increased globally. While the recent resurgence of bacterial ARIs is well described in children, less is known about the recent epidemiology of bacterial ARIs in adult congregate settings. This analysis evaluates trends and characteristics of bacterial pathogens from an ARI surveillance study among young adults at the United States Naval Academy (USNA). The \"Acute Respiratory Infections at the Academy\" study took place March 2023-March 2025 at USNA. Respiratory specimens collected from clinic patients presenting with ARI symptoms were tested for a panel of viruses, as well as several bacterial species, including beta-hemolytic Streptococci (i.e., Group A Streptococcus and non-Group A Streptococcus) from throat swabs, and MP, CP, BP, and BPP from nasal/nasopharyngeal swabs.Among 4,921 medically attended ARIs (MAARIs), beta-hemolytic Streptococci were the only bacteria detected in the first 3,092 cases of the study. Subsequently, August 2024 to January 2025, there were 48 MAARIs with Mycoplasma pneumoniae (MP), Chlamydia pneumoniae (CP), and/or Bordetella pertussis/parapertussis (BP and BPP) detected (including one MP + BPP co-detection), contributing ≥66 lost duty days. Antibiotics were more commonly prescribed for bacterial infections (71.3%) vs viral (8.4%) (P < 0.001); however, virus-only MAARIs still accounted for 37.2% of antibiotic prescriptions. Increased testing was negatively correlated with antibiotic prescriptions (ρ = -0.60; P = 0.001). Consistent with other recent surveillance reports, USNA experienced a resurgence in bacterial MAARIs in 2024-2025. Antibiotic prescriptions decreased during periods with increased testing, suggesting ongoing advancements in diagnostic testing may be impactful for antimicrobial stewardship strategies.\nIMPORTANCE: Acute respiratory infections (ARIs) cause substantial illness worldwide. While self-limited upper respiratory infections are most common, severe infections including pneumonia may occur even in generally healthy young adults. ARIs are often caused by respiratory viruses; however, bacteria also contribute to the disease burden and may warrant different treatment than viral ARIs. Bacterial ARI rates waned during the COVID-19 pandemic but appear to be on the rise in recent years. This manuscript presents two years of prospective surveillance data on the epidemiology of bacterial ARIs in the post-COVID-19-pandemic era among otherwise healthy young adults at a United States military academy. A resurgence of respiratory bacterial infections, as well as an increase in pneumonia diagnoses, was observed in 2024-2025. Antibiotic prescriptions tended to rise during periods with lower respiratory testing rates, suggesting more empiric use of potentially unnecessary antibiotics; this highlights the importance of reliable point-of-care testing, particularly in high-ARI risk congregate settings.",
+   "doi": "10.1128/spectrum.01975-26",
+   "pmid": "43136227",
+   "openalex_id": null,
+   "journal": "Microbiology spectrum",
+   "published": "2026-12-04",
+   "cited_by": 0,
+   "authors": [
+    "Kat Schmidt",
+    "Stephanie A Richard",
+    "Simon D Pollett",
+    "Jennifer Rothenberg",
+    "Vivian Hogan"
+   ],
+   "countries": [],
+   "terms": [
+    "Bordetella",
+    "Chlamydia pneumoniae",
+    "Mycoplasma",
+    "U.S. military",
+    "acute respiratory infections",
+    "beta-hemolytic streptococcus",
+    "congregate settings",
+    "public health surveillance"
+   ],
+   "sources": [
+    "pubmed"
+   ],
+   "score": 0.7857142857142857,
+   "score_detail": {
+    "recency": 0.971,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "respiratory"
+    ]
+   },
+   "key": "doi:10.1128/spectrum.01975-26",
+   "url": "https://doi.org/10.1128/spectrum.01975-26",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43136227/",
+   "summary": {
+    "title_ja": "2023〜2025年の米海軍兵学校における米海軍要員の細菌性呼吸器感染症の動向：疫学、検査、抗菌薬処方の実態",
+    "summary_ja": "新型コロナ流行後に減少した細菌性急性呼吸器感染症(ARI)が世界的に再増加している中、若年成人の集団生活環境における状況を調べるため、米海軍兵学校で2023年3月〜2025年3月に実施されたARI監視研究の結果を分析した。受診した4,921例の医療機関受診ARIのうち、最初の3,092例ではβ溶血性連鎖球菌のみが検出された。2024年8月〜2025年1月には、肺炎マイコプラズマ、肺炎クラミジア、百日咳菌/副百日咳菌のいずれかが検出された48例(MP+BPPの重複1例を含む)が確認され、少なくとも66日の任務不能日につながった。抗菌薬処方は細菌感染で71.3%、ウイルス感染で8.4%と有意に多かった(P<0.001)が、ウイルスのみの症例も抗菌薬処方の37.2%を占めた。検査件数の増加と抗菌薬処方には負の相関が見られた(ρ=-0.60、P=0.001)。",
+    "key_findings_ja": [
+     "2024〜2025年に兵学校で細菌性の医療機関受診ARIが再増加した",
+     "2024年8月〜2025年1月に肺炎マイコプラズマ、肺炎クラミジア、百日咳菌/副百日咳菌の検出48例があり、少なくとも66日の任務不能日が生じた",
+     "細菌感染では抗菌薬処方率が高かった(71.3%対8.4%)が、ウイルスのみの症例も処方の37.2%を占めた",
+     "検査件数が多い期間ほど抗菌薬処方が減少する負の相関が見られた(ρ=-0.60)"
+    ],
+    "method_ja": "2023年3月〜2025年3月の前向き監視研究で、診療所を受診したARI症状のある学生から呼吸器検体を採取し、ウイルスパネルとβ溶血性連鎖球菌(咽頭スワブ)、MP・CP・BP/BPP(鼻咽頭スワブ)を検査した。対象は米海軍兵学校の若年成人(抄録に記載のない詳細な手法は不明)。",
+    "significance_ja": "健康な若年成人の集団生活環境でも細菌性ARIや肺炎が増加していることを示し、迅速で信頼できる検査が不必要な抗菌薬使用を減らす抗菌薬適正使用に重要であることを示唆する。ただし観察研究であり、因果関係は断定できない。"
+   }
+  },
+  {
+   "title": "Solar UVA and Atmospherically Relevant Ozone Modulate Airborne Influenza Virus Persistence in Respiratory-Relevant Matrices.",
+   "abstract": "Airborne viral persistence shapes respiratory disease transmission; however, the impact of atmospheric stressors on viruses within complex respiratory aerosols remains poorly understood. Here, we reveal the effects of solar ultraviolet-A (UVA) radiation and atmospherically relevant ozone (O3), two ubiquitous yet overlooked factors, on aerosolized influenza A virus (IAV) infectivity across diverse aerosol matrices. We show that both stressors rapidly impair IAV infectivity in simulated low-protein aerosols generated from a 2% fetal bovine serum (FBS) matrix, achieving 90%-99% infectivity loss within 1-2 h of UVA exposure and within 0.5 h of exposure to 100-200 ppb O3. In contrast, protein-rich matrices, including 28.5% FBS, 0.1% and 0.5% mucin-supplemented formulations, and simulated lung fluid, substantially protected IAV in aerosols against these damages. RNase accessibility analysis indicates that inactivation induced by both stressors is primarily associated with compromised virion structural integrity (e.g., the envelope and nucleocapsid) rather than extensive genomic degradation, whereas elevated organic content helps maintain virion integrity. This vulnerability is supported by the higher resistance of nonenveloped adenovirus to these stresses. These findings provide mechanistic insights into matrix-modulated susceptibility of airborne IAV to solar UVA and ambient O3, highlighting the role of matrix-dependent viral decay in assessments of airborne transmission risk.",
+   "doi": "10.1021/acs.est.6c11026",
+   "pmid": "43136219",
+   "openalex_id": null,
+   "journal": "Environmental science & technology",
+   "published": "2026-12-04",
+   "cited_by": 0,
+   "authors": [
+    "Yaohao Hu",
+    "Shuyi Peng",
+    "Juying Lin",
+    "Baichuan Gou",
+    "Guohua Zhang"
+   ],
+   "countries": [],
+   "terms": [
+    "airborne viral persistence",
+    "atmospherically relevant ozone",
+    "influenza A virus",
+    "respiratory-relevant aerosol matrices",
+    "solar UVA"
+   ],
+   "sources": [
+    "pubmed"
+   ],
+   "score": 0.7857142857142857,
+   "score_detail": {
+    "recency": 0.971,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "respiratory"
+    ]
+   },
+   "key": "doi:10.1021/acs.est.6c11026",
+   "url": "https://doi.org/10.1021/acs.est.6c11026",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43136219/",
+   "summary": null
+  },
+  {
+   "title": "Bimodal Seasonal Risk of Allergic Respiratory Disease Caused by Aeroallergens and Particulate Pollution in Urban Nigeria",
+   "abstract": "Background: The deterioration of air quality and increasing allergic respiratory disorders pose public-health challenges in rapidly urbanizing African cities, yet evidence linking environmental exposures to allergic morbidity in Nigeria remains limited. Objectives: This study aimed to assess the combined influence of airborne pollen, fungal spores, fine particulate matter (PM2.5), and meteorological factors on allergic respiratory morbidity in Lagos Mainland. Methods: A two-year ecological time-series study was conducted from March 2023 to February 2025, integrating prospectively collected monthly environmental and hospital data with a cross- sectional questionnaire-derived 12-month recalled seasonal symptom profile. Weekly aerobiological sampling was performed using a rotorod sampler, while real-time PM2.5 concentrations were measured using an AirQo Binos monitor. Meteorological data were obtained from the Nigerian Meteorological Agency. Allergic outcomes were assessed through semi-structured questionnaires administered to residents and hospital records of diagnosed allergic rhinitis and asthma. Results: Aeroallergens exhibited marked seasonal variability, with pollen peaking during the late dry–early wet transition and fungal spores predominating in wetter months. PM2.5 concentrations exceeded 130 μg/m3 during the 2023 dry season and remained above World Health Organization guideline limits throughout the study. Allergic morbidity showed a bimodal pattern, with a pollen–spore-associated peak from May to July and a PM2.5 -dominated peak from October to December. Relative humidity had the strongest association with self-reported symptoms (r = -0.58), while temperature showed a weaker positive association (r = 0.37). Self-reported symptoms consistently exceeded hospital diagnoses but followed similar seasonal trends, suggesting substantial underdiagnosis. Conclusion: Allergic respiratory morbidity in Lagos Mainland follows recurring seasonal patterns shaped by interacting meteorological, biological, and chemical factors. These findings support a Lagos-specific early-warning system integrating aeroallergen surveillance, PM2.5 forecasts, and meteorological alerts to strengthen public-health preparedness and climate- resilient governance.",
+   "doi": "10.32945/atr48217.2026",
+   "pmid": null,
+   "openalex_id": "https://openalex.org/W7242535235",
+   "journal": "Annals of tropical research/Annals of tropical research (Visayas State University-Online)",
+   "published": "2026-12-04",
+   "cited_by": 0,
+   "authors": [
+    "Fatimoh Towobola Afolabi",
+    "Rose Anthony Alani",
+    "Oluwatoyin Temitayo Ogundipe",
+    "Okwong John Walter",
+    "Okikiola Gafar Adetayo"
    ],
    "countries": [
-    "IQ"
+    "NG"
    ],
    "terms": [
-    "air pollution",
-    "particulate matter PM2.5",
-    "carbon monoxide",
-    "nitrogen dioxide",
-    "sulfur dioxide",
-    "seasonal variation",
-    "residential areas",
-    "Babylon Province",
-    "Al-Hilla",
-    "air quality monitoring",
-    "urban air pollution",
-    "Air Quality and Health Impacts"
+    "Allergic Rhinitis and Sensitization"
    ],
    "sources": [
     "openalex"
    ],
-   "score": 0.6535714285714286,
+   "score": 0.7857142857142857,
    "score_detail": {
-    "recency": 0.857,
-    "keyword": 0.75,
+    "recency": 0.971,
+    "keyword": 1.0,
     "citations": 0.0,
     "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "particulate matter",
-     "nitrogen dioxide",
-     "air quality"
+     "respiratory"
     ]
    },
-   "key": "doi:10.12912/27197050/242424",
-   "url": "https://doi.org/10.12912/27197050/242424",
+   "key": "doi:10.32945/atr48217.2026",
+   "url": "https://doi.org/10.32945/atr48217.2026",
    "pubmed_url": null,
    "summary": {
-    "title_ja": "バビル県の複数の住宅地における大気汚染の評価",
-    "summary_ja": "イラク・バビル県アルヒッラ市内の環境条件の異なる3地区（Nader3、Al-Jazaer、Zwair）で、PM2.5、CO、NO2、SO2を12か月間（全季節）測定した。Nader3ではPM2.5、CO、SO2が、Al-JazaerではNO2が各季節で最も高く、Zwairは全汚染物質で最も低い平均値を示した。",
+    "title_ja": "ナイジェリア都市部における花粉・真菌胞子および微小粒子状物質によるアレルギー性呼吸器疾患の二峰性季節リスク",
+    "summary_ja": "急速に都市化が進むラゴス・メインランドを対象に、空中花粉・真菌胞子、PM2.5、気象要因がアレルギー性呼吸器疾患（アレルギー性鼻炎・喘息）の罹患に与える影響を2023年3月から2025年2月の2年間にわたり検討した生態学的時系列研究である。花粉は乾季末から雨季初めにかけてピークを示し、真菌胞子は雨季に優勢であった。自己申告症状は湿度と負の相関（r = -0.58）、気温と弱い正の相関（r = 0.37）を示し、有病は花粉・胞子が関与する5〜7月と、PM2.5が主因となる10〜12月の二峰性パターンを示した。自己申告症状は病院診断を常に上回り、過小診断の存在が示唆された。",
     "key_findings_ja": [
-     "Nader3はPM2.5が夏の68.33±15.4 µg/m3から秋の120.3±17.1 µg/m3の範囲で、全季節を通じて最も高かった。",
-     "Nader3のCOは冬の0.598±0.28 ppmから秋の1.54±0.077 ppmの範囲であった。",
-     "Al-Jazaerの NO2は秋の0.035±0.0018 ppmから春の0.029±0.0018 ppmの範囲であった（アブストラクト中の地区名表記は「Al-gazaer」と不統一）。",
-     "Zwairは全項目で最低値を示し、PM2.5は春の26.3±6.57 µg/m3から冬の33.0±6.567 µg/m3の範囲であった。"
+     "アレルギー性呼吸器疾患の罹患は、5〜7月（花粉・胞子関連）と10〜12月（PM2.5関連）の二峰性パターンを示した",
+     "2023年の乾季にPM2.5濃度は130 μg/m3を超え、研究期間を通じてWHOガイドライン値を上回った",
+     "自己申告症状は相対湿度と最も強く関連し（r = -0.58）、気温とは弱い正の関連があった（r = 0.37）",
+     "自己申告症状は病院診断を常に上回り、季節傾向は類似していたことから、過小診断が示唆された"
     ],
-    "method_ja": "可搬型粒子状物質モニターでPM2.5を、可搬型マルチガス計でCO、NO2、SO2を測定した。各季節の3か月分のデータから平均値±標準偏差を算出している。",
-    "significance_ja": "住宅地におけるPM2.5などの汚染レベルと季節変動を示し、地区間差の把握に役立つ。ただし、アブストラクトに基づく情報のみであり、測定精度や比較基準の詳細は確認できない。"
+    "method_ja": "ラゴス・メインランドで、週次のロトロッド式空中生物サンプリング、AirQo Binosによるリアルタイム PM2.5 測定、ナイジェリア気象庁の気象データ、住民への半構造化質問票（過去12か月の季節症状）、病院でのアレルギー性鼻炎・喘息の診断記録を組み合わせた。アブストラクトに基づく要約であり、詳細な統計手法は確認できていない。",
+    "significance_ja": "大気汚染や花粉・胞子など環境要因の季節変動が、ナイジェリアでのアレルギー性呼吸器疾患の発生と関連することを示し、花粉・胞子監視、PM2.5予測、気象警報を統合したラゴス独自の早期警戒システムの必要性を支持する。過小診断の示唆は、公衆衛生対策の基礎資料として重要である。"
    }
   },
   {
-   "title": "Long-term air quality index and osteoporosis prevalence: a cross-sectional study in Nanjing, China",
-   "abstract": "Objective To examine the association between long-term air quality index (AQI) and osteoporosis prevalence and assess potential sex differences among adults undergoing health examinations in Nanjing, China. Methods This single-center cross-sectional study used routine health-examination records from 1,033 participants comprising men aged ≥50 years and postmenopausal women in Nanjing (2020–2023). Records were linked by residential address to five-year AQI and pollutant exposures estimated using inverse distance weighting (IDW) from nine monitoring stations. Osteoporosis was defined as a femoral neck or lumbar spine T-score ≤ − 2.5, assessed by dual-energy X-ray absorptiometry (DXA). Modified Poisson regression was used to estimate adjusted prevalence ratios (PRs) and 95% confidence intervals (CIs). Restricted cubic splines and interaction terms were used to assess nonlinearity and sex differences, respectively. Results Osteoporosis prevalence was 25.8%. The AQI association was nonlinear: the adjusted PR for Q4 versus Q1 was 5.46 (95% CI, 3.33–8.97), and the overall log-linear summary PR per interquartile range increase was 1.86 (95% CI, 1.63–2.14). The relative association was stronger in men on the multiplicative scale (PRs, 2.39 and 1.52 in men and women, respectively; p for interaction <0.001). Fine particulate matter (PM₂.₅), inhalable particulate matter (PM₁₀) and sulfur dioxide were associated with higher osteoporosis prevalence and lower T-scores. Carbon monoxide and nitrogen dioxide were associated with osteoporosis prevalence but not continuous T-scores; ozone showed no consistent association. Conclusion Higher long-term AQI was associated with higher osteoporosis prevalence, with a stronger relative association in men on the multiplicative scale. Prospective studies are needed to confirm these associations.",
-   "doi": "10.3389/fpubh.2026.2001072",
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7241662843",
-   "journal": "Frontiers in Public Health",
-   "published": "2026-11-30",
-   "cited_by": 0,
+   "title": "Factors associated with respiratory syncytial virus vaccination during pregnancy in the first three seasons of vaccine availability",
+   "abstract": "Introduction: Respiratory syncytial virus (RSV) is a leading cause of infant hospitalization in the United States. Administration of the non-adjuvanted bivalent RSV vaccine to pregnant individuals reduces an infant's risk of hospitalization, and, since its introduction in 2023, has been associated with a significant decrease in RSV-related infant hospitalizations nationally. The objective of this study was to evaluate factors associated with documented receipt of the non-adjuvanted bivalent RSV vaccine among pregnant individuals during the first three seasons of vaccine approval for pregnancy. Methods: A retrospective cohort study of pregnant individuals within our New York City healthcare system was conducted, examining those with at least one prenatal visit at 32w0d to 36w6d gestation during the vaccination seasons (September-January of 2023-2024, 2024-2025, and 2025-2026). Individuals with documented evidence of RSV vaccination in pregnancy were compared to those without. Patient-level factors such as sociodemographic characteristics, social vulnerability, pregnancy-related conditions, and chronic medical conditions were examined. Bivariate and multivariable logistic regression models were performed. Results: Of 12,069 eligible pregnant individuals over three seasons, 7576 (62.7%) had documented evidence of RSV vaccination. Frequency of vaccination increased each season, and over 80% of eligible neonates in the third season received immunization against RSV. There were few differences in the demographics of our cohort across the seasons. The factors with the strongest associations with RSV vaccination were advanced maternal age, nulliparity, married status, private insurance, multiple gestation, and receipt of another vaccine in pregnancy. Individuals who had public insurance (adjusted odds ratio [aOR], 0.52; 95% confidence interval [CI], 0.45, 0.60), were non-Hispanic Black (aOR, 0.75; 95% CI, 0.60, 0.93), of Hispanic ethnicity (aOR, 0.82; 95% CI, 0.70, 0.97), had high social vulnerability (aOR, 0.77; 95% CI, 0.66, 0.90), or had fewer than ten prenatal visits (aOR, 0.53; 95% CI, 0.48,0.59) were among the least likely to have been vaccinated. Conclusion: Across the first three seasons of recommended maternal RSV vaccination in the continental United States, immunization rates increased; however, despite institutional efforts to increase vaccine accessibility, racial and socioeconomic disparities were significantly associated with the likelihood of prenatal vaccination.",
+   "doi": "10.1002/pmf2.70511",
+   "pmid": "43115250",
+   "openalex_id": "https://openalex.org/W7241604397",
+   "journal": "Pregnancy",
+   "published": "2026-11-29",
+   "cited_by": 1,
    "authors": [
-    "Liang Zhou",
-    "Xuening Dai",
-    "Xiangyang Dai",
-    "Chengpu Zhong",
-    "Qiuxiang Li"
+    "Anna P. Staniczenko",
+    "Heather S. Lipkind",
+    "Laura E. Riley",
+    "Charlene Thomas",
+    "Sajjad Abedian"
    ],
    "countries": [
-    "BE",
-    "CN"
+    "US"
    ],
    "terms": [
-    "air quality index",
-    "osteoporosis prevalence",
-    "long-term air pollution exposure",
-    "sex differences",
-    "PM2.5",
-    "PM10",
-    "sulfur dioxide",
-    "nitrogen dioxide",
-    "carbon monoxide",
-    "ozone",
-    "bone mineral density",
-    "T-score",
-    "postmenopausal women",
-    "older men",
-    "Nanjing",
-    "Air Quality and Health Impacts"
+    "respiratory syncytial virus",
+    "RSV vaccination",
+    "vaccine uptake",
+    "social determinants of health",
+    "social vulnerability",
+    "racial and ethnic disparities",
+    "prenatal care",
+    "maternal age",
+    "nulliparity",
+    "multiple pregnancy",
+    "vaccine hesitancy",
+    "New York City",
+    "Respiratory viral infections research"
    ],
    "sources": [
     "openalex"
    ],
-   "score": 0.6535714285714286,
+   "score": 0.7744917134185104,
    "score_detail": {
-    "recency": 0.857,
-    "keyword": 0.75,
-    "citations": 0.0,
+    "recency": 0.829,
+    "keyword": 1.0,
+    "citations": 0.301,
     "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "particulate matter",
-     "nitrogen dioxide",
-     "air quality"
+     "respiratory"
     ]
    },
-   "key": "doi:10.3389/fpubh.2026.2001072",
-   "url": "https://doi.org/10.3389/fpubh.2026.2001072",
-   "pubmed_url": null,
+   "key": "doi:10.1002/pmf2.70511",
+   "url": "https://doi.org/10.1002/pmf2.70511",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43115250/",
    "summary": {
-    "title_ja": "南京市における長期大気質指数と骨粗鬆症有病率：横断研究",
-    "summary_ja": "南京市で健康診断を受けた50歳以上の男性および閉経後女性1,033名を対象とした単施設横断研究で、5年間の大気質指数（AQI）と骨粗鬆症有病率の関連、およびその性差を検討した。居住地に基づき9つの測定局からの逆距離加重法で曝露を推定し、修正ポアソン回帰で有病率比を算出した。骨粗鬆症有病率は25.8%で、AQIとの関連は非線形であり、第4四分位対第1四分位の調整有病率比は5.46、四分位範囲あたりの有病率比は1.86だった。",
+    "title_ja": "妊娠中のRSVワクチン接種に関連する要因：ワクチン提供開始後最初の3シーズン",
+    "summary_ja": "ニューヨーク市の医療システムにおける後ろ向きコホート研究で、妊娠中の非アジュバント二価RSVワクチン接種の有無に関連する要因を、2023〜2026年の3シーズン（9月〜1月）を対象に検討した。対象は妊娠32週0日〜36週6日に少なくとも1回の妊婦健診を受けた12,069名で、そのうち7,576名（62.7%）に接種の記録があった。接種率は毎シーズン上昇し、第3シーズンでは対象新生児の80%超が接種を受けた。接種と関連が強かった要因は、高齢の母体年齢、初産でないこと、既婚、民間保険、多胎妊娠、妊娠中の他ワクチン接種などであった。",
     "key_findings_ja": [
-     "AQIと骨粗鬆症有病率の間に正の関連が認められ、関連は非線形だった（Q4対Q1の調整PR 5.46）。",
-     "四分位範囲増加あたりの対数線形の要約PRは1.86（95%CI 1.63–2.14）だった。",
-     "相対的な関連は男性（PR 2.39）の方が女性（PR 1.52）より強く、交互作用の検定でp<0.001だった。",
-     "PM2.5、PM10、二酸化硫黄はより高い有病率およびより低いT値と関連し、一酸化炭素と二酸化窒素は有病率とのみ関連し、オゾンは一貫した関連を示さなかった。"
+     "対象12,069名中7,576名（62.7%）に妊娠中のRSVワクチン接種記録があった",
+     "接種率はシーズンごとに増加し、第3シーズンでは対象新生児の80%超が接種を受けた",
+     "公的保険（aOR 0.52）、非ヒスパニック系黒人（aOR 0.75）、ヒスパニック（aOR 0.82）、高い社会的脆弱性（aOR 0.77）、妊婦健診10回未満（aOR 0.53）は接種が少ない傾向だった",
+     "施設的な取り組みがあったにもかかわらず、人種・社会経済的格差が接種の有無と有意に関連していた"
     ],
-    "method_ja": "健診記録を用いた単施設横断研究で、2020〜2023年の男性（50歳以上）および閉経後女性1,033名が対象。骨密度は二重エネルギーX線吸収測定法（DXA）で測定し、大腿骨頸部または腰椎のT値≦−2.5を骨粗鬆症と定義した。修正ポアソン回帰、制限付き3次スプライン、交互作用項を用いて解析した。",
-    "significance_ja": "長期的な大気汚染への曝露が骨粗鬆症有病率と関連する可能性を示し、特に男性で関連が強い点は性差を考慮した予防策や大気質政策の検討に示唆を与える。ただし横断研究のため因果関係は確定できず、著者らも前向き研究の必要性を指摘している。"
+    "method_ja": "ニューヨーク市の医療システム内で、妊娠32週0日〜36週6日に妊婦健診を受けた妊婦を対象とした後ろ向きコホート研究。接種記録の有無で比較し、人口統計、社会的脆弱性、妊娠関連疾患、慢性疾患などを二変量および多変量ロジスティック回帰で解析した。",
+    "significance_ja": "妊娠中のRSVワクチン接種率は上昇しているものの、保険種別や人種・民族、社会的脆弱性による格差が残っていることを示し、乳児RSV入院予防のための接種普及策で対象集団を絞った支援が必要であることを示唆する。"
    }
   }
  ],
- "trend": {
-  "overview_ja": "今月は大気汚染分野で、PM2.5・PM10などの粒子状物質や二酸化窒素（NO2）の健康影響と大気質モニタリングが中心的なテーマとなっています。ヒット全件（PubMed 4445件・OpenAlex 24081件）の国別では中国が最多で、掲載誌では環境系の専門誌が上位を占めます。一方、タイトル一覧には呼吸器疾患や循環器疾患、がん、妊娠・出生転帰、メンタルヘルスなど健康アウトカムの多様化を示す論文が多く含まれます。機械学習による濃度予測や低コストセンサーの活用も目立ちます。",
-  "trends": [
-   {
-    "title": "粒子状物質（PM2.5）と健康影響の研究",
-    "description": "キーワード別ヒット数ではPM2.5（全件PubMed148・OpenAlex1622）や粒子状物質（PubMed321・OpenAlex2538）が多く、死亡率・呼吸器・循環器・妊娠転帰など幅広いアウトカムとの関連を扱う論文が目立ちます。"
-   },
-   {
-    "title": "大気質モニタリングと機械学習による予測",
-    "description": "上位用語にair quality monitoring and forecasting（68件）、deep learning、XGBoost、LSTMなどを用いたPM2.5予測の論文が多く、データ駆動型の濃度推定が広がっています。"
-   },
-   {
-    "title": "中国を中心とした地域研究と国際比較",
-    "description": "国別集計では中国（ヒット全件で4754件、サンプルでも238件）が突出しており、米国・インド・英国が続きます。都市別や地域別の濃度評価・不平等の研究も多く見られます。"
-   },
-   {
-    "title": "健康アウトカムの多様化",
-    "description": "呼吸器疾患（喘息・COPD）に加え、認知機能、うつ、心血管イベント、がん、腎臓、眼疾患、不妊など、従来の範囲を超えた健康影響の研究が増えています。"
-   },
-   {
-    "title": "新興の評価手法と発生源研究",
-    "description": "低コストセンサー、衛星観測、UAV計測、車両排出や山火事・野焼きなど発生源別の分析が注目されています。"
-   }
-  ],
-  "emerging_topics": [
-   "低コストPM2.5センサーと市民参加型モニタリング",
-   "機械学習・深層学習による大気質予測",
-   "山火事煙・熱波などの複合的な気象要因と大気汚染",
-   "大気汚染と生殖・妊娠転帰（体外受精や周産期の影響）",
-   "大気汚染と精神・神経系疾患（認知症、うつ、睡眠）",
-   "ナノ材料やバイオ材料を用いた粒子除去技術"
-  ],
-  "change_from_last_month_ja": "前月の集計データがないため、前月との比較はできません。",
-  "caveats_ja": "集計のうちfullはヒット全件に対する件数であり、全体傾向の把握にはこちらを優先しました。それ以外の上位用語・掲載誌・国別（analyzed 848件）は関連度上位のサンプルに基づくため、全体の比率とは異なる可能性があります。キーワードの表記ゆれ（PM2.5とpm2.5など）や、タイトル一覧に含まれる撤回・訂正（Expression of Concern）や抄録集などの非原著論文も含まれ、件数の解釈には注意が必要です。また、タイトルは一部に限られるため、本文の内容までは反映していません。"
- },
+ "trend": null,
+ "trend_error": "model returned no parsed output (stop_reason=refusal)",
  "usage": {
-  "input_tokens": 36888,
-  "output_tokens": 8424
+  "input_tokens": 38865,
+  "output_tokens": 7665
  }
 }

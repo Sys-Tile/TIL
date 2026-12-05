@@ -2,11 +2,11 @@
  "reports": [
   {
    "id": "2026-12",
-   "theme": "大気汚染",
-   "generated_at": "2026-12-05T11:38:51+00:00",
+   "theme": "6PPDQ",
+   "generated_at": "2026-12-05T11:41:38+00:00",
    "paper_count": 10,
-   "analyzed": 848,
-   "headline": "今月は大気汚染分野で、PM2.5・PM10などの粒子状物質や二酸化窒素（NO2）の健康影響と大気質モニタリングが中心的なテーマとなっています。ヒット全件（PubMed 4445件・OpenAlex 24081件）の国別では中国が最多で、掲載"
+   "analyzed": 834,
+   "headline": ""
   }
  ]
 }
