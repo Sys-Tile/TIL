@@ -336,9 +336,25 @@
     document.getElementById("s-run").addEventListener("click", (ev) => rerunReport(ev.target));
 
     let config = null;
+    // 設定は raw.githubusercontent.com だと数分古い内容が返ることがあり、古い設定のまま保存すると
+    // 直前の変更を上書きしてしまうため、GitHub API から毎回最新を読みます（公開リポジトリなので認証不要）。
     async function loadConfig() {
-      try { config = await fetchJSON("config.json"); renderConfig(); }
-      catch (e) { document.getElementById("cfg").innerHTML = `<p class="error">${esc(e.message)}</p>`; }
+      const box = document.getElementById("cfg");
+      box.innerHTML = '<p class="note">最新の設定を読み込み中…</p>';
+      try {
+        const ref = settings.branch ? `?ref=${encodeURIComponent(settings.branch)}` : "";
+        const res = await fetch(
+          `https://api.github.com/repos/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}/contents/${BASE_PATH}/config.json${ref}`,
+          { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        config = await res.json();
+        renderConfig();
+      } catch (e) {
+        config = null;
+        box.innerHTML = `<p class="error">最新の設定を読み込めませんでした（${esc(e.message)}）。古い設定で上書きしないよう、編集を止めています。少し待ってから開き直してください。</p>
+          <button class="btn secondary" id="c-retry">読み込み直す</button>`;
+        document.getElementById("c-retry").addEventListener("click", loadConfig);
+      }
     }
     function renderConfig() {
       const box = document.getElementById("cfg");
