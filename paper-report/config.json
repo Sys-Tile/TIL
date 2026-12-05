@@ -11,5 +11,9 @@
     "keyword": 0.3,
     "citations": 0.2
   },
-  "model": "claude-haiku-5-5"
+  "model": "claude-haiku-5-5",
+  "required_keywords": [
+    "mice"
+  ],
+  "study_type": null
 }
