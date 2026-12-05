@@ -481,25 +481,40 @@ TREND_SYSTEM = (
 class Summarizer:
     def __init__(self, model: str):
         import anthropic
-        self.client = anthropic.Anthropic()
+        # 月1回のバッチ処理なので、長めのタイムアウトで非ストリーミング呼び出しを許可します
+        self.client = anthropic.Anthropic(timeout=900.0)
         self.model = model
         self.PaperSummary, self.TrendReport = _models()
         self.usage = {"input_tokens": 0, "output_tokens": 0}
 
     def _parse(self, system: str, content: str, fmt, max_tokens: int):
-        resp = self.client.messages.parse(
-            model=self.model,
-            max_tokens=max_tokens,
-            system=system,
-            output_config={"effort": "low"},  # コストを抑えるため思考は最小限
-            messages=[{"role": "user", "content": content}],
-            output_format=fmt,
-        )
-        self.usage["input_tokens"] += resp.usage.input_tokens
-        self.usage["output_tokens"] += resp.usage.output_tokens
-        if resp.stop_reason == "refusal" or resp.parsed_output is None:
-            raise RuntimeError(f"model returned no parsed output (stop_reason={resp.stop_reason})")
-        return resp.parsed_output
+        """構造化出力で呼び出します。思考トークンも max_tokens に含まれるため、
+        出力が途中で切れたときは上限を倍にして1回だけやり直します。"""
+        from pydantic import ValidationError
+        last_err: Exception | None = None
+        for limit in (max_tokens, max_tokens * 2):
+            try:
+                resp = self.client.messages.parse(
+                    model=self.model,
+                    max_tokens=limit,
+                    system=system,
+                    output_config={"effort": "low"},  # コストを抑えるため思考は最小限
+                    messages=[{"role": "user", "content": content}],
+                    output_format=fmt,
+                )
+            except ValidationError as e:  # 出力が途中で切れて JSON が壊れた
+                last_err = e
+                print(f"truncated output at max_tokens={limit}, retrying", file=sys.stderr)
+                continue
+            self.usage["input_tokens"] += resp.usage.input_tokens
+            self.usage["output_tokens"] += resp.usage.output_tokens
+            if resp.stop_reason == "max_tokens":
+                last_err = RuntimeError("hit max_tokens")
+                continue
+            if resp.stop_reason == "refusal" or resp.parsed_output is None:
+                raise RuntimeError(f"model returned no parsed output (stop_reason={resp.stop_reason})")
+            return resp.parsed_output
+        raise RuntimeError(f"structured output failed: {last_err}")
 
     def summarize(self, p: Paper) -> dict:
         content = (
@@ -507,7 +522,7 @@ class Summarizer:
             f"著者: {', '.join(p.authors)}\nキーワード: {', '.join(p.terms[:15])}\n\n"
             f"アブストラクト:\n{p.abstract or '(なし)'}"
         )
-        return self._parse(SUMMARY_SYSTEM, content, self.PaperSummary, 4000).model_dump()
+        return self._parse(SUMMARY_SYSTEM, content, self.PaperSummary, 16000).model_dump()
 
     def trend(self, theme: str, stats: dict, prev_stats: dict | None, titles: list[str]) -> dict:
         content = (
@@ -515,7 +530,7 @@ class Summarizer:
             f"前月の集計:\n{json.dumps(prev_stats, ensure_ascii=False, indent=1) if prev_stats else '(なし)'}\n\n"
             "今月ヒットした論文のタイトル一覧:\n" + "\n".join(f"- {t}" for t in titles)
         )
-        return self._parse(TREND_SYSTEM, content, self.TrendReport, 8000).model_dump()
+        return self._parse(TREND_SYSTEM, content, self.TrendReport, 32000).model_dump()
 
 
 # ---------------------------------------------------------------------------
@@ -623,7 +638,11 @@ def run(args) -> int:
                 print(f"summary failed for {p.key}: {e}", file=sys.stderr)
                 d["summary"] = None
         titles = [p.title for p in sorted(papers, key=lambda p: p.score, reverse=True)][:300]
-        report["trend"] = s.trend(report["theme"], stats, prev_stats, titles)
+        try:
+            report["trend"] = s.trend(report["theme"], stats, prev_stats, titles)
+        except Exception as e:  # noqa: BLE001 - トレンドが失敗しても論文の要約は保存する
+            print(f"::warning::trend report failed: {e}", file=sys.stderr)
+            report["trend_error"] = str(e)
         report["usage"] = s.usage
         print(f"Claude usage: {s.usage}", file=sys.stderr)
 
