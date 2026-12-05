@@ -47,7 +47,17 @@ struct NameCount: Codable, Hashable, Identifiable {
     }
 }
 
+/// ヒット全件についての集計（API の件数・集計機能から）
+struct FullStats: Codable {
+    let keywordCountsPubmed: [String: Int]?
+    let keywordCountsOpenalex: [String: Int]?
+    let topCountries: [NameCount]?
+    let topJournals: [NameCount]?
+    let topKeywords: [NameCount]?
+}
+
 struct Stats: Codable {
+    let full: FullStats?
     let sourceHits: [String: Int]
     let analyzed: Int
     let keywordCounts: [String: Int]

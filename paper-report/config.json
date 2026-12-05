@@ -8,8 +8,8 @@
     "nitrogen dioxide",
     "air quality"
   ],
-  "lookback_days": 45,
-  "max_candidates_per_source": 200,
+  "lookback_days": 35,
+  "max_candidates_per_source": 500,
   "top_n": 10,
   "weights": {
     "recency": 0.5,
