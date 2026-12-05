@@ -20,6 +20,17 @@
     <button id="settings-btn" class="icon-btn" aria-label="設定">⚙︎</button>
   </header>
   <main id="app" aria-live="polite"></main>
+  <div id="toast" role="status" aria-live="assertive" hidden></div>
+  <dialog id="auth-dialog">
+    <form method="dialog" id="auth-form">
+      <h2 id="auth-title">レポートを取り直す</h2>
+      <p class="note" id="auth-desc">登録された人だけが実行できます。</p>
+      <label>名前<input type="text" id="auth-name" autocapitalize="off" autocomplete="username" required></label>
+      <label>パスワード<input type="password" id="auth-pw" autocomplete="current-password" required></label>
+      <button class="btn" id="auth-ok" value="ok">実行</button>
+      <button class="btn secondary" id="auth-cancel" value="cancel" formnovalidate>キャンセル</button>
+    </form>
+  </dialog>
   <script src="./app.js"></script>
 </body>
 </html>
