@@ -2,10 +2,10 @@
  "id": "2026-12",
  "theme": "6PPDQ",
  "keywords": [
-  "respiratory",
-  "6PPDQ"
+  "6PPDQ",
+  "mice"
  ],
- "generated_at": "2026-12-05T11:41:38+00:00",
+ "generated_at": "2026-12-05T11:48:41+00:00",
  "period": {
   "from": "2026-10-31",
   "to": "2026-12-05"
@@ -13,1247 +13,1260 @@
  "model": "claude-haiku-5-5",
  "stats": {
   "source_hits": {
-   "pubmed": 3881,
-   "openalex": 18690,
-   "pubmed_fetched": 499,
+   "pubmed": 5253,
+   "openalex": 16500,
+   "pubmed_fetched": 500,
    "openalex_fetched": 500
   },
-  "analyzed": 834,
+  "analyzed": 867,
   "keyword_counts": {
-   "respiratory": 830,
+   "mice": 864,
    "6PPDQ": 4
   },
   "top_terms": [
    [
-    "humans",
-    147
-   ],
-   [
-    "respiratory syncytial virus",
-    91
-   ],
-   [
-    "female",
-    90
-   ],
-   [
-    "male",
-    90
-   ],
-   [
-    "respiratory tract infections",
-    75
-   ],
-   [
-    "respiratory viral infections research",
-    54
-   ],
-   [
-    "sars-cov-2",
-    47
-   ],
-   [
-    "aged",
-    44
-   ],
-   [
-    "middle aged",
-    43
-   ],
-   [
-    "risk factors",
-    43
-   ],
-   [
-    "infant",
-    43
-   ],
-   [
-    "child",
-    41
-   ],
-   [
-    "child, preschool",
-    37
-   ],
-   [
-    "adult",
-    36
-   ],
-   [
-    "retrospective studies",
-    34
-   ],
-   [
-    "acute respiratory distress syndrome",
-    33
-   ],
-   [
-    "respiratory support and mechanisms",
-    33
-   ],
-   [
-    "asthma",
-    33
-   ],
-   [
-    "mechanical ventilation",
-    32
-   ],
-   [
-    "adolescent",
-    32
-   ],
-   [
-    "hospitalization",
-    32
-   ],
-   [
-    "influenza",
-    29
-   ],
-   [
-    "chronic obstructive pulmonary disease",
-    28
-   ],
-   [
-    "covid-19",
-    26
-   ],
-   [
-    "respiratory diseases",
-    26
-   ],
-   [
-    "lung function",
-    26
-   ],
-   [
-    "respiratory failure",
-    25
+    "mice",
+    286
    ],
    [
     "animals",
-    25
+    177
    ],
    [
-    "acute respiratory infections",
-    25
+    "male",
+    125
    ],
    [
-    "respiratory infections",
-    24
+    "mice, inbred c57bl",
+    101
    ],
    [
-    "respiratory syncytial virus infections",
-    23
+    "disease models, animal",
+    61
    ],
    [
-    "children",
-    23
+    "female",
+    55
    ],
    [
-    "infant, newborn",
+    "aging",
+    50
+   ],
+   [
+    "humans",
+    42
+   ],
+   [
+    "oxidative stress",
+    41
+   ],
+   [
+    "mice, knockout",
+    39
+   ],
+   [
+    "gut microbiota",
+    38
+   ],
+   [
+    "inflammation",
+    36
+   ],
+   [
+    "sex differences",
+    34
+   ],
+   [
+    "neuroinflammation",
+    32
+   ],
+   [
+    "mouse model",
+    32
+   ],
+   [
+    "hippocampus",
+    28
+   ],
+   [
+    "obesity",
+    27
+   ],
+   [
+    "brain",
     22
    ],
    [
-    "lower respiratory tract infection",
-    22
+    "liver",
+    21
    ],
    [
-    "pneumonia",
+    "high-fat diet",
+    21
+   ],
+   [
+    "signal transduction",
     20
    ],
    [
-    "dyspnea",
+    "microglia",
     20
    ],
    [
-    "mortality",
+    "inflammatory cytokines",
+    20
+   ],
+   [
+    "anxiety-like behavior",
+    20
+   ],
+   [
+    "mice, transgenic",
     19
    ],
    [
-    "respiratory mechanics",
-    18
+    "gastrointestinal microbiome",
+    17
    ],
    [
-    "respiratory viruses",
-    18
+    "macrophages",
+    17
    ],
    [
-    "covid-19 pandemic",
-    18
+    "insulin resistance",
+    17
+   ],
+   [
+    "depression",
+    16
+   ],
+   [
+    "alzheimer's disease",
+    16
+   ],
+   [
+    "diet, high-fat",
+    15
+   ],
+   [
+    "cytokines",
+    15
+   ],
+   [
+    "cognitive impairment",
+    15
+   ],
+   [
+    "depression-like behavior",
+    15
+   ],
+   [
+    "apoptosis",
+    15
+   ],
+   [
+    "gut microbiota and health",
+    15
+   ],
+   [
+    "behavior, animal",
+    14
+   ],
+   [
+    "atherosclerosis",
+    13
+   ],
+   [
+    "neuroprotection",
+    13
+   ],
+   [
+    "nitric oxide",
+    11
    ]
   ],
   "top_journals": [
    [
-    "Cureus",
-    15
+    "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+    63
    ],
    [
     "Scientific Reports",
+    14
+   ],
+   [
+    "International journal of molecular sciences",
     12
    ],
    [
-    "BMC pediatrics",
+    "Frontiers in immunology",
     9
    ],
    [
-    "Frontiers in medicine",
+    "Nature Communications",
     8
    ],
    [
-    "Viruses",
-    8
-   ],
-   [
-    "BMC infectious diseases",
+    "Nutrients",
     7
    ],
    [
-    "Vaccines",
+    "Journal of Visualized Experiments",
     6
    ],
    [
-    "BMC Pulmonary Medicine",
+    "International Journal of Molecular Sciences",
     6
    ],
    [
-    "Frontiers in pediatrics",
+    "Aging cell",
     5
    ],
    [
-    "Annals of the American Thoracic Society",
+    "Proceedings of the National Academy of Sciences",
     5
    ],
    [
-    "Frontiers in cellular and infection microbiology",
-    5
+    "Nature communications",
+    4
    ],
    [
-    "Pediatrics",
-    5
+    "JCI insight",
+    4
    ],
    [
-    "International journal of infectious diseases : IJID : official publication of the International Society for Infectious Diseases",
-    5
+    "Metabolites",
+    4
    ],
    [
-    "BMJ case reports",
-    5
+    "iScience",
+    4
    ],
    [
-    "PloS one",
-    5
+    "Nature aging",
+    4
    ]
   ],
   "top_countries": [
    [
     "CN",
-    154
+    220
    ],
    [
     "US",
-    135
-   ],
-   [
-    "GB",
-    54
-   ],
-   [
-    "IN",
-    37
-   ],
-   [
-    "IT",
-    34
-   ],
-   [
-    "BR",
-    31
-   ],
-   [
-    "DE",
-    31
+    214
    ],
    [
     "JP",
-    28
+    84
+   ],
+   [
+    "DE",
+    46
+   ],
+   [
+    "GB",
+    30
    ],
    [
     "CA",
-    26
-   ],
-   [
-    "ES",
-    26
-   ],
-   [
-    "NL",
-    25
-   ],
-   [
-    "TR",
-    25
-   ],
-   [
-    "FR",
     24
    ],
    [
-    "AU",
-    22
+    "BR",
+    23
    ],
    [
-    "CH",
+    "ES",
     19
+   ],
+   [
+    "KR",
+    19
+   ],
+   [
+    "IT",
+    17
+   ],
+   [
+    "FR",
+    17
+   ],
+   [
+    "IN",
+    15
+   ],
+   [
+    "ID",
+    15
+   ],
+   [
+    "RU",
+    14
+   ],
+   [
+    "MX",
+    12
    ]
   ],
   "full": {
    "keyword_counts_pubmed": {
-    "respiratory": 3858,
-    "6PPDQ": 23
+    "6PPDQ": 23,
+    "mice": 5233
    },
    "keyword_counts_openalex": {
-    "respiratory": 18661,
-    "6PPDQ": 34
+    "6PPDQ": 34,
+    "mice": 16472
    },
    "top_countries": [
     [
      "China",
-     3657
+     6487
     ],
     [
      "United States",
-     2744
-    ],
-    [
-     "India",
-     1255
-    ],
-    [
-     "United Kingdom",
-     1052
+     2992
     ],
     [
      "Germany",
-     702
+     823
     ],
     [
-     "Indonesia",
-     665
+     "United Kingdom",
+     746
     ],
     [
      "Japan",
-     632
+     670
     ],
     [
-     "Italy",
-     599
-    ],
-    [
-     "Brazil",
-     583
-    ],
-    [
-     "Spain",
-     552
-    ],
-    [
-     "Turkey",
-     547
-    ],
-    [
-     "Canada",
-     541
-    ],
-    [
-     "Australia",
-     483
+     "India",
+     528
     ],
     [
      "South Korea",
-     445
+     482
+    ],
+    [
+     "Canada",
+     460
+    ],
+    [
+     "Italy",
+     440
+    ],
+    [
+     "Spain",
+     420
     ],
     [
      "France",
-     444
+     414
     ],
     [
-     "Saudi Arabia",
-     318
+     "Brazil",
+     372
     ],
     [
-     "Switzerland",
-     286
-    ],
-    [
-     "Netherlands",
-     274
+     "Australia",
+     344
     ],
     [
      "Russia",
-     268
+     294
     ],
     [
-     "Pakistan",
-     263
+     "Indonesia",
+     290
+    ],
+    [
+     "Turkey",
+     281
+    ],
+    [
+     "Netherlands",
+     265
+    ],
+    [
+     "Switzerland",
+     237
     ],
     [
      "Poland",
-     258
+     204
     ],
     [
      "Sweden",
-     225
-    ],
-    [
-     "Nigeria",
-     217
-    ],
-    [
-     "Iran",
-     207
-    ],
-    [
-     "Thailand",
      199
     ],
     [
-     "Mexico",
-     194
+     "Saudi Arabia",
+     192
     ],
     [
      "Egypt",
-     184
+     188
+    ],
+    [
+     "Iran",
+     186
+    ],
+    [
+     "Hong Kong",
+     158
     ],
     [
      "Taiwan",
-     166
-    ],
-    [
-     "Belgium",
-     165
+     150
     ],
     [
      "Denmark",
-     165
+     147
+    ],
+    [
+     "Iraq",
+     145
+    ],
+    [
+     "Austria",
+     139
+    ],
+    [
+     "Belgium",
+     134
+    ],
+    [
+     "Mexico",
+     133
     ]
    ],
    "top_journals": [
     [
      "Scientific Reports",
-     439
-    ],
-    [
-     "Cureus",
-     419
-    ],
-    [
-     "Frontiers in Medicine",
-     208
+     472
     ],
     [
      "Frontiers in Immunology",
-     194
-    ],
-    [
-     "PLoS ONE",
-     172
-    ],
-    [
-     "Annals of Oncology",
-     150
-    ],
-    [
-     "Frontiers in Pharmacology",
-     115
-    ],
-    [
-     "Frontiers in Public Health",
-     105
-    ],
-    [
-     "Journal of Clinical Medicine",
-     99
-    ],
-    [
-     "Frontiers in Pediatrics",
-     97
-    ],
-    [
-     "Nature Communications",
-     82
-    ],
-    [
-     "Clinical Case Reports",
-     81
+     380
     ],
     [
      "International Journal of Molecular Sciences",
-     78
+     274
     ],
     [
-     "Frontiers in Microbiology",
-     73
+     "Frontiers in Pharmacology",
+     223
     ],
     [
-     "Diagnostics",
-     71
-    ],
-    [
-     "Frontiers in Cellular and Infection Microbiology",
-     70
-    ],
-    [
-     "BMC Pulmonary Medicine",
-     69
-    ],
-    [
-     "Medicine",
-     66
-    ],
-    [
-     "BMJ Open",
-     66
-    ],
-    [
-     "World Journal of Pharmaceutical Research",
-     65
-    ],
-    [
-     "Animals",
-     62
-    ],
-    [
-     "Nephrology Dialysis Transplantation",
-     60
-    ],
-    [
-     "Frontiers in Cardiovascular Medicine",
-     59
-    ],
-    [
-     "Frontiers in Oncology",
-     58
-    ],
-    [
-     "International Journal of Drug Delivery Technology",
-     58
-    ],
-    [
-     "Frontiers in Nutrition",
-     55
-    ],
-    [
-     "Microorganisms",
-     55
-    ],
-    [
-     "Bioinformation",
-     51
+     "Nature Communications",
+     209
     ],
     [
      "Advanced Science",
-     48
+     201
     ],
     [
-     "Children",
-     47
+     "Nephrology Dialysis Transplantation",
+     147
+    ],
+    [
+     "PLoS ONE",
+     139
+    ],
+    [
+     "iScience",
+     117
+    ],
+    [
+     "Science Advances",
+     115
+    ],
+    [
+     "Frontiers in Cell and Developmental Biology",
+     96
+    ],
+    [
+     "Annals of Oncology",
+     93
+    ],
+    [
+     "Frontiers in Microbiology",
+     89
+    ],
+    [
+     "Nutrients",
+     88
+    ],
+    [
+     "Frontiers in Endocrinology",
+     82
+    ],
+    [
+     "Proceedings of the National Academy of Sciences",
+     79
+    ],
+    [
+     "Molecules",
+     78
+    ],
+    [
+     "Antioxidants",
+     78
+    ],
+    [
+     "Frontiers in Medicine",
+     75
+    ],
+    [
+     "Cells",
+     73
+    ],
+    [
+     "Communications Biology",
+     73
+    ],
+    [
+     "Cell Reports",
+     71
+    ],
+    [
+     "Biomedicines",
+     71
+    ],
+    [
+     "Cell Death and Disease",
+     70
+    ],
+    [
+     "Frontiers in Nutrition",
+     69
+    ],
+    [
+     "Frontiers in Oncology",
+     65
+    ],
+    [
+     "ACS Omega",
+     58
+    ],
+    [
+     "Materials Today Bio",
+     57
+    ],
+    [
+     "Current Issues in Molecular Biology",
+     57
+    ],
+    [
+     "International Immunopharmacology",
+     56
     ]
    ],
    "top_keywords": [
     [
      "oxidative stress",
-     507
+     1301
     ],
     [
-     "COVID-19 pandemic",
-     487
+     "gut microbiota",
+     844
     ],
     [
-     "chronic obstructive pulmonary disease",
-     375
+     "apoptosis",
+     588
     ],
     [
-     "risk factors",
-     360
-    ],
-    [
-     "older adults",
-     312
-    ],
-    [
-     "prognostic factors",
-     300
-    ],
-    [
-     "sex differences",
-     277
-    ],
-    [
-     "length of hospital stay",
-     271
-    ],
-    [
-     "SARS-CoV-2",
-     269
-    ],
-    [
-     "sepsis",
-     269
-    ],
-    [
-     "quality of life",
-     265
-    ],
-    [
-     "mechanical ventilation",
-     257
-    ],
-    [
-     "mortality",
-     254
-    ],
-    [
-     "risk stratification",
-     247
-    ],
-    [
-     "asthma",
-     239
-    ],
-    [
-     "antimicrobial resistance",
-     220
-    ],
-    [
-     "comorbidities",
-     220
-    ],
-    [
-     "reactive oxygen species",
-     219
-    ],
-    [
-     "in-hospital mortality",
-     214
-    ],
-    [
-     "C-reactive protein",
-     211
+     "neuroinflammation",
+     562
     ],
     [
      "inflammation",
-     204
+     498
     ],
     [
-     "obesity",
-     204
+     "reactive oxygen species",
+     482
     ],
     [
-     "respiratory syncytial virus",
-     204
+     "tumor microenvironment",
+     391
     ],
     [
-     "children",
-     202
+     "sex differences",
+     384
     ],
     [
-     "acute kidney injury",
-     200
+     "antioxidant activity",
+     375
     ],
     [
-     "differential diagnosis",
-     197
+     "Alzheimer's disease",
+     364
     ],
     [
-     "PM2.5",
-     188
+     "TNF-α",
+     358
     ],
     [
-     "biomarkers",
-     186
+     "inflammatory cytokines",
+     355
+    ],
+    [
+     "neuroprotection",
+     336
+    ],
+    [
+     "ferroptosis",
+     335
+    ],
+    [
+     "therapeutic target",
+     319
+    ],
+    [
+     "anti-inflammatory activity",
+     304
     ],
     [
      "mitochondrial dysfunction",
-     185
+     298
     ],
     [
-     "postoperative complications",
-     183
+     "interleukin-6",
+     297
+    ],
+    [
+     "type 2 diabetes",
+     288
+    ],
+    [
+     "lipid peroxidation",
+     275
+    ],
+    [
+     "high-fat diet",
+     274
+    ],
+    [
+     "obesity",
+     269
+    ],
+    [
+     "flavonoids",
+     268
+    ],
+    [
+     "NF-κB signaling",
+     268
+    ],
+    [
+     "prognostic factors",
+     262
+    ],
+    [
+     "biomarkers",
+     256
+    ],
+    [
+     "lipid metabolism",
+     250
+    ],
+    [
+     "macrophages",
+     242
+    ],
+    [
+     "autophagy",
+     237
+    ],
+    [
+     "IL-1β",
+     236
     ]
    ]
   }
  },
  "papers": [
   {
-   "title": "Alveolar Immune Profiling Identifies Distinct Subphenotypes of Acute Respiratory Failure.",
-   "abstract": "BACKGROUND. Acute respiratory failure causes millions of deaths each year, underscoring the need for improved understanding of its pathophysiology and for strategies to identify treatment- responsive subphenotypes. Although peripheral blood biomarkers have been used to define acute respiratory failure subphenotypes, it remains unclear whether lung-specific molecular profiles can identify biologically and clinically meaningful subphenotypes. METHODS. We applied latent profile analysis to twenty-five soluble proteins measured in alveolar fluid collected from 466 patients with acute respiratory failure to identify subphenotypes. We developed a parsimonious classifier to assign subphenotypes in two external cohorts with early (<72 hours) respiratory failure, and evaluated associations between subphenotypes in early respiratory failure and mortality across all cohorts using an individual participant meta-analysis (n = 257). In a subset of 48 participants, we characterized immune cell populations using spectral flow cytometry. RESULTS. A four-class model provided the best fit (Vuong-Lo-Mendell-Rubin p -value = 0.02). Twenty-eight-day mortality differed significantly across the four subphenotypes. The lowest- mortality subphenotype (12.7%) was characterized by elevated levels of soluble PD-L1, enrichment of T cell-related chemokines, and the highest proportion of memory CD8 + T cells. A second subphenotype exhibited low inflammatory protein levels, higher proportions of exhausted T cell subsets, and intermediate mortality (22.1%). The highest-mortality subphenotype (29.4%) showed increased levels of pyrogenic and neutrophil-associated mediators. Meta-analysis identified similar associations between alveolar subphenotypes and mortality across three cohorts of patients with early respiratory failure. CONCLUSION. Lung-specific molecular profiling identified subphenotypes of acute respiratory failure with distinct immune features and clinical outcomes, supporting its integration into future precision-medicine approaches.",
-   "doi": "10.1172/jci.insight.204733",
-   "pmid": "43131096",
-   "openalex_id": "https://openalex.org/W7124280456",
-   "journal": "JCI insight",
-   "published": "2026-12-03",
-   "cited_by": 1,
-   "authors": [
-    "Eric D Morrell",
-    "Ted Liu",
-    "Marika Orlov",
-    "Leonoor S Boers",
-    "Neha A Sathe"
-   ],
-   "countries": [
-    "NL",
-    "US"
-   ],
-   "terms": [
-    "Clinical Research",
-    "Molecular epidemiology",
-    "Pulmonology",
-    "acute respiratory failure",
-    "subphenotypes",
-    "soluble protein",
-    "soluble PD-L1",
-    "T cell exhaustion",
-    "memory CD8+ T cells",
-    "mortality prediction",
-    "precision medicine",
-    "Respiratory Support and Mechanisms"
-   ],
-   "sources": [
-    "openalex",
-    "pubmed"
-   ],
-   "score": 0.8316345705613676,
-   "score_detail": {
-    "recency": 0.943,
-    "keyword": 1.0,
-    "citations": 0.301,
-    "matched_keywords": [
-     "respiratory"
-    ]
-   },
-   "key": "doi:10.1172/jci.insight.204733",
-   "url": "https://doi.org/10.1172/jci.insight.204733",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131096/",
-   "summary": {
-    "title_ja": "急性呼吸不全の肺胞免疫プロファイリングによる明確な亜表現型の同定",
-    "summary_ja": "本研究は、急性呼吸不全(ARF)患者の肺胞液に含まれる可溶性タンパク質25種を用いた潜在プロファイル解析により、肺特異的な分子プロファイルから生物学的・臨床的に意味のある亜表現型を同定することを目的とした。466例の患者データを解析し、4クラスモデルが最適と判定された。早期(72時間以内)ARF患者を対象とした2つの外部コホートには簡便な分類器を適用し、3コホートの個人参加者メタ解析(n=257)で28日死亡率との関連を評価した。さらに48例で分光フローサイトメトリーにより免疫細胞集団を解析した。",
-    "key_findings_ja": [
-     "4クラスモデルが最も良く適合し、28日死亡率は4つの亜表現型間で有意に異なった。",
-     "最も死亡率が低い亜表現型(12.7%)は、可溶性PD-L1、T細胞関連ケモカインが高値で、メモリーCD8陽性T細胞の割合が最も高かった。",
-     "低炎症タンパク質レベルで疲弊T細胞subsetの割合が高い亜表現型は中等度の死亡率(22.1%)を示した。",
-     "最も死亡率が高い亜表現型(29.4%)は、起炎性メディエーターと好中球関連メディエーターが増加していた。"
-    ],
-    "method_ja": "466例のARF患者の肺胞液で測定した可溶性タンパク質25種に潜在プロファイル解析を適用した。外部2コホートの早期ARF患者には簡便な分類器を用い、3コホートの個人参加者メタ解析で死亡率との関連を検討した。48例ではスペクトラルフローサイトメトリーで免疫細胞を解析した。",
-    "significance_ja": "肺局所の分子プロファイルに基づく亜表現型が、免疫特徴と予後の違いを反映することを示し、ARFの精密医療への応用可能性を支持する。ただし本要約はアブストラクトに基づくもので、治療反応性との関係は本文での確認が必要である。"
-   }
-  },
-  {
-   "title": "Respiratory non-tuberculous mycobacterial detection in Southeast Asia: systematic review and meta-analysis",
-   "abstract": "Background Respiratory NTM detection is increasingly recognized in Southeast Asia, but its frequency and reported species distribution remain incompletely characterized. Because detection in respiratory specimens does not by itself establish infection or NTM pulmonary disease (NTM-PD), evidence should be interpreted within the diagnostic populations studied. Methods We searched PubMed, Scopus, ProQuest, Embase, medRxiv, and additional sources from August 27 to September 4, 2025. Eligible studies enrolled persons aged ≥ 15 years in Southeast Asia and reported laboratory-detected respiratory NTM positivity or species distribution from clinical respiratory specimens. We excluded non-human or environmental studies, exclusively extrapulmonary NTM, case reports or series, reviews, and non-analytic reports. Risk of bias was classified according to the number of low-risk items across a 10-domain prevalence-study tool. Logit-transformed proportions were synthesized using DerSimonian–Laird random-effects models, with Paule–Mandel estimation and modified Hartung–Knapp inference as a robustness analysis. We assessed heterogeneity, prediction intervals, subgroup and sensitivity analyses, exploratory univariable meta-regression, and funnel-plot asymmetry using Egger’s test. Sixteen studies from seven Southeast Asian countries contributed a combined reported denominator of 67,236 participants or respiratory specimens, including 4,226 NTM-positive results. The overall pooled proportion was 3.87% (95% CI 2.25–6.57%), with extreme heterogeneity (I²=99.57%) and a wide 95% prediction interval (0.36–31.04%). In the post hoc denominator-stratified analysis, pooled detection was 3.45% (95% CI 1.71–6.83%) among 14 participant-based studies and 7.06% (95% CI 1.86–23.37%) among two specimen-based studies. Substantial heterogeneity persisted in both subgroups. Species-level information was available from only five studies, limiting inference about regional species distribution. The geographic association identified through univariable meta-regression was exploratory and unadjusted. Conclusions Respiratory NTM detection varied substantially across diagnostic settings and analytical units in Southeast Asia. The overall pooled estimate should be interpreted descriptively rather than as a uniform regional detection probability or prevalence of NTM pulmonary disease. Standardized diagnostic approaches, consistent denominator reporting, and expanded species-level identification are needed to improve the comparability and clinical interpretation of regional evidence. PROSPERO registration https://www.crd.york.ac.uk/PROSPERO/view/CRD420251138890.",
-   "doi": "10.1186/s12879-026-14804-3",
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7221771087",
-   "journal": "BMC Infectious Diseases",
-   "published": "2026-12-01",
-   "cited_by": 1,
-   "authors": [
-    "Amanda Chairunnissa Harahap",
-    "Isya Abiyyu Mumtaz",
-    "Zalfaa Aurelia",
-    "Muhammad Prasetio Wardoyo",
-    "Erlina Burhan"
-   ],
-   "countries": [
-    "ID"
-   ],
-   "terms": [
-    "pulmonary NTM infection",
-    "species distribution",
-    "diagnostic testing",
-    "Southeast Asia",
-    "diagnostic standardization",
-    "regional variation in prevalence",
-    "species identification",
-    "Mycobacterium research and diagnosis"
-   ],
-   "sources": [
-    "openalex"
-   ],
-   "score": 0.8030631419899391,
-   "score_detail": {
-    "recency": 0.886,
-    "keyword": 1.0,
-    "citations": 0.301,
-    "matched_keywords": [
-     "respiratory"
-    ]
-   },
-   "key": "doi:10.1186/s12879-026-14804-3",
-   "url": "https://doi.org/10.1186/s12879-026-14804-3",
-   "pubmed_url": null,
-   "summary": {
-    "title_ja": "東南アジアにおける呼吸器非結核性抗酸菌の検出：系統的レビューとメタアナリシス",
-    "summary_ja": "本研究は、東南アジアの臨床呼吸器検体における非結核性抗酸菌（NTM）の検出頻度と菌種分布を統合的に評価した系統的レビューおよびメタアナリシスである。2025年8月下旬から9月上旬にかけてPubMedなど複数のデータベースを検索し、7か国の16研究（対象または検体の合計67,236件、NTM陽性4,226件）を解析した。プールされた検出割合は3.87%（95%CI 2.25–6.57%）だったが、異質性は極めて高く（I²=99.57%）、予測区間は0.36–31.04%と広かった。著者らは、この値を地域の一様な検出確率やNTM肺疾患の有病率として解釈すべきではないと結論づけている。",
-    "key_findings_ja": [
-     "プールされた呼吸器NTM検出割合は3.87%（95%CI 2.25–6.57%）であった",
-     "異質性は極めて高く（I²=99.57%）、予測区間は0.36–31.04%と広かった",
-     "participant基準の研究では検出割合3.45%、検体基準の研究では7.06%（事後的な分母別解析）",
-     "菌種情報は5研究からしか得られず、地域ごとの菌種分布の推定には限界がある"
-    ],
-    "method_ja": "PubMed、Scopus、ProQuest、Embase、medRxivなどを検索し、東南アジアで15歳以上を対象とし呼吸器検体からNTMを検出または菌種分布を報告した研究を対象とした。ロジット変換した割合をDerSimonian–Laird変量効果モデルで統合し、Paule–Mandel推定と修正Hartung–Knapp法で頑健性を確認した。地域差の検討は単変量メタ回帰による探索的解析であり、調整はされていない。",
-    "significance_ja": "呼吸器検体でのNTM検出は必ずしも感染や肺NTM症を意味しないため、診断基準や分母の報告を統一することの重要性を示している。地域の疫学データを比較可能にするため、標準化された診断手法と菌種同定の拡充が求められるという点で、政策や臨床検査体制の整備に示唆を与える。"
-   }
-  },
-  {
-   "title": "Mitochondrial Dysfunction Precedes Decline in Respiratory Muscle Contractile Function in Amyotrophic Lateral Sclerosis Mice.",
-   "abstract": "Amyotrophic Lateral Sclerosis (ALS) is a debilitating motor neuron degenerative disease characterized by progressive motor neuron loss and destruction of the neuromuscular junction (NMJ), eventually leading to muscle paralysis. As the majority of patients with ALS ultimately succumb to respiratory failure, it is essential to understand the mechanisms for the decline in respiratory function during disease. Here, we conducted a longitudinal study using a well characterized hSOD1G93A ALS mouse model to identify early signs of defects and to shed light on potential mechanisms for diaphragm dysfunction. Oxygen consumption of mitochondria isolated from the diaphragm muscles of hSOD1G93A mice was impaired at high energy demands at 12 weeks old, and a further decline in hSOD1G93A diaphragm function was observed at advanced (18 weeks old) and close to end stages (22 weeks old), compared with age-matched littermate controls without ALS. A progressive decrease in mitochondrial content in the diaphragm muscle was also detected. This mitochondrial functional decline parallels the pattern of the dismantlement of NMJ structure and precedes the impairment of diaphragm ex vivo and in vivo contractile function. A decrease in muscle strength in ALS-resistant soleus muscles mirrored the timeline of diaphragm muscles, which did not occur until close to disease end stage. Collectively, these findings demonstrate that mitochondrial bioenergetic dysfunction and a decrease in mitochondrial abundance are early features of diaphragm pathology that precedes overt contractile dysfunction during ALS disease progression, establishing a framework for future mechanistic and therapeutic studies targeting respiratory muscle dysfunction.",
-   "doi": "10.1096/fj.202601879RR",
-   "pmid": "43122568",
-   "openalex_id": "https://openalex.org/W7242163558",
-   "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
-   "published": "2026-12-15",
-   "cited_by": 0,
-   "authors": [
-    "Michael T Rua",
-    "Eric M Kunz",
-    "Renjia Zhong",
-    "Erin N Harris",
-    "Kyoungrae Kim"
-   ],
-   "countries": [
-    "US"
-   ],
-   "terms": [
-    "amyotrophic lateral sclerosis",
-    "diaphragm",
-    "mitochondria bioenergetics",
-    "muscle contraction",
-    "neuromuscular junction",
-    "Animals",
-    "Amyotrophic Lateral Sclerosis",
-    "Muscle Contraction",
-    "Mice",
-    "Diaphragm",
-    "Mitochondria",
-    "Mice, Transgenic",
-    "Neuromuscular Junction",
-    "Disease Models, Animal",
-    "Respiratory Muscles",
-    "Oxygen Consumption",
-    "Male",
-    "Humans",
-    "Female",
-    "Mitochondria, Muscle",
-    "mitochondrial dysfunction",
-    "mitochondrial bioenergetics",
-    "mitochondrial content",
-    "respiratory failure",
-    "soleus muscle",
-    "muscle strength",
-    "Amyotrophic Lateral Sclerosis Research"
-   ],
-   "sources": [
-    "openalex",
-    "pubmed"
-   ],
-   "score": 0.8,
-   "score_detail": {
-    "recency": 1.0,
-    "keyword": 1.0,
-    "citations": 0.0,
-    "matched_keywords": [
-     "respiratory"
-    ]
-   },
-   "key": "doi:10.1096/fj.202601879rr",
-   "url": "https://doi.org/10.1096/fj.202601879RR",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43122568/",
-   "summary": {
-    "title_ja": "ALSマウスにおいて呼吸筋の収縮機能低下に先行するミトコンドリア機能不全",
-    "summary_ja": "筑発性側索硬化症(ALS)モデルであるhSOD1G93Aマウスを用い、横断的ではなく経時的(縦断的)に解析した研究である。横隔膜から単離したミトコンドリアの酸素消費は、12週齢で高いエネルギー需要時に低下し、18週齢および22週齢(終末期近く)でさらに低下した。横隔膜のミトコンドリア含量も段階的に減少し、この変化はNMJ構造の崩壊の進行と並行していた。ミトコンドリア機能低下は、横隔膜の生体外および生体内での収縮機能低下より前に現れた。",
-    "key_findings_ja": [
-     "12週齢のhSOD1G93Aマウスでは、横隔膜ミトコンドリアの酸素消費が高エネルギー需要時に低下していた",
-     "横隔膜のミトコンドリア含量は疾患進行とともに段階的に減少していた",
-     "ミトコンドリア機能とNMJ構造の変化は、横隔膜の収縮機能低下に先行していた",
-     "ALS耐性とされるヒラメ筋の筋力低下は、終末期近くまで生じず、横隔膜の経過と同様の時間経過を示した"
-    ],
-    "method_ja": "hSOD1G93AマウスとALS非罹患の同腹対照マウスを12、18、22週齢で比較した縦断的研究である。横隔膜から単離したミトコンドリアの呼吸能、ミトコンドリア含量、NMJ構造、横隔膜の離体・生体内収縮機能、ヒラメ筋の筋力を評価した。",
-    "significance_ja": "ALSの多くの患者は呼吸不全で死亡するため、呼吸筋機能低下の早期機構を理解することは重要である。ミトコンドリア機能障害が収縮機能低下に先行することは、呼吸筋を標的とした機序研究や治療介入の枠組みを示唆する。"
-   }
-  },
-  {
-   "title": "Provenance-Aware Knowledge Base for Semantic and Dynamic Analysis of Respiratory Protection Events",
-   "abstract": "Although public incident narratives contain operational evidence that can com plement experimental research on human respiratory protection, they do not directly provide validated device-reliability parameters. This study constructs and evaluates a provenance-aware research knowledge base from respiratory-related U.S. Nuclear Regulatory Commission event notifications. The frozen 1999–2026 archive yielded 930 high-recall candidates and 111 pro visionally evidence-confirmed event numbers containing 1314 ordered narrative segments. We represented the narrative segments using term frequency–inverse document frequency (TF–IDF) weighting followed by truncated singular value decomposition (SVD). Stability-guided cluster ing with soft membership yielded 19 semantic types. We considered transitions only between adjacent segments within the same event. The full validation gate retained 0 directed associa tions, indicating that edge multiplicity was controlled rather than tuned for a visually convenient graph. Because segment-level holding times were unavailable, a descriptive absorbing discrete- time Markov model; the cumulative probability of entering an exposure- or failure/misuse- mapped narrative state by step 5 was 0.413 with a 95% Event-Number bootstrap interval of 0.338–0.482. Sensitivity, ablation, temporal holdout, and synthetic experiments were reported jointly, with a mean F1 of 0.943 across the tested sample size and noise grid. The resulting pro visional corpus, semantic dictionary, screened transition-pair metrics, dynamic step descriptors, uncertainty estimates, and provenance records provide traceable inputs for respiratory appa ratus simulation, sensor and cartridge experiments, monitoring priorities, and future artificial intelligence (AI) models.",
-   "doi": "10.14716/ijtech.v17i6.8254",
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7241608247",
-   "journal": "International Journal of Technology",
+   "title": "Pericytes modulate brain vascular integrity in social stress in mice and human depression",
+   "abstract": "Major depressive disorder (MDD) is a leading cause of disease burden with low therapeutic efficacy. Chronic social stress, MDD's main risk factor, is associated with neurovascular pathology in mood-regulating brain regions. Pericytes ensheathe endothelial cells and modulate blood-brain barrier (BBB) functions, but contribution of these mural cells to stress responses or psychiatric conditions is unknown. Here, we show sex-specific transcriptomic, morphological and functional alterations in pericytes in the prefrontal cortex (PFC) following stress exposure in female mice and women with MDD. Endothelial cell-to-pericyte crosstalk via PDGFB:PDGFRB signaling is important for BBB dynamics. Reduction of Pdgfrb+ pericyte coverage in the PFC induces anxiety- and depression-like behaviors in female, but not male mice, while viral-mediated increased pericyte-endothelial communication promotes stress coping. RNA-seq of human endothelial cells and pericytes exposed to MDD serum reveals changes in extracellular matrix-related genes and cell-cell communication. PDGF-BB serum level correlates with depressive symptoms and diagnosis. Altogether, our findings shed light on a mechanism underlying PFC dysfunction in MDD, a therapeutic target and blood biomarker. Our work provides tools to manipulate pericytes applicable for vascular, neurodegenerative, or inflammatory diseases all characterized by high rates of depression.",
+   "doi": "10.1038/s41467-026-79439-z",
+   "pmid": "43113639",
+   "openalex_id": "https://openalex.org/W4403237536",
+   "journal": "Nature Communications",
    "published": "2026-11-30",
-   "cited_by": 1,
+   "cited_by": 8,
    "authors": [
-    "Yurii Gromov",
-    "Vasiliy Pogonin",
-    "Rodionov Dmitrii",
-    "Evgenii Konnikov"
+    "Laurence Dion‐Albert",
+    "Alice Cadoret",
+    "José L. Solano",
+    "Béatrice Daigle",
+    "Laura Menegatti Bevilacqua"
    ],
-   "countries": [],
+   "countries": [
+    "CA",
+    "US"
+   ],
    "terms": [
-    "respiratory protection",
-    "knowledge base",
-    "provenance",
-    "TF-IDF",
-    "truncated singular value decomposition",
-    "device reliability",
-    "Industrial and Mining Safety"
+    "pericytes",
+    "major depressive disorder",
+    "chronic social stress",
+    "blood-brain barrier",
+    "prefrontal cortex",
+    "PDGF-BB",
+    "sex differences",
+    "extracellular matrix",
+    "depression biomarkers",
+    "stress coping",
+    "anxiety-like behavior",
+    "neurovascular pathology",
+    "Barrier Structure and Function Studies"
    ],
    "sources": [
     "openalex"
    ],
-   "score": 0.7887774277042249,
+   "score": 0.7618341925679591,
    "score_detail": {
     "recency": 0.857,
-    "keyword": 1.0,
-    "citations": 0.301,
+    "keyword": 0.5,
+    "citations": 0.916,
     "matched_keywords": [
-     "respiratory"
+     "mice"
     ]
    },
-   "key": "doi:10.14716/ijtech.v17i6.8254",
-   "url": "https://doi.org/10.14716/ijtech.v17i6.8254",
-   "pubmed_url": null,
+   "key": "doi:10.1038/s41467-026-79439-z",
+   "url": "https://doi.org/10.1038/s41467-026-79439-z",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43113639/",
    "summary": {
-    "title_ja": "呼吸用保護具イベントの意味的・動的解析のための来歴認識型知識ベース",
-    "summary_ja": "米国原子力規制委員会（NRC）の呼吸器関連イベント通知を用いて、来歴（provenance）を記録する研究用知識ベースを構築し評価した研究である。1999～2026年の凍結アーカイブから930件の高再現候補、そのうち暫定的に証拠確認された111のイベント番号（1314の順序付き叙述セグメント）を得た。叙述セグメントはTF-IDFとトランケート特異値分解（SVD）で表現し、安定性を考慮したソフトメンバーシップのクラスタリングにより19の意味タイプを得た。同一イベント内の隣接セグメント間の遷移のみを考慮したが、検証ゲートを通過した有向関連は0件であった。滞在時間が利用できないため、記述的な吸収型離散時間マルコフモデルを用い、ステップ5までに暴露または故障・誤用に対応する状態へ到達する累積確率は0.413（95%ブートストラップ区間0.338～0.482）であった。",
+    "title_ja": "社会的ストレスおよびヒトうつ病における脳血管の完全性を調節するペリサイト",
+    "summary_ja": "大うつ病性障害(MDD)は治療効果が限られる主要な疾患であり、慢性社会的ストレスはその主要なリスク要因で、気分調節に関わる脳領域の神経血管病理と関連する。本研究では、ストレスを受けたメスマウスおよびMDD患者の前頭前皮質(PFC)において、ペリサイトに性特異的な転写・形態・機能の変化が見られることを示した。PDGFB:PDGFRBシグナルを介した内皮細胞とペリサイトの相互作用が血液脳関門(BBB)の動態に重要であり、PFCのPdgfrb陽性ペリサイト被覆率の低下はメスマウスで不安様・うつ様行動を誘導するが、オスでは見られなかった。一方、ウイルスによりペリサイト-内皮間の連携を高めると、ストレス対処が促進された。MDD患者の血清に曝露したヒト内皮細胞とペリサイトのRNA-seqでは、細胞外基質関連遺伝子と細胞間通信の変化が認められた。血清中のPDGF-BB濃度は抑うつ症状および診断と相関した。",
     "key_findings_ja": [
-     "930件の候補と111件の暫定的に確認されたイベント番号（1314セグメント）から知識ベースを構築した",
-     "叙述セグメントを19の意味タイプに分類した",
-     "検証ゲートを通過した有向関連は0件で、エッジ数は見た目の都合ではなく統制されていた",
-     "ステップ5までに暴露または故障・誤用状態へ到達する累積確率は0.413（95%区間0.338～0.482）であった",
-     "感度・アブレーション・時間的ホールドアウト・合成データ実験を併せて報告し、サンプルサイズとノイズ条件の範囲で平均F1は0.943であった"
+     "ストレスを受けたメスマウスとMDD女性のPFCでペリサイトに性特異的な変化が見られた",
+     "PDGFB:PDGFRBシグナルがBBBの動態に重要である",
+     "PFCのPdgfrb陽性ペリサイト被覆率の低下はメスマウスで不安様・うつ様行動を誘導し、オスでは誘導されなかった",
+     "血清PDGF-BB濃度は抑うつ症状およびMDD診断と相関し、バイオマーカーおよび治療標的の候補となりうる"
     ],
-    "method_ja": "NRCの呼吸器関連イベント通知を対象に、TF-IDFとトランケートSVDで叙述セグメントを表現し、安定性誘導型のソフトクラスタリングで意味タイプを作成した。遷移は同一イベント内の隣接セグメント間に限定し、記述的な吸収型マルコフモデルで動的な到達確率を推定した。",
-    "significance_ja": "公開された事故叙述から呼吸用保護具の運用上の証拠を追跡可能な形で整理する手法を示しており、装置シミュレーションやセンサー・カートリッジ実験、監視の優先順位付け、将来のAIモデルの入力として利用できる可能性がある。ただし、要約は抄録に基づくものであり、著者らも公開事故記録は直接的な機器信頼性パラメータを与えないと述べている点に留意が必要である。"
+    "method_ja": "マウスの慢性社会的ストレスモデルと、MDD患者の死後脳(PFC)の解析、ならびにMDD患者血清に曝露したヒト内皮細胞・ペリサイトのRNA-seqを組み合わせた。ウイルスを用いたPdgfrb陽性ペリサイト被覆率の操作と行動試験でその機能を検証した。なお、アブストラクトのみに基づく要約であり、サンプル数や統計詳細は記載されていない。",
+    "significance_ja": "ペリサイトを介した血管機能の異常がうつ病、特にメスにおけるPFC機能障害の一因となりうることを示し、新たな治療標的と血清PDGF-BBによる血液バイオマーカーの可能性を提示した。血管・神経変性・炎症性疾患でうつ病の合併率が高い点にも関連し、ペリサイト操作ツールの応用が期待される。"
    }
   },
   {
-   "title": "Total respiratory tract immunization drives optimal combined mucosal and systemic antigen-specific immune responses.",
-   "abstract": "Intranasal vaccines aim to enhance immunity in the respiratory tract, but primarily target the nasal mucosa (NM), prompting the question of whether lungs should also be targeted. Furthermore, phenotypic differences between tissue-resident memory T cells (TRM) in the NM versus lungs are poorly defined. We used peptide:MHC tetramers to characterize SARS-CoV-2 spike-specific CD8+ and CD4+ T cells in the NM and lungs following different vaccination boosting strategies. Total respiratory tract (TRT) boosting induced larger spike-specific TRM populations in not only the lungs, but also NM, compared to upper respiratory tract (URT) boosting. TRT also elicited spike-specific serum IgG1 responses equivalent to intramuscular (IM) boosting, and mucosal IgA responses superior to URT and IM boosting. Single-cell RNAseq and flow cytometry revealed tissue-specific signatures indicative of a higher state of activation for spike-specific TRM in the NM than lungs, including higher expression of pro-inflammatory cytokines. The majority of TRM expressed CXCR3 and CXCR6, the latter being more important for tissue residency. Tetramer hashing and TCRseq revealed epitope-specific biases of CD4+ T cell differentiation towards distinct subsets. In sum, TRT boosting substantially outperformed URT and IM at inducing antigen-specific cellular and humoral adaptive immune responses in both the upper and lower respiratory tract, suggesting that lung targeting should be an important consideration for strategies to improve vaccines against respiratory pathogens.",
-   "doi": "10.1016/j.mucimm.2026.100438",
-   "pmid": "43139227",
+   "title": "Tissue-resident uterine FOXP3+ T cells support uterine remodeling and placental development in mice",
+   "abstract": "Regulatory T cells (Tregs) are essential for maternal-fetal tolerance, yet their roles beyond immune regulation remain incompletely understood. Using phenotypic, transcriptional, and parabiosis approaches in mice, we identify a population of tissue-resident uterine Tregs (uTregs) present in the non-pregnant endometrium. These uTregs display a low or absent CD25 expression, a resident effector-memory phenotype, and a polyclonal T cell receptor repertoire. Transcriptomic profiling distinguishes uTregs from circulating and other tissue-resident Tregs and reveals enrichment in extracellular matrix remodeling and vasculogenesis programs. During pregnancy, uTregs expand while maintaining their resident phenotype and polyclonal repertoire, and upregulate hypoxia response and vascular-development pathways. uTregs promote uterine microvascular endothelial cell proliferation in vitro, while their selective depletion during early gestation causes marked intra-uterine growth retardation without impairing implantation. These findings identify tissue-resident uTregs as key regulators of uterine remodeling and placental development, revealing a trophic function beyond maternal-fetal immune tolerance, required for normal fetal growth.",
+   "doi": "10.1016/j.celrep.2026.118277",
+   "pmid": "43123679",
+   "openalex_id": "https://openalex.org/W4386531930",
+   "journal": "Cell Reports",
+   "published": "2026-12-01",
+   "cited_by": 2,
+   "authors": [
+    "Laura V. Flórez",
+    "Gwladys Fourcade",
+    "Guillaume Darrasse-Jèze",
+    "Pierre Barennes",
+    "Karina Gan-Fernandez"
+   ],
+   "countries": [
+    "FR",
+    "IT"
+   ],
+   "terms": [
+    "Foxp3",
+    "uterine remodeling",
+    "placental development",
+    "maternal-fetal immune tolerance",
+    "endometrium",
+    "tissue-resident T cells",
+    "effector memory phenotype",
+    "extracellular matrix remodeling",
+    "vasculogenesis",
+    "hypoxia response",
+    "endothelial cell proliferation",
+    "fetal growth restriction",
+    "parabiosis",
+    "pregnancy",
+    "Reproductive System and Pregnancy"
+   ],
+   "sources": [
+    "openalex"
+   ],
+   "score": 0.6844885248554081,
+   "score_detail": {
+    "recency": 0.886,
+    "keyword": 0.5,
+    "citations": 0.458,
+    "matched_keywords": [
+     "mice"
+    ]
+   },
+   "key": "doi:10.1016/j.celrep.2026.118277",
+   "url": "https://doi.org/10.1016/j.celrep.2026.118277",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43123679/",
+   "summary": {
+    "title_ja": "非妊娠子宮内膜に存在する組織常在性子宮FOXP3+T細胞は子宮リモデリングと胎盤発達を支える（マウス研究）",
+    "summary_ja": "本研究は、マウスの非妊娠子宮内膜に存在する組織常在性の子宮制御性T細胞（uTregs）を、表現型・転写解析およびパラビオーシス法を用いて同定した。uTregsは低いまたは欠如したCD25発現、常在性エフェクターメモリー表現型、ポリクローナルなT細胞受容体レパトアを示す。妊娠中にはuTregsが増加しつつ常在性表現型とレパトアを維持し、低酸素応答や血管形成関連経路を高発現する。さらにuTregsはin vitroで子宮微小血管内皮細胞の増殖を促進し、妊娠初期に選択的に除去すると、着床には影響せず子宮内胎児発育不全を引き起こした。",
+    "key_findings_ja": [
+     "非妊娠子宮内膜に、CD25低値または欠如の組織常在性エフェクターメモリー型Treg（uTregs）が存在する",
+     "uTregsは循環Tregや他の組織常在Tregと転写プロファイルが異なり、細胞外マトリックスリモデリングおよび血管新生関連プログラムが濃縮している",
+     "妊娠中にuTregsは増加し、低酸素応答と血管発達経路を上昇させる",
+     "妊娠初期のuTregs選択的除去は着床に影響せず、著明な子宮内発育遅延を引き起こす"
+    ],
+    "method_ja": "マウスを用いた表現型解析、転写プロファイリング、パラビオーシス実験により非妊娠および妊娠子宮のuTregsを解析した。TCRレパトアの多様性も評価された。in vitroで内皮細胞増殖を測定し、妊娠初期にuTregsを選択的に除去して胎児発育と着床への影響を調べた。",
+    "significance_ja": "Tregsが免疫寛容にとどまらず、子宮リモデリングや胎盤血管発達を促す栄養的機能を持つことを示した。妊娠中の胎児発育制限の病態理解に新たな視点を与える可能性がある。"
+   }
+  },
+  {
+   "title": "Behavioral Analyses of Parkinson's Disease Model Mice.",
+   "abstract": "Parkinson's disease (PD) mice models have been generated to investigate the pathology of PD. Until now, we have reported dopaminergic (DA) neuron-specific autophagy-deficient mice and familial PD-associated gene mutant mice as models of PD. These mice provided in vivo evidence for PD pathology and motor dysfunction. In DA neuron-specific autophagy-deficient mice, this resulted in the formation of Lewy body. Consequently, DA neuron loss and motor dysfunction are observed in 120-week-old mice. Furthermore, to assess the critical role of familial PD causative genes Parkin and CHCHD2 in vivo, we characterized these mutant mice over a long period of time. Over 110 weeks, these mice exhibited age-related locomotor impairments, neuronal loss, and fragmented mitochondrial accumulation in DA neurons. This section describes representative behavioral tests to assess motor coordination of PD model mice.",
+   "doi": "10.1007/978-1-0716-5699-0_21",
+   "pmid": "43050161",
    "openalex_id": null,
-   "journal": "Mucosal immunology",
-   "published": "2026-12-04",
+   "journal": "Methods in molecular biology (Clifton, N.J.)",
+   "published": "2027-01-01",
    "cited_by": 0,
    "authors": [
-    "Juliana Barreto de Albuquerque",
-    "Neal P Smith",
-    "YeePui Yeung",
-    "Isabela J Kernin",
-    "Nandini Samanta"
+    "Yuki Takayanagi",
+    "Miwa Sato",
+    "Shigeto Sato"
    ],
    "countries": [],
    "terms": [
-    "Airborne pathogens",
-    "Lung",
-    "Mucosal vaccine",
-    "Nasal mucosa",
-    "Respiratory tract",
-    "T cells",
-    "TCR specificity",
-    "Tissue-resident T cells"
+    "Dopaminergic neuron",
+    "Model mouse",
+    "Motor dysfunction",
+    "Neuronal cell death",
+    "Parkinson’s disease",
+    "Animals",
+    "Disease Models, Animal",
+    "Parkinson Disease",
+    "Mice",
+    "Dopaminergic Neurons",
+    "Behavior, Animal",
+    "Ubiquitin-Protein Ligases",
+    "Motor Activity",
+    "Autophagy",
+    "Male"
    ],
    "sources": [
     "pubmed"
    ],
-   "score": 0.7857142857142857,
+   "score": 0.65,
    "score_detail": {
-    "recency": 0.971,
-    "keyword": 1.0,
+    "recency": 1.0,
+    "keyword": 0.5,
     "citations": 0.0,
     "matched_keywords": [
-     "respiratory"
+     "mice"
     ]
    },
-   "key": "doi:10.1016/j.mucimm.2026.100438",
-   "url": "https://doi.org/10.1016/j.mucimm.2026.100438",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43139227/",
+   "key": "doi:10.1007/978-1-0716-5699-0_21",
+   "url": "https://doi.org/10.1007/978-1-0716-5699-0_21",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43050161/",
    "summary": {
-    "title_ja": "全呼吸器路（総呼吸器路）免疫は、粘膜および全身の抗原特異的免疫応答を最適に誘導する",
-    "summary_ja": "経鼻ワクチンは主に鼻粘膜（NM）を標的とするが、肺も標的とすべきかが問われている。本研究では、SARS-CoV-2スパイクに特異的なCD8+およびCD4+T細胞を、ペプチド:MHCテトラマーを用いて、異なるブースター戦略後の鼻粘膜と肺で解析した。全呼吸器路（TRT）ブースターは、上気道（URT）ブースターと比べ、肺だけでなく鼻粘膜でもスパイク特異的な組織常在メモリーT細胞（TRM）集団を大きく誘導した。TRTは筋肉内（IM）ブースターと同等の血清IgG1応答を誘導し、粘膜IgA応答はURTやIMより優れていた。",
+    "title_ja": "パーキンソン病モデルマウスの行動解析",
+    "summary_ja": "本章は、パーキンソン病(PD)の病態を調べるために作製されたモデルマウスの行動解析法をまとめたものである。ドパミン(DA)神経特異的オートファジー欠損マウスでは、レビー小体様の封入体形成、120週齢でのDA神経脱落および運動機能障害が観察された。また家族性PD原因遺伝子ParkinおよびCHCHD2の変異マウスを長期(110週以上)にわたり解析し、加齢に伴う運動機能低下、神経脱落、DA神経における分断化したミトコンドリアの蓄積が見られたと述べられている。本節では、PDモデルマウスの運動協調性を評価する代表的な行動試験を紹介している。",
     "key_findings_ja": [
-     "TRTブースターは、URTブースターより肺と鼻粘膜の両方でスパイク特異的TRMを多く誘導した",
-     "TRTは血清IgG1応答でIMブースターと同等で、粘膜IgA応答はURTやIMより優れていた",
-     "鼻粘膜のスパイク特異的TRMは肺より活性化状態が高く、炎症性サイトカインの発現が高かった",
-     "多くのTRMはCXCR3とCXCR6を発現し、組織残留にはCXCR6がより重要であった",
-     "テトラマーハッシング及びTCRseqにより、CD4+T細胞の分化が特定のエピトープ特異的に異なるサブセットへ偏ることが示された"
+     "DA神経特異的オートファジー欠損マウスではレビー小体様構造の形成がみられた",
+     "同マウスでは120週齢でDA神経の脱落と運動機能障害が観察された",
+     "Parkin・CHCHD2変異マウスでは110週以上にわたり加齢依存的な運動機能低下と神経脱落が認められた",
+     "変異マウスのDA神経では分断化したミトコンドリアの蓄積が観察された"
     ],
-    "method_ja": "SARS-CoV-2スパイク特異的T細胞を、ペプチド:MHCテトラマーで鼻粘膜と肺において解析した。ワクチンのブースター方法としてTRT、URT、IMを比較し、一細胞RNAシーケンスやフローサイトメトリー、TCRseqを用いた。対象はマウスの実験系と考えられるが、アブストラクトには詳細な動物種の記載はない。",
-    "significance_ja": "肺を標的とすることが呼吸器病原体に対するワクチン戦略の重要な検討事項であることを示唆し、経鼻ワクチンの設計に示唆を与える。ただし本要約はアブストラクトに基づくもので、詳細な条件や定量的結果は原文の確認が必要である。"
+    "method_ja": "DA神経特異的オートファジー欠損マウス、ならびにParkinおよびCHCHD2の家族性PD関連変異マウスを用い、長期間にわたり行動試験で運動協調性を評価する方法を解説している。アブストラクトに具体的な試験名や詳細な手順は記載されていない。",
+    "significance_ja": "in vivoでPD様の病理と運動障害を再現するモデルの評価法を示し、遺伝的要因や加齢がDA神経変性に与える影響を検討する研究に役立つ。アブストラクトのみに基づく記述であり、個々の試験の詳細は原文参照が必要である。"
    }
   },
   {
-   "title": "Effects of Neighborhood Composition on Mortality in People with HIV: Gamma Frailty Analysis of HIV and Respiratory-Related Deaths Pre-(2018-2019) and Early (2020) COVID-19 Pandemic in Florida.",
-   "abstract": "Although HIV-related mortality has declined among people with HIV (PWH) in the United States, regional differences persist, influenced in part by neighborhood factors related to structural and systemic inequities. Pandemic response during early 2020 resulted in substantial disruption in most regions, which may have worsened mortality outcomes among PWH. Our study employs a gamma frailty model to assess which neighborhood contextual factors significantly impacted HIV- and respiratory-related mortality pre-pandemic (2018-2019) compared to the early pandemic (2020) among PWH in Florida. The study utilized de-identified surveillance records to analyze individual- and weighted community-level variables and their effects on mortality measured as adjusted hazard ratios (aHR) and 95% confidence intervals (CI). After controlling for individual-level factors, higher mortality pre-pandemic was associated with the community-level factors of low availability of intensive care unit beds (HIV: aHR 2.82 95%CI[2.30,3.45]; respiratory: aHR 2.58 95%CI[1.65,4.05]), high socioeconomic disadvantages (HIV: 2.26 95%CI[1.84,2.79]; respiratory: aHR 1.95 95%CI[1.21,3.13]), higher proportions of technophobes (HIV: 1.33 95%CI[1.12,1.59]; respiratory: aHR 1.60 95%CI[1.07,2.39]), and medical system avoiders (HIV: 2.31 95%CI[1.84,2.89]; respiratory: aHR 2.23 95%CI[1.33,3.75]). However, during the early pandemic, increased risk was primarily linked to living in communities with less access to emergency community relief services for HIV-related deaths (aHR=1.61 95%CI[1.24,2.10]) and primary care providers for respiratory-related deaths (aHR=1.75 95%CI[1.17, 2.64]). Some neighborhood factors significantly influence HIV- and respiratory-related mortality among PWH, but the pandemic's disruptions eliminated the protective effects of better-resourced communities. To prevent avoidable deaths, it is crucial to invest in community infrastructure in under-resourced areas and ensure uninterrupted care during emergencies.",
-   "doi": "10.1007/s10461-026-05361-6",
-   "pmid": "43137890",
+   "title": "Analyzing Spatial Learning Behavior and Cognitive Function in Aging Mice Using the Barnes Maze.",
+   "abstract": "Testing cognitive functions in aging rodents presents unique challenges. Aged mice may have deficits in senses and movement that require careful consideration. Further, the translatability of rodent behavior to the human condition is difficult to assess. However, deficits in spatial memory are seen in both rodents and humans with increasing age. Thus, tests of spatial memory could be reasonably argued to be the most translationally relevant. The Barnes maze was developed to test spatial learning and memory and can be evaluated in ways that are easily adaptable to many of the issues that affect older mice. There is a wide variety of protocols used with variations of almost every step. A protocol is described here that has been adapted to the needs of aged mice.",
+   "doi": "10.1007/978-1-0716-5703-4_8",
+   "pmid": "43024204",
    "openalex_id": null,
-   "journal": "AIDS and behavior",
+   "journal": "Methods in molecular biology (Clifton, N.J.)",
+   "published": "2027-01-01",
+   "cited_by": 0,
+   "authors": [
+    "Amy Christensen"
+   ],
+   "countries": [],
+   "terms": [
+    "Aging",
+    "Barnes maze",
+    "Mice",
+    "Spatial learning",
+    "Spatial memory",
+    "Animals",
+    "Mice",
+    "Aging",
+    "Maze Learning",
+    "Spatial Learning",
+    "Cognition",
+    "Spatial Memory",
+    "Behavior, Animal"
+   ],
+   "sources": [
+    "pubmed"
+   ],
+   "score": 0.65,
+   "score_detail": {
+    "recency": 1.0,
+    "keyword": 0.5,
+    "citations": 0.0,
+    "matched_keywords": [
+     "mice"
+    ]
+   },
+   "key": "doi:10.1007/978-1-0716-5703-4_8",
+   "url": "https://doi.org/10.1007/978-1-0716-5703-4_8",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43024204/",
+   "summary": {
+    "title_ja": "Barnesメイズを用いた老齢マウスの空間学習行動と認知機能の解析",
+    "summary_ja": "加齢に伴う空間記憶の低下はげっ歯類とヒトの双方で見られるため、空間記憶検査は加齢研究において翻訳性の高い手法と考えられている。本論文では、空間学習と記憶の評価に用いられるBarnesメイズについて、老齢マウスの感覚・運動機能の低下に対応できるよう調整されたプロトコルを解説している。アブストラクトによれば、このテストは多様な手順のバリエーションがあるため、老齢マウス向けの方法を示すことが主な目的である。",
+    "key_findings_ja": [
+     "空間記憶の低下は加齢したげっ歯類とヒトの両方で認められる",
+     "Barnesメイズは老齢マウスに起きやすい感覚・運動機能の問題に対応しやすい評価法である",
+     "老齢マウス向けに調整されたBarnesメイズのプロトコルを提示している"
+    ],
+    "method_ja": "Barnesメイズを用いた空間学習・記憶試験の具体的なプロトコルを、老齢マウスの特性に合わせて調整して記述している。アブストラクトには詳細な手順や数値条件は記載されていない。",
+    "significance_ja": "加齢による認知機能低下を、ヒトに翻訳しやすい空間記憶課題で評価するための実践的な手順を提供する点で意義がある。ただし本要約はアブストラクトに基づくものであり、具体的な結果は示されていない。"
+   }
+  },
+  {
+   "title": "40-Hz Transcranial Magneto-Acoustic Stimulation Restores Gamma Oscillations and Cognition in AD Mice with Lateral Entorhinal Cortex Involvement.",
+   "abstract": "BACKGROUND: Alzheimer's disease (AD) is associated with early disruption of gamma-band oscillations (30-80 Hz), which are critical for memory processing and cognitive function. Although 40 Hz gamma entrainment has shown therapeutic potential, the underlying circuit mechanisms, particularly the role of long-range entorhinal-hippocampal connectivity, remain incompletely understood.\nMETHODS: We applied 40 Hz transcranial magneto-acoustic stimulation (TMAS), a non-invasive neuromodulation technique that induces focal hippocampal microcurrents via Lorentz-force coupling, in 5xFAD mice. Spiking neural network (SNN) modeling, chemogenetic inhibition of lateral entorhinal cortex (LEC) neurons, in vivo electrophysiological recordings in the LEC and ventral CA1 (vCA1), fiber photometry, behavioral assessments, and neuropathological analyses were used to investigate the circuit mechanisms underlying TMAS-mediated gamma entrainment.\nRESULTS: 40 Hz TMAS increased hippocampal parvalbumin-positive (PV+) interneuron calcium activity, restored gamma oscillations, enhanced LEC-vCA1 synchrony, improved cognitive performance, and reduced β-amyloid deposition. Compared with AD+TMAS mice, AD+TMAS+V mice receiving chemogenetic inhibition of LEC neurons showed less pronounced improvements across these measures. In the SNN model, 40 Hz stimulation enhanced inhibitory synaptic activity and partially restored synchrony in the AD-like network. Removing modeled LEC-vCA1 connections attenuated these responses despite continued stimulation.\nCONCLUSION: The combined experimental and computational findings support LEC neuronal involvement in responses observed during 40 Hz TMAS in AD mice and suggest that the LEC-vCA1 circuit may contribute to the recovery of hippocampal gamma oscillations.",
+   "doi": "10.1016/j.brs.2026.103273",
+   "pmid": "43139093",
+   "openalex_id": null,
+   "journal": "Brain stimulation",
    "published": "2026-12-04",
    "cited_by": 0,
    "authors": [
-    "Giselle A Barreto",
-    "Shelbie Raposo",
-    "Patrice S Lewis",
-    "Daisy Ramirez-Ortiz",
-    "Tendai Gwanzura"
+    "Kai Zhu",
+    "Yuyan Guo",
+    "Yuqin Zhang",
+    "Ruru Wang",
+    "Shunqi Zhang"
+   ],
+   "countries": [],
+   "terms": [
+    "40 Hz gamma entrainment",
+    "Alzheimer’s disease",
+    "LEC–vCA1 circuit",
+    "transcranial magneto-acoustic stimulation"
+   ],
+   "sources": [
+    "pubmed"
+   ],
+   "score": 0.6357142857142857,
+   "score_detail": {
+    "recency": 0.971,
+    "keyword": 0.5,
+    "citations": 0.0,
+    "matched_keywords": [
+     "mice"
+    ]
+   },
+   "key": "doi:10.1016/j.brs.2026.103273",
+   "url": "https://doi.org/10.1016/j.brs.2026.103273",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43139093/",
+   "summary": {
+    "title_ja": "40 Hz経頭蓋磁気音響刺激は外側嗅内皮質の関与を伴うAD マウスのガンマ振動と認知を回復させる",
+    "summary_ja": "アルツハイマー病(AD)では早期からガンマ帯域(30-80 Hz)振動の障害が生じ、記憶処理に重要とされる。本研究では、5xFADマウスに対し、ローレンツ力により海馬に局所的な微小電流を誘導する非侵襲的神経修飾法である40 Hz経頭蓋磁気音響刺激(TMAS)を適用した。LEC(外側嗅内皮質)の化学遺伝学的抑制、LECとvCA1(腹側CA1)での生体内電気生理記録、スパイキングニューラルネットワーク(SNN)モデル等を用いて回路機構を検討した。その結果、TMASは海馬PV+介在ニューロンの活動を高め、ガンマ振動の回復、LEC-vCA1間の同期増強、認知機能の改善、β-アミロイド沈着の低減をもたらした。LEC抑制を加えた群では、これらの改善が弱まった。SNNモデルでもLEC-vCA1結合を除去すると刺激下でも応答が減弱した。",
+    "key_findings_ja": [
+     "40 Hz TMASは海馬PV+介在ニューロンのカルシウム活動を増加させ、ガンマ振動を回復させた",
+     "TMASはLEC-vCA1間の同期を強め、認知機能を改善し、β-アミロイド沈着を減少させた",
+     "LEC神経活動の化学遺伝学的抑制により、TMASによる改善効果は弱まった",
+     "SNNモデルでは、LEC-vCA1結合の除去により刺激下でも応答が減弱し、LEC-vCA1回路の関与が示唆された"
+    ],
+    "method_ja": "5xFADマウスに40 Hz TMASを適用し、LECの化学遺伝学的抑制、LECおよびvCA1での in vivo電気生理記録、ファイバーフォトメトリー、行動試験、神経病理解析を実施した。加えてSNNモデルで回路の寄与を計算論的に検討した。アブストラクトに記載のない詳細な数値や群構成は確認できない。",
+    "significance_ja": "非侵襲的な40 Hz刺激がADモデルで海馬ガンマ振動と認知を改善しうる回路機構の一端を示し、LEC-vCA1経路を標的とする治療的神経修飾の検討に示唆を与える。ただし動物モデルの結果であり、ヒトへの有効性は今後の検証が必要である。"
+   }
+  },
+  {
+   "title": "Mitigative effect of topical carnosol on imiquimod-induced model of psoriasis in male mice.",
+   "abstract": "Psoriasis is a chronic systemic disease characterized by immune mechanisms, environmental factors, and genetic susceptibility. It affects more than just the skin and is known to have a significant systemic impact due to its associated comorbidities. Pro-inflammatory cytokines primarily cause these comorbidities. Carnosol is an ortho-phenolic diterpene composed of an abietane carbon skeleton with hydroxyl groups at C-11 and C-12, as well as a lactone moiety across the B ring. Carnosol is a naturally occurring polyphenol that is created by the oxidative breakdown of carnosic acid and is present in many plants, including rosemary. It has been shown to have antioxidant, antimicrobial, antidiabetic, and cancer-fighting properties.Objectives To investigate the possible influence of two different concentrations of carnosol emulgel on psoriasis induced via imiquimod in mice.Methods Forty mice were randomly divided into five groups (8 mice per group). Group I served as the untreated control, while groups II-V received imiquimod to induce psoriasiform dermatitis for 8 days. Group II received imiquimod alone, whereas groups III-V received calcipotriol 0.005% ointment, carnosol 3% emulgel, or carnosol 5% emulgel, respectively, once daily for 8 days following the four-hour induction period.Results The findings of the present preclinical study suggest that topical carnosol (3% and 5%) may exert anti-psoriatic effects through its anti-inflammatory, antioxidant, and immunomodulatory properties. Further studies are warranted to confirm its efficacy and clinical applicability.Conclusion The findings of the present preclinical study suggest that topical carnosol (3% and 5%) may exert anti-psoriatic effects through its anti-inflammatory, antioxidant, and immunomodulatory properties. Further studies are warranted to confirm its efficacy and clinical applicability.",
+   "doi": "10.1007/s10735-026-11075-9",
+   "pmid": "43133048",
+   "openalex_id": null,
+   "journal": "Journal of molecular histology",
+   "published": "2026-12-04",
+   "cited_by": 0,
+   "authors": [
+    "Ahmed F Abed Mansoor",
+    "Aevan T Abd",
+    "Abdulla K Raheem",
+    "Firas Ghafil Abbas",
+    "Hayder Ridha-Salman"
+   ],
+   "countries": [],
+   "terms": [
+    "Antipsoriatic therapy",
+    "Carnosol",
+    "Imiquimod-induced",
+    "Immune-mediated diseases",
+    "Inflammation",
+    "Topical effect"
+   ],
+   "sources": [
+    "pubmed"
+   ],
+   "score": 0.6357142857142857,
+   "score_detail": {
+    "recency": 0.971,
+    "keyword": 0.5,
+    "citations": 0.0,
+    "matched_keywords": [
+     "mice"
+    ]
+   },
+   "key": "doi:10.1007/s10735-026-11075-9",
+   "url": "https://doi.org/10.1007/s10735-026-11075-9",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43133048/",
+   "summary": {
+    "title_ja": "イミキモド誘発性乾癬モデルマウスに対する外用カルノソールの緩和効果",
+    "summary_ja": "本研究は、イミキモドで誘発した雄マウスの乾癬様皮膚炎に対し、2種類の濃度のカルノソール乳剤ゲル（3%および5%）を外用した際の影響を調べた前臨床研究である。マウス40匹を5群（各8匹）に分け、対照群、イミキモドのみの群、カルシポトリオール0.005%軟膏群、カルノソール3%および5%乳剤ゲル群を設定し、8日間毎日外用した。結果として、外用カルノソールが抗炎症・抗酸化・免疫調節作用を介して抗乾癬効果を示す可能性が示唆されたが、効果と臨床応用性の確認にはさらなる研究が必要とされている。",
+    "key_findings_ja": [
+     "外用カルノソール（3%および5%）は、イミキモド誘発乾癬モデルに対して抗乾癬効果を示す可能性が示唆された",
+     "その作用機序として、抗炎症、抗酸化、免疫調節作用が関与する可能性が考えられている",
+     "効果の確証と臨床適用性の評価には追加研究が必要とされている"
+    ],
+    "method_ja": "雄マウス40匹を5群に分け、イミキモドを8日間塗布して乾癬様皮膚炎を誘導した。対照群を除く各群に、カルシポトリオール軟膏、カルノソール3%または5%乳剤ゲルを4時間の誘導後から毎日1回、8日間外用した。アブストラクトに記載された範囲での情報に基づく要約である。",
+    "significance_ja": "カルノソールは食用ハーブのローズマリーに含まれる天然ポリフェノールであり、外用による新たな抗乾癬治療の候補となりうることを示唆する。ただし本研究は前臨床の動物実験であり、ヒトでの有効性や安全性は未確認である。"
+   }
+  },
+  {
+   "title": "Early-Onset Saccular Dysfunction in DBA/2N Mice: Behavioral and Histological Evidence for a Time-Efficient Model of Vestibular Aging.",
+   "abstract": "OBJECTIVES: To characterize vestibular aging in DBA/2N mice, a strain known for early-onset hearing loss, and to identify behavioral and histological markers of otolith dysfunction.\nMETHODS: Twenty-five DBA/2N mice were examined at 1, 2, 4, and 6 months of age. Vestibular function was assessed using rotarod, open-field locomotion, tail-lift reflex, and a composite dysfunction score. Histological analyses of the utricle and saccule included hematoxylin-eosin staining for epithelial thickness and immunofluorescence for quantification of hair cell subtypes and ribbon synapses.\nRESULTS: By 6 months, DBA/2N mice exhibited significant vestibular dysfunction, including reduced tail-lift angles and decreased low head acceleration. Epithelial thickness remained unchanged; however, saccule-predominant degeneration was evident, with significant reduction of type I-associated hair cells and ribbon-synapse density, while subtle utricular involvement could not be excluded.\nCONCLUSIONS: DBA/2N mice develop early-onset saccular degeneration with functional and cellular alterations detectable by 6 months, preceding overt epithelial changes. Tail-lift angle and low head acceleration serve as sensitive behavioral markers of otolith dysfunction. These findings support the use of DBA/2N mice as a practical and time-efficient model for investigating vestibular aging and for testing therapeutic interventions.",
+   "doi": "10.1159/aud/abnag024",
+   "pmid": "43138182",
+   "openalex_id": null,
+   "journal": "Audiology & neuro-otology",
+   "published": "2026-12-04",
+   "cited_by": 0,
+   "authors": [
+    "Shinho Kang",
+    "Yonghee Kim",
+    "John Patrick Cuenca",
+    "So-Young Chang",
+    "Min Young Lee"
    ],
    "countries": [],
    "terms": [],
    "sources": [
     "pubmed"
    ],
-   "score": 0.7857142857142857,
+   "score": 0.6357142857142857,
    "score_detail": {
     "recency": 0.971,
-    "keyword": 1.0,
+    "keyword": 0.5,
     "citations": 0.0,
     "matched_keywords": [
-     "respiratory"
+     "mice"
     ]
    },
-   "key": "doi:10.1007/s10461-026-05361-6",
-   "url": "https://doi.org/10.1007/s10461-026-05361-6",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43137890/",
+   "key": "doi:10.1159/aud/abnag024",
+   "url": "https://doi.org/10.1159/aud/abnag024",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43138182/",
    "summary": {
-    "title_ja": "フロリダ州におけるHIV感染者の死亡率に対する近隣地域特性の影響：COVID-19パンデミック前（2018～2019年）と初期（2020年）のガンマ・フレイルティ解析（HIVおよび呼吸器関連死）",
-    "summary_ja": "本研究は、米国フロリダ州のHIV感染者（PWH）において、HIV関連および呼吸器関連の死亡に影響した近隣地域の文脈要因を、パンデミック前（2018～2019年）とパンデミック初期（2020年）で比較したものである。匿名化された監視記録を用い、ガンマ・フレイルティモデルで個人レベルおよび重み付けされた地域レベルの変数を分析し、調整ハザード比（aHR）と95%信頼区間で評価している。パンデミック前は、集中治療室病床が少ないこと、社会経済的不利が大きいこと、技術への抵抗感を持つ住民の割合が高いこと、医療制度を避ける住民の割合が高いことが、死亡率の上昇と関連していた。2020年初期には、HIV関連死では緊急地域支援サービスへのアクセスが乏しいこと、呼吸器関連死では一次医療提供者へのアクセスが乏しいことがリスク増加と関連していた。",
+    "title_ja": "DBA/2Nマウスにおける早期発症の球形嚢機能障害：前庭加齢の時間効率的モデルに向けた行動学的・組織学的証拠",
+    "summary_ja": "早期発症の難聴を示すDBA/2Nマウスの前庭加齢を特徴づけ、耳石器機能障害の行動学的・組織学的マーカーを同定することを目的とした研究である。1・2・4・6か月齢のマウス25匹を対象に、ロータロッド、オープンフィールド歩行、尾挙げ反射、複合機能障害スコアで前庭機能を評価し、卵形嚢と球形嚢についてHE染色による上皮厚の測定と免疫蛍光法による有毛細胞サブタイプおよびリボンシナプスの定量を行った。6か月齢では尾挙げ角度の低下と低頭部加速度の減少など有意な前庭機能障害が認められ、上皮厚は変化しなかったが、主に球形嚢の変性として I型関連有毛細胞とリボンシナプス密度の有意な減少が見られた。卵形嚢の関与は否定できないとされている。",
     "key_findings_ja": [
-     "パンデミック前は、ICU病床の少なさ、社会経済的不利、技術への抵抗感を持つ住民の割合の高さ、医療制度回避者の割合の高さが、HIV関連および呼吸器関連の死亡率上昇と関連していた。",
-     "HIV関連死のaHRはICU病床の少なさで2.82、社会経済的不利で2.26、医療制度回避者の割合で2.31であった。",
-     "2020年初期には、緊急地域支援サービスが乏しい地域でHIV関連死のリスクが上昇した（aHR 1.61）。",
-     "2020年初期には、一次医療提供者が乏しい地域で呼吸器関連死のリスクが上昇した（aHR 1.75）。",
-     "パンデミックの混乱により、資源の豊かな地域がもっていた保護的効果が失われたと結論づけられている。"
+     "6か月齢のDBA/2Nマウスで尾挙げ角度の低下と低頭部加速度の減少など、有意な前庭機能障害が見られた",
+     "上皮厚は変化しなかったが、球形嚢を中心とした変性が認められた",
+     "球形嚢でI型関連有毛細胞とリボンシナプス密度が有意に減少していた",
+     "尾挙げ角度と低頭部加速度は耳石器機能障害に対する感度の高い行動学的マーカーとして示唆された"
     ],
-    "method_ja": "匿名化された監視記録を用いたフロリダ州のHIV感染者のデータを解析し、ガンマ・フレイルティモデルで個人レベル要因と重み付けされた地域レベル要因の影響を、パンデミック前とパンデミック初期で比較した。アブストラクトに基づく範囲で記載している。",
-    "significance_ja": "地域の資源不足や医療へのアクセス格差がHIV感染者の死亡リスクを高めることを示し、パンデミックのような緊急時にも継続的な医療提供を確保するため、不利な地域のコミュニティインフラへの投資の重要性を示唆している。"
+    "method_ja": "DBA/2Nマウス25匹を1・2・4・6か月齢で評価し、ロータロッド、オープンフィールド、尾挙げ反射、複合スコアで前庭機能を測定した。組織学的には卵形嚢と球形嚢についてHE染色と免疫蛍光による有毛細胞サブタイプおよびリボンシナプスの定量を行った。",
+    "significance_ja": "DBA/2Nマウスは短期間で球形嚢の機能・細胞変化を示すため、前庭加齢の時間効率的なモデルとして、治療介入の検証に役立つ可能性がある。尾挙げ角度や低頭部加速度は、評価指標として利用できる可能性がある。"
    }
   },
   {
-   "title": "Trends in bacterial respiratory infections in the U.S. Navy Personnel at the United States Naval Academy, 2023-2025: epidemiology, testing, and antimicrobial prescription practices.",
-   "abstract": "UNLABELLED: After declining in 2020-2021, bacterial acute respiratory infections (ARIs) prevalence increased globally. While the recent resurgence of bacterial ARIs is well described in children, less is known about the recent epidemiology of bacterial ARIs in adult congregate settings. This analysis evaluates trends and characteristics of bacterial pathogens from an ARI surveillance study among young adults at the United States Naval Academy (USNA). The \"Acute Respiratory Infections at the Academy\" study took place March 2023-March 2025 at USNA. Respiratory specimens collected from clinic patients presenting with ARI symptoms were tested for a panel of viruses, as well as several bacterial species, including beta-hemolytic Streptococci (i.e., Group A Streptococcus and non-Group A Streptococcus) from throat swabs, and MP, CP, BP, and BPP from nasal/nasopharyngeal swabs.Among 4,921 medically attended ARIs (MAARIs), beta-hemolytic Streptococci were the only bacteria detected in the first 3,092 cases of the study. Subsequently, August 2024 to January 2025, there were 48 MAARIs with Mycoplasma pneumoniae (MP), Chlamydia pneumoniae (CP), and/or Bordetella pertussis/parapertussis (BP and BPP) detected (including one MP + BPP co-detection), contributing ≥66 lost duty days. Antibiotics were more commonly prescribed for bacterial infections (71.3%) vs viral (8.4%) (P < 0.001); however, virus-only MAARIs still accounted for 37.2% of antibiotic prescriptions. Increased testing was negatively correlated with antibiotic prescriptions (ρ = -0.60; P = 0.001). Consistent with other recent surveillance reports, USNA experienced a resurgence in bacterial MAARIs in 2024-2025. Antibiotic prescriptions decreased during periods with increased testing, suggesting ongoing advancements in diagnostic testing may be impactful for antimicrobial stewardship strategies.\nIMPORTANCE: Acute respiratory infections (ARIs) cause substantial illness worldwide. While self-limited upper respiratory infections are most common, severe infections including pneumonia may occur even in generally healthy young adults. ARIs are often caused by respiratory viruses; however, bacteria also contribute to the disease burden and may warrant different treatment than viral ARIs. Bacterial ARI rates waned during the COVID-19 pandemic but appear to be on the rise in recent years. This manuscript presents two years of prospective surveillance data on the epidemiology of bacterial ARIs in the post-COVID-19-pandemic era among otherwise healthy young adults at a United States military academy. A resurgence of respiratory bacterial infections, as well as an increase in pneumonia diagnoses, was observed in 2024-2025. Antibiotic prescriptions tended to rise during periods with lower respiratory testing rates, suggesting more empiric use of potentially unnecessary antibiotics; this highlights the importance of reliable point-of-care testing, particularly in high-ARI risk congregate settings.",
-   "doi": "10.1128/spectrum.01975-26",
-   "pmid": "43136227",
-   "openalex_id": null,
-   "journal": "Microbiology spectrum",
-   "published": "2026-12-04",
+   "title": "Vantictumab, an anti-FZD antibody, Rescues the Osteopetrotic Bone Phenotypes in Heterozygous ADO mice.",
+   "abstract": "Autosomal Dominant Osteopetrosis (ADO) is a rare bone disorder caused by impaired osteoclast-mediated bone resorption, most commonly due to heterozygous mutations in CLCN7. We developed a Clcn7 p.G213R knock-in mouse model that recapitulates the human disease, enabling testing new therapies for ADO. Vantictumab (VAN), an anti-Frizzled monoclonal antibody that inhibits Wnt signaling, has been shown to significantly increase serum CTX levels in clinical trials, suggesting enhanced osteoclast activity. In this study, we evaluated the skeletal effects of a murine chimera of vantictumab, VAN, in 12-week-old female heterozygous ADO mice treated using a wide dose range (0.5-20 mg/kg) for short-term (1 month) and long-term (3 months) durations. Longitudinal DXA, μCT, serum bone turnover markers, and static and dynamic histomorphometry were performed. High-dose VAN (5 and 20 mg/kg) normalized whole-body and femoral aBMD, cortical and trabecular bone mass and structure in ADO mice by 1 month but caused pronounced effects on these measurements with continued treatment, resulting in values below wild-type levels by 3 months. In contrast, low-dose VAN treatment (0.5 mg/kg) restored aBMD, trabecular bone mass and microarchitecture without compromising cortical bone mass and structure, or bone formation parameters. Static histomorphometry revealed no significant changes in osteoblast or osteoclast numbers across treatment groups. High-dose VAN treatment (20 mg/kg) altered bone turnover markers in ADO mice at early time points, significantly increasing TRAPc5b at weeks 2 and 4, and decreasing P1NP levels at week 4. In addition, a trend for increased CTX/TRAPc5b ratio was observed for VAN treatment groups pooled at month 3 in ADO mice, suggesting enhanced osteoclast activity. Collectively, these results demonstrate that VAN treatment rescued the osteopetrotic bone phenotypes in ADO heterozygous mice in a dose- and duration-dependent manner, and these findings support clinical investigation of VAN in patients with ADO.",
+   "doi": "10.1093/jbmr/zjag175",
+   "pmid": "43130971",
+   "openalex_id": "https://openalex.org/W7242381753",
+   "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+   "published": "2026-12-03",
    "cited_by": 0,
    "authors": [
-    "Kat Schmidt",
-    "Stephanie A Richard",
-    "Simon D Pollett",
-    "Jennifer Rothenberg",
-    "Vivian Hogan"
-   ],
-   "countries": [],
-   "terms": [
-    "Bordetella",
-    "Chlamydia pneumoniae",
-    "Mycoplasma",
-    "U.S. military",
-    "acute respiratory infections",
-    "beta-hemolytic streptococcus",
-    "congregate settings",
-    "public health surveillance"
-   ],
-   "sources": [
-    "pubmed"
-   ],
-   "score": 0.7857142857142857,
-   "score_detail": {
-    "recency": 0.971,
-    "keyword": 1.0,
-    "citations": 0.0,
-    "matched_keywords": [
-     "respiratory"
-    ]
-   },
-   "key": "doi:10.1128/spectrum.01975-26",
-   "url": "https://doi.org/10.1128/spectrum.01975-26",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43136227/",
-   "summary": {
-    "title_ja": "2023〜2025年の米海軍兵学校における米海軍要員の細菌性呼吸器感染症の動向：疫学、検査、抗菌薬処方の実態",
-    "summary_ja": "新型コロナ流行後に減少した細菌性急性呼吸器感染症(ARI)が世界的に再増加している中、若年成人の集団生活環境における状況を調べるため、米海軍兵学校で2023年3月〜2025年3月に実施されたARI監視研究の結果を分析した。受診した4,921例の医療機関受診ARIのうち、最初の3,092例ではβ溶血性連鎖球菌のみが検出された。2024年8月〜2025年1月には、肺炎マイコプラズマ、肺炎クラミジア、百日咳菌/副百日咳菌のいずれかが検出された48例(MP+BPPの重複1例を含む)が確認され、少なくとも66日の任務不能日につながった。抗菌薬処方は細菌感染で71.3%、ウイルス感染で8.4%と有意に多かった(P<0.001)が、ウイルスのみの症例も抗菌薬処方の37.2%を占めた。検査件数の増加と抗菌薬処方には負の相関が見られた(ρ=-0.60、P=0.001)。",
-    "key_findings_ja": [
-     "2024〜2025年に兵学校で細菌性の医療機関受診ARIが再増加した",
-     "2024年8月〜2025年1月に肺炎マイコプラズマ、肺炎クラミジア、百日咳菌/副百日咳菌の検出48例があり、少なくとも66日の任務不能日が生じた",
-     "細菌感染では抗菌薬処方率が高かった(71.3%対8.4%)が、ウイルスのみの症例も処方の37.2%を占めた",
-     "検査件数が多い期間ほど抗菌薬処方が減少する負の相関が見られた(ρ=-0.60)"
-    ],
-    "method_ja": "2023年3月〜2025年3月の前向き監視研究で、診療所を受診したARI症状のある学生から呼吸器検体を採取し、ウイルスパネルとβ溶血性連鎖球菌(咽頭スワブ)、MP・CP・BP/BPP(鼻咽頭スワブ)を検査した。対象は米海軍兵学校の若年成人(抄録に記載のない詳細な手法は不明)。",
-    "significance_ja": "健康な若年成人の集団生活環境でも細菌性ARIや肺炎が増加していることを示し、迅速で信頼できる検査が不必要な抗菌薬使用を減らす抗菌薬適正使用に重要であることを示唆する。ただし観察研究であり、因果関係は断定できない。"
-   }
-  },
-  {
-   "title": "Solar UVA and Atmospherically Relevant Ozone Modulate Airborne Influenza Virus Persistence in Respiratory-Relevant Matrices.",
-   "abstract": "Airborne viral persistence shapes respiratory disease transmission; however, the impact of atmospheric stressors on viruses within complex respiratory aerosols remains poorly understood. Here, we reveal the effects of solar ultraviolet-A (UVA) radiation and atmospherically relevant ozone (O3), two ubiquitous yet overlooked factors, on aerosolized influenza A virus (IAV) infectivity across diverse aerosol matrices. We show that both stressors rapidly impair IAV infectivity in simulated low-protein aerosols generated from a 2% fetal bovine serum (FBS) matrix, achieving 90%-99% infectivity loss within 1-2 h of UVA exposure and within 0.5 h of exposure to 100-200 ppb O3. In contrast, protein-rich matrices, including 28.5% FBS, 0.1% and 0.5% mucin-supplemented formulations, and simulated lung fluid, substantially protected IAV in aerosols against these damages. RNase accessibility analysis indicates that inactivation induced by both stressors is primarily associated with compromised virion structural integrity (e.g., the envelope and nucleocapsid) rather than extensive genomic degradation, whereas elevated organic content helps maintain virion integrity. This vulnerability is supported by the higher resistance of nonenveloped adenovirus to these stresses. These findings provide mechanistic insights into matrix-modulated susceptibility of airborne IAV to solar UVA and ambient O3, highlighting the role of matrix-dependent viral decay in assessments of airborne transmission risk.",
-   "doi": "10.1021/acs.est.6c11026",
-   "pmid": "43136219",
-   "openalex_id": null,
-   "journal": "Environmental science & technology",
-   "published": "2026-12-04",
-   "cited_by": 0,
-   "authors": [
-    "Yaohao Hu",
-    "Shuyi Peng",
-    "Juying Lin",
-    "Baichuan Gou",
-    "Guohua Zhang"
-   ],
-   "countries": [],
-   "terms": [
-    "airborne viral persistence",
-    "atmospherically relevant ozone",
-    "influenza A virus",
-    "respiratory-relevant aerosol matrices",
-    "solar UVA"
-   ],
-   "sources": [
-    "pubmed"
-   ],
-   "score": 0.7857142857142857,
-   "score_detail": {
-    "recency": 0.971,
-    "keyword": 1.0,
-    "citations": 0.0,
-    "matched_keywords": [
-     "respiratory"
-    ]
-   },
-   "key": "doi:10.1021/acs.est.6c11026",
-   "url": "https://doi.org/10.1021/acs.est.6c11026",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43136219/",
-   "summary": null
-  },
-  {
-   "title": "Bimodal Seasonal Risk of Allergic Respiratory Disease Caused by Aeroallergens and Particulate Pollution in Urban Nigeria",
-   "abstract": "Background: The deterioration of air quality and increasing allergic respiratory disorders pose public-health challenges in rapidly urbanizing African cities, yet evidence linking environmental exposures to allergic morbidity in Nigeria remains limited. Objectives: This study aimed to assess the combined influence of airborne pollen, fungal spores, fine particulate matter (PM2.5), and meteorological factors on allergic respiratory morbidity in Lagos Mainland. Methods: A two-year ecological time-series study was conducted from March 2023 to February 2025, integrating prospectively collected monthly environmental and hospital data with a cross- sectional questionnaire-derived 12-month recalled seasonal symptom profile. Weekly aerobiological sampling was performed using a rotorod sampler, while real-time PM2.5 concentrations were measured using an AirQo Binos monitor. Meteorological data were obtained from the Nigerian Meteorological Agency. Allergic outcomes were assessed through semi-structured questionnaires administered to residents and hospital records of diagnosed allergic rhinitis and asthma. Results: Aeroallergens exhibited marked seasonal variability, with pollen peaking during the late dry–early wet transition and fungal spores predominating in wetter months. PM2.5 concentrations exceeded 130 μg/m3 during the 2023 dry season and remained above World Health Organization guideline limits throughout the study. Allergic morbidity showed a bimodal pattern, with a pollen–spore-associated peak from May to July and a PM2.5 -dominated peak from October to December. Relative humidity had the strongest association with self-reported symptoms (r = -0.58), while temperature showed a weaker positive association (r = 0.37). Self-reported symptoms consistently exceeded hospital diagnoses but followed similar seasonal trends, suggesting substantial underdiagnosis. Conclusion: Allergic respiratory morbidity in Lagos Mainland follows recurring seasonal patterns shaped by interacting meteorological, biological, and chemical factors. These findings support a Lagos-specific early-warning system integrating aeroallergen surveillance, PM2.5 forecasts, and meteorological alerts to strengthen public-health preparedness and climate- resilient governance.",
-   "doi": "10.32945/atr48217.2026",
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7242535235",
-   "journal": "Annals of tropical research/Annals of tropical research (Visayas State University-Online)",
-   "published": "2026-12-04",
-   "cited_by": 0,
-   "authors": [
-    "Fatimoh Towobola Afolabi",
-    "Rose Anthony Alani",
-    "Oluwatoyin Temitayo Ogundipe",
-    "Okwong John Walter",
-    "Okikiola Gafar Adetayo"
-   ],
-   "countries": [
-    "NG"
-   ],
-   "terms": [
-    "Allergic Rhinitis and Sensitization"
-   ],
-   "sources": [
-    "openalex"
-   ],
-   "score": 0.7857142857142857,
-   "score_detail": {
-    "recency": 0.971,
-    "keyword": 1.0,
-    "citations": 0.0,
-    "matched_keywords": [
-     "respiratory"
-    ]
-   },
-   "key": "doi:10.32945/atr48217.2026",
-   "url": "https://doi.org/10.32945/atr48217.2026",
-   "pubmed_url": null,
-   "summary": {
-    "title_ja": "ナイジェリア都市部における花粉・真菌胞子および微小粒子状物質によるアレルギー性呼吸器疾患の二峰性季節リスク",
-    "summary_ja": "急速に都市化が進むラゴス・メインランドを対象に、空中花粉・真菌胞子、PM2.5、気象要因がアレルギー性呼吸器疾患（アレルギー性鼻炎・喘息）の罹患に与える影響を2023年3月から2025年2月の2年間にわたり検討した生態学的時系列研究である。花粉は乾季末から雨季初めにかけてピークを示し、真菌胞子は雨季に優勢であった。自己申告症状は湿度と負の相関（r = -0.58）、気温と弱い正の相関（r = 0.37）を示し、有病は花粉・胞子が関与する5〜7月と、PM2.5が主因となる10〜12月の二峰性パターンを示した。自己申告症状は病院診断を常に上回り、過小診断の存在が示唆された。",
-    "key_findings_ja": [
-     "アレルギー性呼吸器疾患の罹患は、5〜7月（花粉・胞子関連）と10〜12月（PM2.5関連）の二峰性パターンを示した",
-     "2023年の乾季にPM2.5濃度は130 μg/m3を超え、研究期間を通じてWHOガイドライン値を上回った",
-     "自己申告症状は相対湿度と最も強く関連し（r = -0.58）、気温とは弱い正の関連があった（r = 0.37）",
-     "自己申告症状は病院診断を常に上回り、季節傾向は類似していたことから、過小診断が示唆された"
-    ],
-    "method_ja": "ラゴス・メインランドで、週次のロトロッド式空中生物サンプリング、AirQo Binosによるリアルタイム PM2.5 測定、ナイジェリア気象庁の気象データ、住民への半構造化質問票（過去12か月の季節症状）、病院でのアレルギー性鼻炎・喘息の診断記録を組み合わせた。アブストラクトに基づく要約であり、詳細な統計手法は確認できていない。",
-    "significance_ja": "大気汚染や花粉・胞子など環境要因の季節変動が、ナイジェリアでのアレルギー性呼吸器疾患の発生と関連することを示し、花粉・胞子監視、PM2.5予測、気象警報を統合したラゴス独自の早期警戒システムの必要性を支持する。過小診断の示唆は、公衆衛生対策の基礎資料として重要である。"
-   }
-  },
-  {
-   "title": "Factors associated with respiratory syncytial virus vaccination during pregnancy in the first three seasons of vaccine availability",
-   "abstract": "Introduction: Respiratory syncytial virus (RSV) is a leading cause of infant hospitalization in the United States. Administration of the non-adjuvanted bivalent RSV vaccine to pregnant individuals reduces an infant's risk of hospitalization, and, since its introduction in 2023, has been associated with a significant decrease in RSV-related infant hospitalizations nationally. The objective of this study was to evaluate factors associated with documented receipt of the non-adjuvanted bivalent RSV vaccine among pregnant individuals during the first three seasons of vaccine approval for pregnancy. Methods: A retrospective cohort study of pregnant individuals within our New York City healthcare system was conducted, examining those with at least one prenatal visit at 32w0d to 36w6d gestation during the vaccination seasons (September-January of 2023-2024, 2024-2025, and 2025-2026). Individuals with documented evidence of RSV vaccination in pregnancy were compared to those without. Patient-level factors such as sociodemographic characteristics, social vulnerability, pregnancy-related conditions, and chronic medical conditions were examined. Bivariate and multivariable logistic regression models were performed. Results: Of 12,069 eligible pregnant individuals over three seasons, 7576 (62.7%) had documented evidence of RSV vaccination. Frequency of vaccination increased each season, and over 80% of eligible neonates in the third season received immunization against RSV. There were few differences in the demographics of our cohort across the seasons. The factors with the strongest associations with RSV vaccination were advanced maternal age, nulliparity, married status, private insurance, multiple gestation, and receipt of another vaccine in pregnancy. Individuals who had public insurance (adjusted odds ratio [aOR], 0.52; 95% confidence interval [CI], 0.45, 0.60), were non-Hispanic Black (aOR, 0.75; 95% CI, 0.60, 0.93), of Hispanic ethnicity (aOR, 0.82; 95% CI, 0.70, 0.97), had high social vulnerability (aOR, 0.77; 95% CI, 0.66, 0.90), or had fewer than ten prenatal visits (aOR, 0.53; 95% CI, 0.48,0.59) were among the least likely to have been vaccinated. Conclusion: Across the first three seasons of recommended maternal RSV vaccination in the continental United States, immunization rates increased; however, despite institutional efforts to increase vaccine accessibility, racial and socioeconomic disparities were significantly associated with the likelihood of prenatal vaccination.",
-   "doi": "10.1002/pmf2.70511",
-   "pmid": "43115250",
-   "openalex_id": "https://openalex.org/W7241604397",
-   "journal": "Pregnancy",
-   "published": "2026-11-29",
-   "cited_by": 1,
-   "authors": [
-    "Anna P. Staniczenko",
-    "Heather S. Lipkind",
-    "Laura E. Riley",
-    "Charlene Thomas",
-    "Sajjad Abedian"
+    "Imranul Alam",
+    "Victoria Smith",
+    "Rita L Gerard-O'Riley",
+    "Dena Acton",
+    "Kurstin Thompson"
    ],
    "countries": [
     "US"
    ],
    "terms": [
-    "respiratory syncytial virus",
-    "RSV vaccination",
-    "vaccine uptake",
-    "social determinants of health",
-    "social vulnerability",
-    "racial and ethnic disparities",
-    "prenatal care",
-    "maternal age",
-    "nulliparity",
-    "multiple pregnancy",
-    "vaccine hesitancy",
-    "New York City",
-    "Respiratory viral infections research"
+    "Bone Metabolism and Diseases"
    ],
    "sources": [
-    "openalex"
+    "openalex",
+    "pubmed"
    ],
-   "score": 0.7744917134185104,
+   "score": 0.6214285714285714,
    "score_detail": {
-    "recency": 0.829,
-    "keyword": 1.0,
-    "citations": 0.301,
+    "recency": 0.943,
+    "keyword": 0.5,
+    "citations": 0.0,
     "matched_keywords": [
-     "respiratory"
+     "mice"
     ]
    },
-   "key": "doi:10.1002/pmf2.70511",
-   "url": "https://doi.org/10.1002/pmf2.70511",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43115250/",
+   "key": "doi:10.1093/jbmr/zjag175",
+   "url": "https://doi.org/10.1093/jbmr/zjag175",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43130971/",
    "summary": {
-    "title_ja": "妊娠中のRSVワクチン接種に関連する要因：ワクチン提供開始後最初の3シーズン",
-    "summary_ja": "ニューヨーク市の医療システムにおける後ろ向きコホート研究で、妊娠中の非アジュバント二価RSVワクチン接種の有無に関連する要因を、2023〜2026年の3シーズン（9月〜1月）を対象に検討した。対象は妊娠32週0日〜36週6日に少なくとも1回の妊婦健診を受けた12,069名で、そのうち7,576名（62.7%）に接種の記録があった。接種率は毎シーズン上昇し、第3シーズンでは対象新生児の80%超が接種を受けた。接種と関連が強かった要因は、高齢の母体年齢、初産でないこと、既婚、民間保険、多胎妊娠、妊娠中の他ワクチン接種などであった。",
+    "title_ja": "ヘテロ接合型ADOマウスの骨石化表現型をレスキューする抗FZD抗体ヴァンティクツマブ",
+    "summary_ja": "常染色体優性骨石化症(ADO)は、CLCN7のヘテロ接合変異による破骨細胞性骨吸収障害を特徴とする希少骨疾患である。本研究では、ヒト疾患を再現するClcn7 p.G213R ノックインマウスを用い、Wntシグナルを阻害する抗Frizzled抗体ヴァンティクツマブ(VAN)のマウス版キメラ抗体を、12週齢の雌マウスに0.5〜20 mg/kgの広範な用量で1か月(短期)および3か月(長期)投与して骨への影響を評価した。高用量(5および20 mg/kg)は1か月時点で全身および大腿骨の面積骨密度、皮質骨・海綿骨の量と構造を野生型レベルに正常化したが、3か月継続すると野生型未満まで変化した。低用量(0.5 mg/kg)は皮質骨や骨形成指標を損なわずに、海綿骨量と微細構造を回復させた。高用量では早期にTRAPc5bの上昇とP1NPの低下がみられ、3か月時点ではCTX/TRAPc5b比の上昇傾向が認められた。",
     "key_findings_ja": [
-     "対象12,069名中7,576名（62.7%）に妊娠中のRSVワクチン接種記録があった",
-     "接種率はシーズンごとに増加し、第3シーズンでは対象新生児の80%超が接種を受けた",
-     "公的保険（aOR 0.52）、非ヒスパニック系黒人（aOR 0.75）、ヒスパニック（aOR 0.82）、高い社会的脆弱性（aOR 0.77）、妊婦健診10回未満（aOR 0.53）は接種が少ない傾向だった",
-     "施設的な取り組みがあったにもかかわらず、人種・社会経済的格差が接種の有無と有意に関連していた"
+     "高用量VAN(5および20 mg/kg)は1か月でADOマウスの全身・大腿骨aBMDと骨量・構造を正常化した",
+     "高用量を継続すると3か月時点で値が野生型を下回った",
+     "低用量VAN(0.5 mg/kg)は皮質骨や骨形成を損なわず海綿骨を回復させた",
+     "静的組織形態計測では骨芽細胞・破骨細胞数に有意な変化はなかった",
+     "高用量VAN(20 mg/kg)では早期にTRAPc5bが上昇し、P1NPが4週で低下した"
     ],
-    "method_ja": "ニューヨーク市の医療システム内で、妊娠32週0日〜36週6日に妊婦健診を受けた妊婦を対象とした後ろ向きコホート研究。接種記録の有無で比較し、人口統計、社会的脆弱性、妊娠関連疾患、慢性疾患などを二変量および多変量ロジスティック回帰で解析した。",
-    "significance_ja": "妊娠中のRSVワクチン接種率は上昇しているものの、保険種別や人種・民族、社会的脆弱性による格差が残っていることを示し、乳児RSV入院予防のための接種普及策で対象集団を絞った支援が必要であることを示唆する。"
+    "method_ja": "ヘテロ接合型Clcn7 p.G213R ノックインマウスの12週齢雌に、VANの0.5〜20 mg/kgを1か月および3か月投与した。DXA、μCT、血清骨代謝マーカー、静的・動的組織形態計測で評価した。",
+    "significance_ja": "VANは用量・投与期間に依存してADOの骨表現型を改善し、臨床試験での骨吸収マーカー上昇と整合する結果であった。本結果はADO患者へのVANの臨床応用研究を支持するものである。"
+   }
+  },
+  {
+   "title": "Transcriptional retention induced by distinct intermittent fasting regimens in visceral adipose tissue and hypothalamic nuclei of mice.",
+   "abstract": "BACKGROUND: Intermittent fasting (IF) remodels whole‑body metabolism. Whether distinct IF regimens trigger metabolic memory manifested as persistent transcriptional changes in adipose‑derived stem cells (ADSCs) and hypothalamic arcuate‑paraventricular nucleus (ARC‑PVN) remains unclear.\nMETHODS: Male C57BL/6J mice underwent long‑term 12 h time‑restricted feeding (IF12) or alternate‑day fasting (IF24), followed by a 4‑week ad libitum (AL) refeeding phase to evaluate phenotype persistence or reversal. We assessed systemic metabolism and performed RNA‑seq on subcutaneous and visceral ADSCs, as well as hypothalamic ARC and PVN.\nRESULTS: Long‑term IF12 lowered serum lipids independent of weight loss; long‑term IF24 induced weight loss and lower blood glucose with limited lipid‑regulating effects. Most metabolic phenotypes reverted to baseline after AL refeeding, except for sustained weight loss in IF24 mice. Hepatic glucose‑ and lipid‑associated gene expression alterations were reversible. Visceral ADSCs from IF12+AL mice exhibited transcriptional retention of matrix‑remodeling and cell‑fate‑related pathways, whereas IF24‑provoked transcriptomic changes were largely reversible. Persistent transcriptional signatures were also identified in ARC and PVN exclusively under IF12, with PVN displaying more extensive transcriptomic alterations than ARC.\nCONCLUSIONS: Our findings demonstrate regimen‑specific, tissue‑level transcriptional retention in visceral ADSCs and hypothalamic nuclei after IF cessation in male mice. Long‑term IF12, rather than IF24, produces persistent transcriptional signatures post‑refeeding. This work supports further functional studies to dissect the metabolic consequences of these retained signatures, and offers clues for developing tailored IF strategies for healthy individuals.",
+   "doi": "10.1016/j.jnutbio.2026.110563",
+   "pmid": "43132142",
+   "openalex_id": "https://openalex.org/W7242411622",
+   "journal": "The Journal of nutritional biochemistry",
+   "published": "2026-12-03",
+   "cited_by": 0,
+   "authors": [
+    "Yannan Zhang",
+    "Yi Xiao",
+    "Longxiang Sheng",
+    "Zheng Li",
+    "Changhao Xu"
+   ],
+   "countries": [],
+   "terms": [
+    "adipose-derived stem cells",
+    "arcuate nucleus",
+    "intermittent fasting",
+    "paraventricular nucleus",
+    "transcriptional retention"
+   ],
+   "sources": [
+    "pubmed"
+   ],
+   "score": 0.6214285714285714,
+   "score_detail": {
+    "recency": 0.943,
+    "keyword": 0.5,
+    "citations": 0.0,
+    "matched_keywords": [
+     "mice"
+    ]
+   },
+   "key": "doi:10.1016/j.jnutbio.2026.110563",
+   "url": "https://doi.org/10.1016/j.jnutbio.2026.110563",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43132142/",
+   "summary": {
+    "title_ja": "異なる間欠的断食法がマウスの内臓脂肪組織および視床下部核に誘導する転写的残存",
+    "summary_ja": "本研究は、12時間時間制限給餌(IF12)と隔日断食(IF24)という異なる間欠的断食(IF)が、脂肪由来幹細胞(ADSC)および視床下部の弓状核-室傍核(ARC-PVN)に持続的な転写変化(代謝記憶)を残すかを雄マウスで検討したものです。長期IF後に4週間の自由摂食(AL)へ戻し、表現型の持続と回復を評価し、皮下・内臓ADSCと視床下部ARC・PVNについてRNA-seqを実施しました。結論として、IF中止後に組織・レジメン特異的な転写的残存が内臓ADSCと視床下部核で認められ、特にIF12で持続的な転写シグネチャーが生じると報告しています。",
+    "key_findings_ja": [
+     "長期IF12は体重減少を伴わずに血清脂質を低下させた",
+     "長期IF24は体重減少と血糖低下を誘導したが、脂質への効果は限定的だった",
+     "AL再摂食後、IF24マウスの持続的体重減少を除き、多くの代謝表現型はベースラインに戻った",
+     "IF12+ALの内臓ADSCでは基質リモデリングや細胞運命関連経路の転写的残存が見られた一方、IF24による変化の多くは可逆的だった",
+     "持続的な転写シグネチャーはIF12に限ってARCとPVNで認められ、PVNの方がARCより広範な転写変化を示した"
+    ],
+    "method_ja": "雄のC57BL/6Jマウスに長期IF12またはIF24を負荷し、その後4週間ALで再摂食させた。全身代謝を評価し、皮下・内臓ADSCおよび視床下部ARC・PVNについてRNA-seqを行った。",
+    "significance_ja": "断食法の中止後にも組織レベルで転写変化が残ることを示し、代謝記憶の概念を支持する。今後、残存シグネチャーの機能的意義を検証し、健康な人に向けた個別化した断続的断食戦略の設計に示唆を与える可能性がある。"
+   }
+  },
+  {
+   "title": "Rapid development of high-penetrance gastric intestinal metaplasia in H. pylori-infected Myd88-deficient mice: A novel precancerous animal model.",
+   "abstract": "BACKGROUND: Reliable Helicobacter pylori-driven Gastric intestinal metaplasia (GIM) animal models are lacking; existing models exhibit long latency and low penetrance. We aimed to generate a mouse model of H. pylori-driven GIM with short latency and high penetrance.\nMETHODS: Wild-type (WT) and Myd88 knockout (Myd88-/-) mice were infected with the H. pylori SS1 strain. GIM development was assessed at 4, 10, and 16 weeks post-infection using histopathology, GIM scoring, qPCR, and multiplex immunofluorescence.\nRESULTS: At 4 weeks, Myd88-/- mice exhibited a \"high colonization, low inflammation\" phenotype, with higher bacterial loads (p < 0.05) and reduced IL-1β/IL-6 expression (p < 0.05) compared with WT mice. At 16 weeks, Myd88-/-+H. pylori mice showed significantly higher GIM scores (3.50 ± 2.07 vs. 1.00 ± 1.55, p < 0.05). The GIM modeling rate in Myd88-/- mice reached 83.33% at 16 weeks (vs. 33.33% in WT), with 60% of GIM-positive mice exhibiting diffuse lesions. CDX2 was markedly upregulated in Myd88-/-+H. pylori mice, and IL-11 expression correlated positively with CDX2 (r = 0.69, p < 0.05). Foxp3+ regulatory T cell density in Myd88-/-+H. pylori mice was 4.8-fold higher than in WT+H. pylori mice (1528 ± 693.6 vs. 317.4 ± 135.6 cells/mm2, p < 0.05) and correlated positively with GIM scores (r = 0.705, p < 0.05).\nCONCLUSIONS: We established an H. pylori-driven GIM mouse model on an Myd88-deficient background with rapid onset (16 weeks), high penetrance (83.33%), and diffuse involvement (60%), recapitulating key molecular and immune features of human GIM.",
+   "doi": "10.1002/ame2.70316",
+   "pmid": "43131144",
+   "openalex_id": "https://openalex.org/W7242419989",
+   "journal": "Animal models and experimental medicine",
+   "published": "2026-12-03",
+   "cited_by": 0,
+   "authors": [
+    "Qingqing Zhang",
+    "Tai Zhang",
+    "Di Wu",
+    "Zheng Wang",
+    "Fengyun Guo"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "terms": [
+    "Helicobacter pylori",
+    "IL‐11",
+    "Myd88",
+    "animal model",
+    "gastric intestinal metaplasia",
+    "gastric precancerous lesion"
+   ],
+   "sources": [
+    "pubmed"
+   ],
+   "score": 0.6214285714285714,
+   "score_detail": {
+    "recency": 0.943,
+    "keyword": 0.5,
+    "citations": 0.0,
+    "matched_keywords": [
+     "mice"
+    ]
+   },
+   "key": "doi:10.1002/ame2.70316",
+   "url": "https://doi.org/10.1002/ame2.70316",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131144/",
+   "summary": {
+    "title_ja": "H. pylori感染Myd88欠損マウスにおける高浸透率の胃腸上皮化生の急速な発生：新規前がん動物モデル",
+    "summary_ja": "H. pylori由来の胃腸上皮化生(GIM)を再現できる信頼性の高い動物モデルが不足しており、既存モデルは潜伏期間が長く浸透率が低い問題があった。本研究では、野生型(WT)とMyd88欠損(Myd88-/-)マウスにH. pylori SS1株を感染させ、4・10・16週時点でGIMの発生を組織病理、GIMスコア、qPCR、多重免疫蛍光で評価した。Myd88-/-マウスでは短期間で高い定着と低い炎症を示し、16週時点でGIMスコアとGIM陽性率が高く、CDX2上昇やIL-11とCDX2の相関、Foxp3+制御性T細胞の増加も認められた。",
+    "key_findings_ja": [
+     "4週時点でMyd88-/-マウスは菌定着が高く(p<0.05)、IL-1β・IL-6発現が低かった(p<0.05)。",
+     "16週時点でMyd88-/-+H. pylori群のGIMスコアはWT+H. pylori群より高かった(3.50±2.07 vs 1.00±1.55, p<0.05)。",
+     "Myd88-/-マウスのGIM造模率は16週で83.33%(WTは33.33%)、GIM陽性例の60%がびまん性病変を示した。",
+     "IL-11とCDX2の発現は正の相関を示し(r=0.69)、Foxp3+制御性T細胞密度はMyd88-/-+H. pylori群でWT+H. pylori群の約4.8倍で、GIMスコアと正の相関を示した(r=0.705)。"
+    ],
+    "method_ja": "野生型とMyd88欠損マウスにH. pylori SS1株を感染させ、4、10、16週後に組織病理学的評価、GIMスコアリング、qPCR、多重免疫蛍光染色によりGIM発生を解析した。",
+    "significance_ja": "Myd88欠損を背景とするH. pylori誘発GIMモデルは、短い潜伏期間と高い浸透率を示し、ヒトGIMの分子・免疫学的特徴を再現する可能性があり、胃がん前駆病変の機序研究や予防・治療法の評価に有用と考えられる。"
    }
   }
  ],
- "trend": null,
- "trend_error": "model returned no parsed output (stop_reason=refusal)",
+ "trend": {
+  "overview_ja": "今月のヒットはPubMed 5253件・OpenAlex 16500件で、6PPDQ関連の全件に対する検索キーワード一致は少数（PubMed 23件、OpenAlex 34件）にとどまる。全体ではマウス研究（mice）が大半を占め、6PPDQに直接言及する研究は限られている。国別ではCN、掲載誌では Scientific Reports、キーワードでは oxidative stress が多く、酸化ストレスや炎症を介した毒性評価の文脈が目立つ。",
+  "trends": [
+   {
+    "title": "6PPDQのマウス毒性評価の出現",
+    "description": "全件（full）でのキーワード一致は6PPDQがPubMed 23件、OpenAlex 34件と少数だが、論文タイトルには6PPDQを直接扱う研究（経口曝露による卵母細胞・生殖能、臓器横断毒性のネットワーク毒性学、腸管のアミノ酸・プリン代謝撹乱など）が含まれる。"
+   },
+   {
+    "title": "酸化ストレス・炎症を軸とした機序研究",
+    "description": "full全体ではoxidative stress（1301件）、neuroinflammation（562件）、inflammation（498件）、reactive oxygen species（482件）が上位で、6PPDQ研究でも酸化ストレス・炎症経路が主要な評価軸となっている可能性がある。ただし6PPDQ特異的な件数は示されていない。"
+   },
+   {
+    "title": "腸内細菌叢との関連",
+    "description": "full全体ではgut microbiota（844件）が高頻度で、タイトル中にも腸管代謝やマイクロbiomeを扱う研究がみられる。6PPDQと腸内環境の関係を調べる流れがうかがえるが、6PPDQ限定の集計ではない。"
+   }
+  ],
+  "emerging_topics": [
+   "6PPDQの臓器横断・ネットワーク毒性学的評価",
+   "6PPDQ曝露による腸管代謝（アミノ酸・プリン代謝）撹乱",
+   "6PPDQ経口曝露と卵母細胞品質・生殖能への影響",
+   "マイクロプラスチック（ポリスチレンナノプラスチック）との複合曝露影響"
+  ],
+  "change_from_last_month_ja": "前月の集計はないため比較はできない。今月を基準値として記録する。",
+  "caveats_ja": "集計のmice件数は対象語が広く、6PPDQ研究の多くがマウス実験であることを示すにすぎない可能性がある。top_termsやtop_countries等はサンプル（関連度上位約867件）に基づくため、6PPDQ特化の傾向とは限らない。タイトル一覧には「Abstract Supplement」など6PPDQと無関係な論文が多数含まれ、検索ノイズが大きい。6PPDQ固有の件数はfullのkeyword_countsに限られる。"
+ },
  "usage": {
-  "input_tokens": 38865,
-  "output_tokens": 7665
+  "input_tokens": 35126,
+  "output_tokens": 8859
  }
 }
