@@ -156,15 +156,25 @@ struct StatsView: View {
                 LabeledContent("OpenAlex ヒット", value: "\(report.stats.sourceHits["openalex"] ?? 0)")
                 LabeledContent("分析対象（重複除去後）", value: "\(report.stats.analyzed)")
             }
-            Section("キーワード別の件数") {
+            if let full = report.stats.full {
+                Section("キーワード別の件数（ヒット全件）") {
+                    ForEach(report.keywords, id: \.self) { k in
+                        LabeledContent(k, value: "PubMed \(full.keywordCountsPubmed?[k] ?? 0) / OpenAlex \(full.keywordCountsOpenalex?[k] ?? 0)")
+                    }
+                }
+                rows("著者の所属国（ヒット全件）", (full.topCountries ?? []).prefix(10))
+                rows("掲載誌（ヒット全件）", (full.topJournals ?? []).prefix(10))
+                rows("キーワード（ヒット全件）", (full.topKeywords ?? []).prefix(15))
+            }
+            Section("キーワード別の件数（関連度上位サンプル）") {
                 Chart(keywordRows) {
                     BarMark(x: .value("件数", $0.count), y: .value("キーワード", $0.name))
                 }
                 .frame(height: CGFloat(max(keywordRows.count, 1)) * 32)
             }
-            rows("よく出る用語", report.stats.topTerms.prefix(20))
-            rows("掲載誌", report.stats.topJournals.prefix(10))
-            rows("著者の所属国", report.stats.topCountries.prefix(10))
+            rows("よく出る用語（サンプル）", report.stats.topTerms.prefix(20))
+            rows("掲載誌（サンプル）", report.stats.topJournals.prefix(10))
+            rows("著者の所属国（サンプル）", report.stats.topCountries.prefix(10))
         }
     }
 

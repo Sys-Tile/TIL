@@ -143,15 +143,16 @@ def fetch_pubmed(keywords: list[str], start: date, end: date, limit: int) -> tup
         "mindate": start.strftime("%Y/%m/%d"),
         "maxdate": end.strftime("%Y/%m/%d"),
         "retmax": limit,
-        "sort": "pub_date",
+        # 新着順だと直近数日に偏るため、期間全体から関連度順に取ります（新しさはスコアで評価）
+        "sort": "relevance",
         "retmode": "json",
     }))
     ids = search.get("esearchresult", {}).get("idlist", [])
     total = int(search.get("esearchresult", {}).get("count", 0))
     print(f"PubMed: {total} hits, fetching {len(ids)}", file=sys.stderr)
     papers: list[Paper] = []
-    for i in range(0, len(ids), 100):
-        xml = http_get(f"{EUTILS}/efetch.fcgi", {**common, "id": ",".join(ids[i:i + 100]), "retmode": "xml"},
+    for i in range(0, len(ids), 150):
+        xml = http_get(f"{EUTILS}/efetch.fcgi", {**common, "id": ",".join(ids[i:i + 150]), "retmode": "xml"},
                        accept="application/xml")
         papers.extend(parse_pubmed_xml(xml))
         time.sleep(0.4)
@@ -296,9 +297,12 @@ def parse_openalex_work(w: dict) -> Paper | None:
     )
 
 
-def fetch_openalex(keywords: list[str], start: date, end: date, limit: int) -> tuple[list[Paper], int]:
-    search = " OR ".join(f'"{k}"' for k in keywords)
-    filt = ",".join([
+def openalex_search(keywords: list[str]) -> str:
+    return " OR ".join(f'"{k}"' for k in keywords)
+
+
+def openalex_filter(start: date, end: date) -> str:
+    return ",".join([
         f"from_publication_date:{start.isoformat()}",
         f"to_publication_date:{end.isoformat()}",
         "type:article",
@@ -306,18 +310,73 @@ def fetch_openalex(keywords: list[str], start: date, end: date, limit: int) -> t
         "is_retracted:false",
         "is_paratext:false",
     ])
-    data = json.loads(http_get(OPENALEX, _oa_params({
-        "search": search,
-        "filter": filt,
-        "sort": "publication_date:desc",
-        "per_page": min(limit, 200),
-        "select": OA_SELECT,
-    })))
-    total = (data.get("meta") or {}).get("count", 0)
-    results = data.get("results") or []
-    print(f"OpenAlex: {total} hits, fetched {len(results)}", file=sys.stderr)
-    papers = [p for p in (parse_openalex_work(w) for w in results) if p]
-    return papers, int(total)
+
+
+def fetch_openalex(keywords: list[str], start: date, end: date, limit: int) -> tuple[list[Paper], int]:
+    """期間全体から関連度順に取得します（per_page は最大100、page×per_page は1万件まで）。"""
+    papers: list[Paper] = []
+    total = 0
+    pages = max(1, math.ceil(limit / 100))
+    for page in range(1, pages + 1):
+        try:
+            data = json.loads(http_get(OPENALEX, _oa_params({
+                "search": openalex_search(keywords),
+                "filter": openalex_filter(start, end),
+                "sort": "relevance_score:desc",
+                "per_page": 100,
+                "page": page,
+                "select": OA_SELECT,
+            })))
+        except RuntimeError as e:
+            if page == 1:
+                raise
+            print(f"OpenAlex page {page} skipped: {e}", file=sys.stderr)
+            break
+        total = int((data.get("meta") or {}).get("count", 0))
+        results = data.get("results") or []
+        papers.extend(p for p in (parse_openalex_work(w) for w in results) if p)
+        if len(results) < 100:
+            break
+        time.sleep(0.2)
+    print(f"OpenAlex: {total} hits, kept {len(papers)}", file=sys.stderr)
+    return papers, total
+
+
+def full_counts(keywords: list[str], start: date, end: date) -> dict:
+    """取得した数百件ではなく、ヒット全件についての集計を API の件数・集計機能で取ります。
+    どれかが失敗しても、ほかの集計は続けます。"""
+    out: dict = {"keyword_counts_pubmed": {}, "keyword_counts_openalex": {}}
+    common = {"db": "pubmed", "retmode": "json", "retmax": 0, "datetype": "edat",
+              "mindate": start.strftime("%Y/%m/%d"), "maxdate": end.strftime("%Y/%m/%d")}
+    if os.environ.get("NCBI_API_KEY"):
+        common["api_key"] = os.environ["NCBI_API_KEY"]
+    for k in keywords:
+        try:
+            r = json.loads(http_get(f"{EUTILS}/esearch.fcgi", {**common, "term": pubmed_query([k])}))
+            out["keyword_counts_pubmed"][k] = int(r["esearchresult"]["count"])
+        except (RuntimeError, KeyError, ValueError) as e:
+            print(f"PubMed count skipped for {k}: {e}", file=sys.stderr)
+        try:
+            r = json.loads(http_get(OPENALEX, _oa_params({
+                "search": openalex_search([k]), "filter": openalex_filter(start, end), "per_page": 1,
+                "select": "id"})))
+            out["keyword_counts_openalex"][k] = int(r["meta"]["count"])
+        except (RuntimeError, KeyError, ValueError) as e:
+            print(f"OpenAlex count skipped for {k}: {e}", file=sys.stderr)
+        time.sleep(0.4)
+    for name, field in (("countries", "authorships.countries"),
+                        ("journals", "primary_location.source.id"),
+                        ("keywords", "keywords.id")):
+        try:
+            r = json.loads(http_get(OPENALEX, _oa_params({
+                "search": openalex_search(keywords), "filter": openalex_filter(start, end),
+                "group_by": field})))
+            groups = r.get("group_by") or []
+            out[f"top_{name}"] = [[g.get("key_display_name") or g.get("key"), int(g.get("count", 0))]
+                                  for g in groups if g.get("key_display_name") or g.get("key")][:30]
+        except (RuntimeError, ValueError) as e:
+            print(f"OpenAlex group_by {field} skipped: {e}", file=sys.stderr)
+    return out
 
 
 def fetch_openalex_citations(dois: list[str]) -> dict[str, tuple[int, dict]]:
@@ -406,8 +465,29 @@ def score_papers(papers: list[Paper], keywords: list[str], weights: dict, today:
                           "citations": round(cite, 3), "matched_keywords": hits}
 
 
-def select_top(papers: list[Paper], n: int, seen: set[str]) -> list[Paper]:
-    fresh = [p for p in papers if p.key not in seen and p.title]
+PROTOCOL_RE = re.compile(r"\b(study protocol|protocol for|trial protocol|a protocol|rationale and design)\b", re.I)
+
+
+def is_on_topic(p: Paper, keywords: list[str]) -> bool:
+    """キーワードがアブストラクトに一度出るだけの論文（他分野の論文など）を除きます。
+    タイトルか MeSH・著者キーワードに含まれる、またはアブストラクトに2回以上出ることを条件にします。"""
+    title = p.title.lower()
+    terms = " | ".join(p.terms).lower()
+    abstract = p.abstract.lower()
+    for k in keywords:
+        kl = k.lower()
+        if kl in title or kl in terms or abstract.count(kl) >= 2:
+            return True
+    return False
+
+
+def is_protocol(p: Paper) -> bool:
+    return bool(PROTOCOL_RE.search(p.title)) or "study protocol" in p.abstract.lower()[:300]
+
+
+def select_top(papers: list[Paper], n: int, seen: set[str], keywords: list[str]) -> list[Paper]:
+    fresh = [p for p in papers
+             if p.key not in seen and p.title and is_on_topic(p, keywords) and not is_protocol(p)]
     # 要約できるよう、アブストラクトのある論文を優先します（足りなければ無しも採用）
     with_abs = sorted([p for p in fresh if len(p.abstract) > 200], key=lambda p: p.score, reverse=True)
     without = sorted([p for p in fresh if len(p.abstract) <= 200], key=lambda p: p.score, reverse=True)
@@ -475,6 +555,8 @@ TREND_SYSTEM = (
     "あなたは大気汚染分野の研究動向を分析するアナリストです。"
     "与えられた集計データと論文タイトル一覧から、今月の研究トレンドを日本語でまとめます。"
     "集計に表れていない主張は避け、件数などの根拠を示しながら書いてください。"
+    "集計の full はヒット全件に対する件数（国・掲載誌・キーワード別）で、それ以外は関連度上位の数百件のサンプルです。"
+    "全体の傾向は full を優先して述べてください。"
 )
 
 
@@ -560,6 +642,16 @@ def render_markdown(report: dict) -> str:
             lines += ["**新しく目立ち始めたテーマ:** " + "、".join(t["emerging_topics"]), ""]
         lines += ["**前月との比較:** " + t["change_from_last_month_ja"], "",
                   "**注意点:** " + t["caveats_ja"], ""]
+    full = report["stats"].get("full") or {}
+    if full.get("keyword_counts_pubmed") or full.get("keyword_counts_openalex"):
+        lines += ["## ヒット全件の集計", "", "| キーワード | PubMed | OpenAlex |", "|---|---|---|"]
+        for k in report["keywords"]:
+            lines.append(f"| {k} | {full.get('keyword_counts_pubmed', {}).get(k, '-')} | "
+                         f"{full.get('keyword_counts_openalex', {}).get(k, '-')} |")
+        lines.append("")
+        for label, key in (("国", "top_countries"), ("掲載誌", "top_journals"), ("キーワード", "top_keywords")):
+            if full.get(key):
+                lines += [f"**{label}（上位）:** " + "、".join(f"{n} {c}" for n, c in full[key][:10]), ""]
     lines += ["## 注目論文", ""]
     for i, p in enumerate(report["papers"], 1):
         s = p.get("summary") or {}
@@ -609,9 +701,13 @@ def run(args) -> int:
 
     score_papers(papers, keywords, cfg.get("weights", {}), today, lookback)
     seen = set(load_json(SEEN_PATH, []))
-    top = select_top(papers, top_n, seen)
-    stats = compute_stats(papers, keywords, {"pubmed": pubmed_total, "openalex": openalex_total,
+    top = select_top(papers, top_n, seen, keywords)
+    on_topic = [p for p in papers if is_on_topic(p, keywords)]
+    print(f"on-topic: {len(on_topic)} / {len(papers)}", file=sys.stderr)
+    stats = compute_stats(on_topic, keywords, {"pubmed": pubmed_total, "openalex": openalex_total,
                                              "pubmed_fetched": len(pubmed), "openalex_fetched": len(openalex)})
+
+    stats["full"] = full_counts(keywords, start, today)
 
     index = load_json(INDEX_PATH, {"reports": []})
     prev = next((r for r in index["reports"] if r["id"] < report_id), None)
