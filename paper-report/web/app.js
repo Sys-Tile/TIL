@@ -86,6 +86,59 @@
     return data;
   }
 
+  // 画面下に一時的に出す通知（どこまでスクロールしていても見えるように）
+  let toastTimer;
+  function toast(text, isErr) {
+    const el = document.getElementById("toast");
+    el.textContent = text;
+    el.className = isErr ? "error" : "";
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, isErr ? 6000 : 3500);
+  }
+
+  // 名前とパスワードを尋ねるダイアログ。キャンセルなら null
+  function askCredentials(title, desc) {
+    const dlg = document.getElementById("auth-dialog");
+    document.getElementById("auth-title").textContent = title;
+    document.getElementById("auth-desc").textContent = desc;
+    document.getElementById("auth-name").value = settings.name;
+    document.getElementById("auth-pw").value = "";
+    return new Promise((resolve) => {
+      dlg.addEventListener("close", function onClose() {
+        dlg.removeEventListener("close", onClose);
+        const name = document.getElementById("auth-name").value.trim();
+        const password = document.getElementById("auth-pw").value;
+        document.getElementById("auth-pw").value = "";
+        if (dlg.returnValue !== "ok" || !name || !password) return resolve(null);
+        settings.save({ name });
+        resolve({ name, password });
+      });
+      dlg.showModal();
+      (settings.name ? document.getElementById("auth-pw") : document.getElementById("auth-name")).focus();
+    });
+  }
+
+  // レポートの取り直し（GitHub Actions の手動実行）
+  async function rerunReport(button) {
+    const cred = await askCredentials("レポートを取り直す",
+      "今月のレポートを最新の設定で作り直します。登録された人だけが実行できます。");
+    if (!cred) return;
+    const label = button?.textContent;
+    if (button) { button.disabled = true; button.textContent = "依頼中…"; }
+    try {
+      await callWorker("run", cred);
+      toast("レポートの取り直しを開始しました。5分ほどで反映されます");
+    } catch (e) {
+      toast(e.message, true);
+    } finally {
+      if (button) { button.disabled = false; button.textContent = label; }
+    }
+  }
+  const rerunButtonHTML = '<button class="btn secondary rerun" data-rerun>レポートを取り直す</button>';
+  const bindRerun = () => $app.querySelectorAll("[data-rerun]").forEach((b) =>
+    b.addEventListener("click", () => rerunReport(b)));
+
   // ---------------------------------------------------------------- 画面: 一覧
   async function viewList() {
     setHeader("論文レポート", false);
@@ -99,15 +152,17 @@
     }
     const reports = index.reports || [];
     if (!reports.length) {
-      $app.innerHTML = '<p class="empty">レポートはまだありません。<br>毎月1日に自動で作成されます。</p>';
+      $app.innerHTML = '<p class="empty">レポートはまだありません。<br>毎月1日に自動で作成されます。</p>' + rerunButtonHTML;
+      bindRerun();
       return;
     }
-    $app.innerHTML = reports.map((r) => `
+    $app.innerHTML = rerunButtonHTML + reports.map((r) => `
       <a class="card" href="#/r/${encodeURIComponent(r.id)}">
         <h2>${esc(r.id)} ${esc(r.theme)}</h2>
         <div class="meta">注目論文 ${num(r.paper_count)} 本 ・ 分析 ${num(r.analyzed)} 件</div>
         ${r.headline ? `<p class="clamp">${esc(r.headline)}</p>` : ""}
       </a>`).join("");
+    bindRerun();
   }
 
   // ---------------------------------------------------------------- 画面: レポート詳細
@@ -126,7 +181,9 @@
       <div class="tabs" role="tablist">
         ${tabs.map(([k, label]) => `<button role="tab" aria-selected="${k === current}" data-tab="${k}">${label}</button>`).join("")}
       </div>
-      ${body}`;
+      ${body}
+      ${rerunButtonHTML}`;
+    bindRerun();
     $app.querySelectorAll("[data-tab]").forEach((b) =>
       b.addEventListener("click", () => { location.replace(`#/r/${encodeURIComponent(id)}/${b.dataset.tab}`); }));
   }
@@ -240,9 +297,9 @@
       </div>
       <div class="section-title">テーマとキーワード</div>
       <div class="card" id="cfg"><p class="note">読み込み中…</p></div>
-      <div class="section-title">手動実行</div>
+      <div class="section-title">レポートの取り直し</div>
       <div class="card">
-        <button class="btn secondary" id="s-run">今すぐレポートを作成</button>
+        <button class="btn secondary" id="s-run">レポートを取り直す</button>
         <p class="note">GitHub Actions で実行され、数分後に一覧に表示されます（同じ月のレポートは作り直されます）。</p>
       </div>
       <p id="s-msg" class="note" role="status"></p>
@@ -254,13 +311,16 @@
         <label>ブランチ（空欄で既定ブランチ）<input type="text" id="s-branch" autocapitalize="off" autocomplete="off" value="${esc(settings.branch)}"></label>
         <button class="btn" id="s-save">保存</button>
       </details>`;
-    const msg = (t, isErr) => { const el = document.getElementById("s-msg"); el.textContent = t; el.className = isErr ? "error" : "note"; };
-    const credentials = () => {
+    const msg = (t, isErr) => {
+      const el = document.getElementById("s-msg"); el.textContent = t; el.className = isErr ? "error" : "note";
+      toast(t, isErr);
+    };
+    // 上の欄に入力があればそれを使い、なければダイアログで尋ねる
+    const credentials = async () => {
       const name = document.getElementById("a-name").value.trim();
       const password = document.getElementById("a-pw").value;
-      if (!name || !password) throw new Error("名前とパスワードを入力してください");
-      settings.save({ name });
-      return { name, password };
+      if (name && password) { settings.save({ name }); return { name, password }; }
+      return askCredentials("キーワードを保存", "登録された人だけが変更できます。");
     };
     document.getElementById("s-save").addEventListener("click", () => {
       settings.save({
@@ -270,16 +330,10 @@
         branch: document.getElementById("s-branch").value,
       });
       reportCache.clear();
-      msg("保存しました");
+      msg("保存されました");
       loadConfig();
     });
-    document.getElementById("s-run").addEventListener("click", async (ev) => {
-      ev.target.disabled = true;
-      try {
-        await callWorker("run", credentials());
-        msg("レポート作成を開始しました。数分後に一覧を開き直してください。");
-      } catch (e) { msg(e.message, true); } finally { ev.target.disabled = false; }
-    });
+    document.getElementById("s-run").addEventListener("click", (ev) => rerunReport(ev.target));
 
     let config = null;
     async function loadConfig() {
@@ -308,17 +362,23 @@
         if (!config.keywords.length) { msg("キーワードを1つ以上設定してください", true); return; }
         config.theme = document.getElementById("c-theme").value;
         config.top_n = Math.min(20, Math.max(1, Number(document.getElementById("c-topn").value) || 10));
+        const cred = await credentials();
+        if (!cred) return;
         ev.target.disabled = true;
+        ev.target.textContent = "保存中…";
         try {
           const res = await callWorker("config", {
-            ...credentials(),
+            ...cred,
             config: { theme: config.theme, keywords: config.keywords, top_n: config.top_n },
           });
           config = res.config;
           try { localStorage.setItem("cache:config.json", JSON.stringify(config)); } catch { /* 無視 */ }
           renderConfig();
-          msg("保存しました。次回のレポートから反映されます。");
-        } catch (e) { msg(e.message, true); } finally { ev.target.disabled = false; }
+          msg("保存されました。次回のレポートから反映されます");
+        } catch (e) { msg(e.message, true); } finally {
+          const b = document.getElementById("c-save");
+          if (b) { b.disabled = false; b.textContent = "変更を保存"; }
+        }
       });
     }
     loadConfig();
