@@ -4,7 +4,8 @@
  * Web アプリから「名前＋パスワード」を受け取り、許可された人だけが
  *   - キーワード等の設定（paper-report/config.json）の変更
  *   - レポートの手動作成（GitHub Actions の実行）
- * をできるようにします。GitHub のトークンはこの Worker の Secret にだけ置き、利用者には渡しません。
+ * をできるようにします。また、アプリがレポートと設定を読むための GET /read も提供します
+ * （ブラウザから GitHub API を直接読むと、1時間60回の上限にすぐ当たるため）。GitHub のトークンはこの Worker の Secret にだけ置き、利用者には渡しません。
  *
  * 必要な設定（Cloudflare ダッシュボード → Worker → Settings）
  *   Secrets
@@ -29,7 +30,7 @@ export default {
     const allowed = (env.ALLOWED_ORIGIN || "").split(",").map((s) => s.trim()).filter(Boolean);
     const cors = {
       "Access-Control-Allow-Origin": allowed.includes(origin) ? origin : allowed[0] || "null",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Access-Control-Max-Age": "86400",
       Vary: "Origin",
@@ -38,8 +39,28 @@ export default {
       new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } });
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (request.method !== "POST") return json(405, { error: "POST のみ受け付けます" });
     if (!allowed.includes(origin)) return json(403, { error: "許可されていない呼び出し元です" });
+
+    // ---- 読み取り（認証不要。公開リポジトリの中の決まったファイルだけ）
+    if (request.method === "GET") {
+      const url = new URL(request.url);
+      if (url.pathname.replace(/^\/+/, "") !== "read") return json(404, { error: "不明な操作です" });
+      const file = url.searchParams.get("file") || "";
+      if (!/^(config\.json|reports\/index\.json|reports\/[A-Za-z0-9_-]{1,64}\.json)$/.test(file)) {
+        return json(400, { error: "読めないファイルです" });
+      }
+      try {
+        const text = await github(env).readRaw(`paper-report/${file}`);
+        return new Response(text, {
+          status: 200,
+          headers: { ...cors, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        });
+      } catch (e) {
+        const notFound = String(e.message).includes("GitHub 404");
+        return json(notFound ? 404 : 502, { error: `読み込みに失敗しました: ${String(e.message).slice(0, 150)}` });
+      }
+    }
+    if (request.method !== "POST") return json(405, { error: "GET か POST のみ受け付けます" });
 
     let body;
     try { body = await request.json(); } catch { return json(400, { error: "リクエストの形式が正しくありません" }); }
@@ -225,6 +246,14 @@ function github(env) {
   };
   const dec = (b64) => new TextDecoder().decode(b64ToBytes(b64.replace(/\n/g, "")));
   return {
+    async readRaw(path) {
+      const ref = await branch();
+      const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(ref)}`, {
+        headers: { ...headers, Accept: "application/vnd.github.raw+json" },
+      });
+      if (!res.ok) throw new Error(`GitHub ${res.status}`);
+      return res.text();
+    },
     async getConfig() {
       const ref = await branch();
       const meta = await call(`/contents/${CONFIG_PATH}?ref=${encodeURIComponent(ref)}`);
