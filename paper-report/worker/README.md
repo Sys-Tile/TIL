@@ -62,7 +62,7 @@ Worker → **Settings** → **Variables and Secrets** → **Add**
 
 Worker の URL（例: `https://paper-report.あなたのサブドメイン.workers.dev`）を、
 Web アプリの 設定 →「接続先（通常は変更不要）」→「変更用サーバーのURL」に入れて保存します。
-URL をこのスレッドで教えていただければ、アプリの既定値として組み込むので各端末での入力は不要になります。
+現在の URL `https://paper-report.sys-tile.workers.dev` はアプリに組み込み済みなので、各端末での入力は不要です。
 
 ## 人を追加・削除するとき
 
