@@ -701,6 +701,9 @@ def run(args) -> int:
 
     score_papers(papers, keywords, cfg.get("weights", {}), today, lookback)
     seen = set(load_json(SEEN_PATH, []))
+    # 同じ月を作り直すときは、その月に一度選んだ論文を「既出」として扱わない
+    redo = load_json(REPORTS_DIR / f"{report_id}.json", {})
+    seen -= {p.get("key") for p in redo.get("papers", [])}
     top = select_top(papers, top_n, seen, keywords)
     on_topic = [p for p in papers if is_on_topic(p, keywords)]
     print(f"on-topic: {len(on_topic)} / {len(papers)}", file=sys.stderr)
