@@ -3,7 +3,6 @@
  "theme": "6PPDQ",
  "keywords": [
   "6PPDQ",
-  "mice",
   "respiratory"
  ],
  "query": {
@@ -11,14 +10,13 @@
    "6PPDQ"
   ],
   "all_of": [
-   "mice",
    "respiratory"
   ],
   "study_type": "animal",
-  "study_mode": "prefer",
-  "text": "6PPDQ AND mice AND respiratory［動物実験を優先］"
+  "study_mode": "only",
+  "text": "6PPDQ AND respiratory［動物実験のみ］"
  },
- "generated_at": "2026-12-05T12:11:45+00:00",
+ "generated_at": "2026-12-05T12:14:03+00:00",
  "period": {
   "from": "2026-10-31",
   "to": "2026-12-05"
@@ -27,9 +25,9 @@
  "stats": {
   "source_hits": {
    "pubmed": 0,
-   "openalex": 1,
+   "openalex": 3,
    "pubmed_fetched": 0,
-   "openalex_fetched": 1
+   "openalex_fetched": 3
   },
   "analyzed": 0,
   "keyword_counts": {},
@@ -46,23 +44,55 @@
     "6PPDQ": 0
    },
    "keyword_counts_openalex": {
-    "6PPDQ": 1
+    "6PPDQ": 3
    },
    "top_countries": [
     [
      "China",
+     2
+    ],
+    [
+     "Canada",
+     1
+    ],
+    [
+     "Japan",
+     1
+    ],
+    [
+     "United States",
      1
     ]
    ],
    "top_journals": [
     [
+     "Aquatic Toxicology",
+     1
+    ],
+    [
      "Journal of Environmental Exposure Assessment",
+     1
+    ],
+    [
+     "Frontiers in Behavioral Neuroscience",
      1
     ]
    ],
    "top_keywords": [
     [
      "6PPD-quinone",
+     3
+    ],
+    [
+     "anxiety-like behavior",
+     1
+    ],
+    [
+     "ATP depletion",
+     1
+    ],
+    [
+     "boldness",
      1
     ],
     [
@@ -78,7 +108,27 @@
      1
     ],
     [
+     "cytotoxicity",
+     1
+    ],
+    [
+     "dissolved oxygen",
+     1
+    ],
+    [
+     "dose-response relationship",
+     1
+    ],
+    [
      "exposure assessment",
+     1
+    ],
+    [
+     "fish behavior",
+     1
+    ],
+    [
+     "freshwater ecotoxicity",
      1
     ],
     [
@@ -91,6 +141,26 @@
     ],
     [
      "human health risk",
+     1
+    ],
+    [
+     "intracellular calcium signaling",
+     1
+    ],
+    [
+     "locomotor activity",
+     1
+    ],
+    [
+     "microplastic pollution",
+     1
+    ],
+    [
+     "mitochondrial dysfunction",
+     1
+    ],
+    [
+     "mitochondrial membrane potential",
      1
     ],
     [
@@ -114,15 +184,19 @@
      1
     ],
     [
+     "stormwater runoff",
+     1
+    ],
+    [
+     "structure-toxicity relationship",
+     1
+    ],
+    [
      "tire wear",
      1
     ],
     [
-     "traffic-related air pollution",
-     1
-    ],
-    [
-     "volatile organic compounds",
+     "tire wear particles",
      1
     ]
    ]
@@ -130,32 +204,32 @@
  },
  "papers": [],
  "trend": {
-  "overview_ja": "今月の6PPDQ（mice AND respiratory条件）の検索では、PubMedでの該当は0件、OpenAlexでの該当は1件のみでした。研究動向を論じるには母数が極めて少なく、確かな傾向は読み取れません。唯一ヒットした論文は、非排気ガス排出（タイヤ摩耗、ブレーキ摩耗、道路粉じん再飛散）を対象に、気候ストレス下での物理化学的変化と健康リスクを扱うものです。ヒット論文のキーワードには6PPD-quinone、oxidative stress、traffic-related air pollutionなどが含まれ、6PPD-quinoneが酸化ストレスや健康リスクと関連づけて扱われている点が特徴といえます。",
+  "overview_ja": "今月の検索（6PPDQ AND respiratory、動物実験のみ）では、ヒット件数はOpenAlexの3件のみで、PubMedは0件でした。3件中の用語はいずれも6PPD-quinone（6PPDQ）に関するもので、タイヤ摩耗由来の環境汚染物質としての生態毒性や挙動への影響が中心です。ただし、タイトルに呼吸器（respiratory）に関する研究は含まれておらず、検索条件との整合性は限定的です。",
   "trends": [
    {
-    "title": "タイヤ由来6PPD-quinoneと非排気ガス排出の健康リスク評価",
-    "description": "唯一の該当論文（OpenAlex、1件）は、タイヤ摩耗・ブレーキ摩耗・道路粉じん再飛散といった非排気ガス排出を対象とし、6PPD-quinoneを含む健康リスク評価を扱っています。ただし件数は1件のみであり、分野全体の傾向とは断定できません。"
+    "title": "水生生物への毒性・行動影響",
+    "description": "ゼブラフィッシュへの24時間曝露で行動への影響が認められなかったとする研究があり、淡水魚での行動影響評価が行われています（full集計のキーワードでもfish behaviorやlocomotor activityが各1件）。"
    },
    {
-    "title": "気候ストレスや高温条件下での変化への関心",
-    "description": "論文のキーワードに climate stress、high temperature、ozone が含まれ、気候条件が排出物の物理化学的変化に影響するという視点が見られます。1件のみの根拠であり、傾向としての確度は低い点に注意が必要です。"
+    "title": "細胞レベルのミトコンドリア機能障害",
+    "description": "ニジマス由来細胞株RTgill-W1を用いて6PPD-Qおよびその水酸化代謝物のミトコンドリア機能への影響を調べた研究があり、mitochondrial dysfunctionやmembrane potentialといったキーワードが見られます（各1件）。"
    },
    {
-    "title": "複合曝露と酸化ストレスという視点",
-    "description": "combined exposure と oxidative stress がキーワードに含まれ、複数要因の複合曝露と酸化ストレス指標を組み合わせた評価がなされています。これも単一論文からの読み取りです。"
+    "title": "タイヤ摩耗粒子の環境影響と健康リスク",
+    "description": "気候ストレス下でのタイヤ・ブレーキ由来の非排気ガス排出物の物理化学的変化と健康リスクを扱う研究があり、tire wear particlesやnon-exhaust emissionsなどが関連キーワードとして挙がっています。"
    }
   ],
   "emerging_topics": [
-   "6PPD-quinoneの呼吸器影響に関する動物実験（今回のヒット論文は動物実験を主対象としていないため、検索条件に合う研究は見当たらず）",
-   "気候ストレス下でのタイヤ摩耗・ブレーキ摩耗由来粒子の化学変化",
-   "非排気ガス排出の複合曝露による健康影響評価"
+   "6PPD-quinoneの代謝物を含む毒性評価",
+   "タイヤ摩耗粒子の気候ストレス下での変化",
+   "淡水魚の行動指標を用いた環境曝露影響評価"
   ],
   "change_from_last_month_ja": "前月の集計データがないため、前月との比較はできません。",
-  "caveats_ja": "PubMedのヒットが0件、OpenAlexでも1件のみで、サンプルサイズが極めて小さいため、全体傾向の判断には使えません。集計のanalyzedは0で、keyword_counts・top_terms・top_journals・top_countriesは空です。study_typesも全カテゴリ0件のため、動物実験の研究動向は把握できていません。検索条件（mice AND respiratory）が厳しすぎる可能性もあり、条件を緩和した再検索が必要と考えられます。fullの集計は1件に基づくもので、国（China）や掲載誌についても一般化できません。"
+  "caveats_ja": "OpenAlexでの3件のみに基づく集計で、PubMedのヒットは0件、分析対象は0件です。呼吸器関連の動物実験研究は今回の結果に含まれておらず、検索条件に合う論文が実質的に見つかっていない可能性があります。国別・掲載誌別・キーワード別の件数も少数のため、傾向として一般化することはできません。タイトルから確認できる内容に限って記述しており、研究の詳細な方法や結論は確認できていません。"
  },
  "usage": {
-  "input_tokens": 1956,
-  "output_tokens": 1042
+  "input_tokens": 2455,
+  "output_tokens": 849
  },
  "used_fallback_model": false
 }
