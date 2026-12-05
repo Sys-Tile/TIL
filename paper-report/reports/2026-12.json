@@ -2,10 +2,9 @@
  "id": "2026-12",
  "theme": "6PPDQ",
  "keywords": [
-  "6PPDQ",
-  "mice"
+  "6PPDQ"
  ],
- "generated_at": "2026-12-05T11:48:41+00:00",
+ "generated_at": "2026-12-05T11:52:49+00:00",
  "period": {
   "from": "2026-10-31",
   "to": "2026-12-05"
@@ -13,1260 +12,825 @@
  "model": "claude-haiku-5-5",
  "stats": {
   "source_hits": {
-   "pubmed": 5253,
-   "openalex": 16500,
-   "pubmed_fetched": 500,
-   "openalex_fetched": 500
+   "pubmed": 23,
+   "openalex": 34,
+   "pubmed_fetched": 23,
+   "openalex_fetched": 34
   },
-  "analyzed": 867,
+  "analyzed": 4,
   "keyword_counts": {
-   "mice": 864,
    "6PPDQ": 4
   },
   "top_terms": [
    [
-    "mice",
-    286
+    "network toxicology",
+    4
    ],
    [
-    "animals",
-    177
+    "6ppd-quinone",
+    3
    ],
    [
-    "male",
-    125
+    "6ppdq",
+    2
    ],
    [
-    "mice, inbred c57bl",
-    101
+    "cardiometabolic multimorbidity",
+    2
    ],
    [
-    "disease models, animal",
-    61
+    "dna stable-isotope probing",
+    1
    ],
    [
-    "female",
-    55
+    "emerging contaminants",
+    1
    ],
    [
-    "aging",
-    50
+    "cytochrome p450",
+    1
    ],
    [
-    "humans",
-    42
+    "spectrum analysis, raman",
+    1
    ],
    [
-    "oxidative stress",
-    41
+    "tire-wear contaminants",
+    1
    ],
    [
-    "mice, knockout",
-    39
+    "indigenous degraders",
+    1
    ],
    [
-    "gut microbiota",
-    38
+    "catechol metabolism",
+    1
    ],
    [
-    "inflammation",
-    36
+    "microfluidic and bio-sensing technologies",
+    1
    ],
    [
-    "sex differences",
-    34
+    "roadside soils",
+    1
    ],
    [
-    "neuroinflammation",
-    32
+    "dna stable isotope probing",
+    1
    ],
    [
-    "mouse model",
-    32
+    "droplet-shielded raman-activated single-cell sorting",
+    1
    ],
    [
-    "hippocampus",
-    28
+    "escherichia coli",
+    1
    ],
    [
-    "obesity",
-    27
+    "soil microbiology",
+    1
    ],
    [
-    "brain",
-    22
+    "cell viability",
+    1
    ],
    [
-    "liver",
-    21
+    "biodegradation, environmental",
+    1
    ],
    [
-    "high-fat diet",
-    21
+    "brucella",
+    1
    ],
    [
-    "signal transduction",
-    20
+    "soil microbes",
+    1
    ],
    [
-    "microglia",
-    20
+    "bordetella",
+    1
    ],
    [
-    "inflammatory cytokines",
-    20
+    "hepatotoxicity",
+    1
    ],
    [
-    "anxiety-like behavior",
-    20
+    "nephrotoxicity",
+    1
    ],
    [
-    "mice, transgenic",
-    19
+    "multi-omics integration",
+    1
    ],
    [
-    "gastrointestinal microbiome",
-    17
+    "arginine metabolism",
+    1
    ],
    [
-    "macrophages",
-    17
+    "p53",
+    1
    ],
    [
-    "insulin resistance",
-    17
+    "liver inflammation",
+    1
    ],
    [
-    "depression",
-    16
+    "c-fos",
+    1
    ],
    [
-    "alzheimer's disease",
-    16
+    "arachidonic acid metabolism",
+    1
    ],
    [
-    "diet, high-fat",
-    15
+    "biomarkers of toxicity",
+    1
    ],
    [
-    "cytokines",
-    15
+    "osmoregulation",
+    1
    ],
    [
-    "cognitive impairment",
-    15
+    "renal edema",
+    1
    ],
    [
-    "depression-like behavior",
-    15
+    "redox imbalance",
+    1
    ],
    [
-    "apoptosis",
-    15
+    "molecular docking",
+    1
    ],
    [
-    "gut microbiota and health",
-    15
+    "p53 and fos",
+    1
    ],
    [
-    "behavior, animal",
-    14
+    "environmental toxicology and ecotoxicology",
+    1
    ],
    [
-    "atherosclerosis",
-    13
+    "cross-organ",
+    1
    ],
    [
-    "neuroprotection",
-    13
+    "rubber",
+    1
    ],
    [
-    "nitric oxide",
-    11
+    "microplastics and plastic pollution",
+    1
    ]
   ],
   "top_journals": [
    [
-    "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-    63
+    "Environmental science & technology",
+    2
    ],
    [
-    "Scientific Reports",
-    14
+    "Ecotoxicology and environmental safety",
+    1
    ],
    [
-    "International journal of molecular sciences",
-    12
-   ],
-   [
-    "Frontiers in immunology",
-    9
-   ],
-   [
-    "Nature Communications",
-    8
-   ],
-   [
-    "Nutrients",
-    7
-   ],
-   [
-    "Journal of Visualized Experiments",
-    6
-   ],
-   [
-    "International Journal of Molecular Sciences",
-    6
-   ],
-   [
-    "Aging cell",
-    5
-   ],
-   [
-    "Proceedings of the National Academy of Sciences",
-    5
-   ],
-   [
-    "Nature communications",
-    4
-   ],
-   [
-    "JCI insight",
-    4
-   ],
-   [
-    "Metabolites",
-    4
-   ],
-   [
-    "iScience",
-    4
-   ],
-   [
-    "Nature aging",
-    4
+    "Environmental pollution (Barking, Essex : 1987)",
+    1
    ]
   ],
   "top_countries": [
    [
     "CN",
-    220
+    3
    ],
    [
     "US",
-    214
-   ],
-   [
-    "JP",
-    84
-   ],
-   [
-    "DE",
-    46
-   ],
-   [
-    "GB",
-    30
-   ],
-   [
-    "CA",
-    24
-   ],
-   [
-    "BR",
-    23
-   ],
-   [
-    "ES",
-    19
-   ],
-   [
-    "KR",
-    19
-   ],
-   [
-    "IT",
-    17
-   ],
-   [
-    "FR",
-    17
-   ],
-   [
-    "IN",
-    15
-   ],
-   [
-    "ID",
-    15
-   ],
-   [
-    "RU",
-    14
-   ],
-   [
-    "MX",
-    12
+    1
    ]
   ],
   "full": {
    "keyword_counts_pubmed": {
-    "6PPDQ": 23,
-    "mice": 5233
+    "6PPDQ": 23
    },
    "keyword_counts_openalex": {
-    "6PPDQ": 34,
-    "mice": 16472
+    "6PPDQ": 34
    },
    "top_countries": [
     [
      "China",
-     6487
+     23
     ],
     [
      "United States",
-     2992
-    ],
-    [
-     "Germany",
-     823
-    ],
-    [
-     "United Kingdom",
-     746
-    ],
-    [
-     "Japan",
-     670
-    ],
-    [
-     "India",
-     528
-    ],
-    [
-     "South Korea",
-     482
-    ],
-    [
-     "Canada",
-     460
-    ],
-    [
-     "Italy",
-     440
-    ],
-    [
-     "Spain",
-     420
-    ],
-    [
-     "France",
-     414
+     6
     ],
     [
      "Brazil",
-     372
+     1
     ],
     [
-     "Australia",
-     344
+     "Canada",
+     1
     ],
     [
-     "Russia",
-     294
+     "Germany",
+     1
     ],
     [
-     "Indonesia",
-     290
-    ],
-    [
-     "Turkey",
-     281
-    ],
-    [
-     "Netherlands",
-     265
-    ],
-    [
-     "Switzerland",
-     237
-    ],
-    [
-     "Poland",
-     204
-    ],
-    [
-     "Sweden",
-     199
-    ],
-    [
-     "Saudi Arabia",
-     192
-    ],
-    [
-     "Egypt",
-     188
-    ],
-    [
-     "Iran",
-     186
+     "France",
+     1
     ],
     [
      "Hong Kong",
-     158
+     1
     ],
     [
-     "Taiwan",
-     150
+     "India",
+     1
     ],
     [
-     "Denmark",
-     147
+     "Iran",
+     1
     ],
     [
-     "Iraq",
-     145
+     "Italy",
+     1
     ],
     [
-     "Austria",
-     139
+     "Japan",
+     1
     ],
     [
-     "Belgium",
-     134
+     "South Korea",
+     1
+    ],
+    [
+     "Macao",
+     1
     ],
     [
      "Mexico",
-     133
+     1
+    ],
+    [
+     "Norway",
+     1
+    ],
+    [
+     "Oman",
+     1
+    ],
+    [
+     "Poland",
+     1
+    ],
+    [
+     "Russia",
+     1
+    ],
+    [
+     "Sweden",
+     1
+    ],
+    [
+     "Slovenia",
+     1
     ]
    ],
    "top_journals": [
     [
-     "Scientific Reports",
-     472
+     "Environmental Science & Technology",
+     5
     ],
     [
-     "Frontiers in Immunology",
-     380
+     "Environmental Pollution",
+     4
     ],
     [
-     "International Journal of Molecular Sciences",
-     274
+     "Journal of Hazardous Materials",
+     3
     ],
     [
-     "Frontiers in Pharmacology",
-     223
+     "Toxics",
+     2
     ],
     [
-     "Nature Communications",
-     209
+     "Chemico-Biological Interactions",
+     2
     ],
     [
-     "Advanced Science",
-     201
+     "Journal of Agricultural and Food Chemistry",
+     1
     ],
     [
-     "Nephrology Dialysis Transplantation",
-     147
+     "Ecotoxicology and Environmental Safety",
+     1
     ],
     [
-     "PLoS ONE",
-     139
+     "BMC Nephrology",
+     1
     ],
     [
-     "iScience",
-     117
+     "Aquatic Toxicology",
+     1
     ],
     [
-     "Science Advances",
-     115
+     "Marine Environmental Research",
+     1
     ],
     [
-     "Frontiers in Cell and Developmental Biology",
-     96
+     "Advanced Healthcare Materials",
+     1
     ],
     [
-     "Annals of Oncology",
-     93
+     "Clinical and Molecular Hepatology",
+     1
     ],
     [
-     "Frontiers in Microbiology",
-     89
+     "Cell Biology and Toxicology",
+     1
     ],
     [
-     "Nutrients",
-     88
+     "Microplastics and Nanoplastics",
+     1
     ],
     [
-     "Frontiers in Endocrinology",
-     82
+     "Journal of Environmental Sciences",
+     1
     ],
     [
-     "Proceedings of the National Academy of Sciences",
-     79
+     "Journal of Hazardous Materials Advances",
+     1
     ],
     [
-     "Molecules",
-     78
+     "ACS ES&T Water",
+     1
     ],
     [
-     "Antioxidants",
-     78
+     "Results in Engineering",
+     1
     ],
     [
-     "Frontiers in Medicine",
-     75
+     "Environmental Chemistry and Ecotoxicology",
+     1
     ],
     [
-     "Cells",
-     73
+     "Journal of Environmental Exposure Assessment",
+     1
     ],
     [
-     "Communications Biology",
-     73
+     "JÓVENES EN LA CIENCIA",
+     1
     ],
     [
-     "Cell Reports",
-     71
+     "Discover Plants.",
+     1
     ],
     [
-     "Biomedicines",
-     71
-    ],
-    [
-     "Cell Death and Disease",
-     70
-    ],
-    [
-     "Frontiers in Nutrition",
-     69
-    ],
-    [
-     "Frontiers in Oncology",
-     65
-    ],
-    [
-     "ACS Omega",
-     58
-    ],
-    [
-     "Materials Today Bio",
-     57
-    ],
-    [
-     "Current Issues in Molecular Biology",
-     57
-    ],
-    [
-     "International Immunopharmacology",
-     56
+     "Frontiers in Behavioral Neuroscience",
+     1
     ]
    ],
    "top_keywords": [
     [
+     "6PPD-quinone",
+     31
+    ],
+    [
      "oxidative stress",
-     1301
+     6
     ],
     [
-     "gut microbiota",
-     844
+     "6PPD",
+     5
     ],
     [
-     "apoptosis",
-     588
+     "emerging contaminants",
+     5
     ],
     [
-     "neuroinflammation",
-     562
+     "tire wear particles",
+     5
+    ],
+    [
+     "network toxicology",
+     4
+    ],
+    [
+     "zebrafish",
+     4
+    ],
+    [
+     "environmental pollutants",
+     3
+    ],
+    [
+     "environmental risk assessment",
+     3
     ],
     [
      "inflammation",
-     498
+     3
     ],
     [
      "reactive oxygen species",
-     482
+     3
+    ],
+    [
+     "1,3-diphenylguanidine",
+     2
+    ],
+    [
+     "antioxidant defense",
+     2
+    ],
+    [
+     "benzothiazole",
+     2
+    ],
+    [
+     "diabetic nephropathy",
+     2
+    ],
+    [
+     "internal radiation exposure",
+     2
+    ],
+    [
+     "microplastics",
+     2
+    ],
+    [
+     "molecular docking",
+     2
+    ],
+    [
+     "p-phenylenediamine",
+     2
+    ],
+    [
+     "roadside soils",
+     2
+    ],
+    [
+     "seasonal variation",
+     2
+    ],
+    [
+     "tire additives",
+     2
+    ],
+    [
+     "tire wear",
+     2
     ],
     [
      "tumor microenvironment",
-     391
+     2
     ],
     [
-     "sex differences",
-     384
+     "urinary biomarkers",
+     2
     ],
     [
-     "antioxidant activity",
-     375
+     "1,4-phenylenediamine",
+     1
     ],
     [
-     "Alzheimer's disease",
-     364
+     "11-ketotestosterone",
+     1
     ],
     [
-     "TNF-α",
-     358
+     "abrasion resistance",
+     1
     ],
     [
-     "inflammatory cytokines",
-     355
+     "accelerators",
+     1
     ],
     [
-     "neuroprotection",
-     336
-    ],
-    [
-     "ferroptosis",
-     335
-    ],
-    [
-     "therapeutic target",
-     319
-    ],
-    [
-     "anti-inflammatory activity",
-     304
-    ],
-    [
-     "mitochondrial dysfunction",
-     298
-    ],
-    [
-     "interleukin-6",
-     297
-    ],
-    [
-     "type 2 diabetes",
-     288
-    ],
-    [
-     "lipid peroxidation",
-     275
-    ],
-    [
-     "high-fat diet",
-     274
-    ],
-    [
-     "obesity",
-     269
-    ],
-    [
-     "flavonoids",
-     268
-    ],
-    [
-     "NF-κB signaling",
-     268
-    ],
-    [
-     "prognostic factors",
-     262
-    ],
-    [
-     "biomarkers",
-     256
-    ],
-    [
-     "lipid metabolism",
-     250
-    ],
-    [
-     "macrophages",
-     242
-    ],
-    [
-     "autophagy",
-     237
-    ],
-    [
-     "IL-1β",
-     236
+     "acute toxicity",
+     1
     ]
    ]
   }
  },
  "papers": [
   {
-   "title": "Pericytes modulate brain vascular integrity in social stress in mice and human depression",
-   "abstract": "Major depressive disorder (MDD) is a leading cause of disease burden with low therapeutic efficacy. Chronic social stress, MDD's main risk factor, is associated with neurovascular pathology in mood-regulating brain regions. Pericytes ensheathe endothelial cells and modulate blood-brain barrier (BBB) functions, but contribution of these mural cells to stress responses or psychiatric conditions is unknown. Here, we show sex-specific transcriptomic, morphological and functional alterations in pericytes in the prefrontal cortex (PFC) following stress exposure in female mice and women with MDD. Endothelial cell-to-pericyte crosstalk via PDGFB:PDGFRB signaling is important for BBB dynamics. Reduction of Pdgfrb+ pericyte coverage in the PFC induces anxiety- and depression-like behaviors in female, but not male mice, while viral-mediated increased pericyte-endothelial communication promotes stress coping. RNA-seq of human endothelial cells and pericytes exposed to MDD serum reveals changes in extracellular matrix-related genes and cell-cell communication. PDGF-BB serum level correlates with depressive symptoms and diagnosis. Altogether, our findings shed light on a mechanism underlying PFC dysfunction in MDD, a therapeutic target and blood biomarker. Our work provides tools to manipulate pericytes applicable for vascular, neurodegenerative, or inflammatory diseases all characterized by high rates of depression.",
-   "doi": "10.1038/s41467-026-79439-z",
-   "pmid": "43113639",
-   "openalex_id": "https://openalex.org/W4403237536",
-   "journal": "Nature Communications",
-   "published": "2026-11-30",
-   "cited_by": 8,
-   "authors": [
-    "Laurence Dion‐Albert",
-    "Alice Cadoret",
-    "José L. Solano",
-    "Béatrice Daigle",
-    "Laura Menegatti Bevilacqua"
-   ],
-   "countries": [
-    "CA",
-    "US"
-   ],
-   "terms": [
-    "pericytes",
-    "major depressive disorder",
-    "chronic social stress",
-    "blood-brain barrier",
-    "prefrontal cortex",
-    "PDGF-BB",
-    "sex differences",
-    "extracellular matrix",
-    "depression biomarkers",
-    "stress coping",
-    "anxiety-like behavior",
-    "neurovascular pathology",
-    "Barrier Structure and Function Studies"
-   ],
-   "sources": [
-    "openalex"
-   ],
-   "score": 0.7618341925679591,
-   "score_detail": {
-    "recency": 0.857,
-    "keyword": 0.5,
-    "citations": 0.916,
-    "matched_keywords": [
-     "mice"
-    ]
-   },
-   "key": "doi:10.1038/s41467-026-79439-z",
-   "url": "https://doi.org/10.1038/s41467-026-79439-z",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43113639/",
-   "summary": {
-    "title_ja": "社会的ストレスおよびヒトうつ病における脳血管の完全性を調節するペリサイト",
-    "summary_ja": "大うつ病性障害(MDD)は治療効果が限られる主要な疾患であり、慢性社会的ストレスはその主要なリスク要因で、気分調節に関わる脳領域の神経血管病理と関連する。本研究では、ストレスを受けたメスマウスおよびMDD患者の前頭前皮質(PFC)において、ペリサイトに性特異的な転写・形態・機能の変化が見られることを示した。PDGFB:PDGFRBシグナルを介した内皮細胞とペリサイトの相互作用が血液脳関門(BBB)の動態に重要であり、PFCのPdgfrb陽性ペリサイト被覆率の低下はメスマウスで不安様・うつ様行動を誘導するが、オスでは見られなかった。一方、ウイルスによりペリサイト-内皮間の連携を高めると、ストレス対処が促進された。MDD患者の血清に曝露したヒト内皮細胞とペリサイトのRNA-seqでは、細胞外基質関連遺伝子と細胞間通信の変化が認められた。血清中のPDGF-BB濃度は抑うつ症状および診断と相関した。",
-    "key_findings_ja": [
-     "ストレスを受けたメスマウスとMDD女性のPFCでペリサイトに性特異的な変化が見られた",
-     "PDGFB:PDGFRBシグナルがBBBの動態に重要である",
-     "PFCのPdgfrb陽性ペリサイト被覆率の低下はメスマウスで不安様・うつ様行動を誘導し、オスでは誘導されなかった",
-     "血清PDGF-BB濃度は抑うつ症状およびMDD診断と相関し、バイオマーカーおよび治療標的の候補となりうる"
-    ],
-    "method_ja": "マウスの慢性社会的ストレスモデルと、MDD患者の死後脳(PFC)の解析、ならびにMDD患者血清に曝露したヒト内皮細胞・ペリサイトのRNA-seqを組み合わせた。ウイルスを用いたPdgfrb陽性ペリサイト被覆率の操作と行動試験でその機能を検証した。なお、アブストラクトのみに基づく要約であり、サンプル数や統計詳細は記載されていない。",
-    "significance_ja": "ペリサイトを介した血管機能の異常がうつ病、特にメスにおけるPFC機能障害の一因となりうることを示し、新たな治療標的と血清PDGF-BBによる血液バイオマーカーの可能性を提示した。血管・神経変性・炎症性疾患でうつ病の合併率が高い点にも関連し、ペリサイト操作ツールの応用が期待される。"
-   }
-  },
-  {
-   "title": "Tissue-resident uterine FOXP3+ T cells support uterine remodeling and placental development in mice",
-   "abstract": "Regulatory T cells (Tregs) are essential for maternal-fetal tolerance, yet their roles beyond immune regulation remain incompletely understood. Using phenotypic, transcriptional, and parabiosis approaches in mice, we identify a population of tissue-resident uterine Tregs (uTregs) present in the non-pregnant endometrium. These uTregs display a low or absent CD25 expression, a resident effector-memory phenotype, and a polyclonal T cell receptor repertoire. Transcriptomic profiling distinguishes uTregs from circulating and other tissue-resident Tregs and reveals enrichment in extracellular matrix remodeling and vasculogenesis programs. During pregnancy, uTregs expand while maintaining their resident phenotype and polyclonal repertoire, and upregulate hypoxia response and vascular-development pathways. uTregs promote uterine microvascular endothelial cell proliferation in vitro, while their selective depletion during early gestation causes marked intra-uterine growth retardation without impairing implantation. These findings identify tissue-resident uTregs as key regulators of uterine remodeling and placental development, revealing a trophic function beyond maternal-fetal immune tolerance, required for normal fetal growth.",
-   "doi": "10.1016/j.celrep.2026.118277",
-   "pmid": "43123679",
-   "openalex_id": "https://openalex.org/W4386531930",
-   "journal": "Cell Reports",
-   "published": "2026-12-01",
-   "cited_by": 2,
-   "authors": [
-    "Laura V. Flórez",
-    "Gwladys Fourcade",
-    "Guillaume Darrasse-Jèze",
-    "Pierre Barennes",
-    "Karina Gan-Fernandez"
-   ],
-   "countries": [
-    "FR",
-    "IT"
-   ],
-   "terms": [
-    "Foxp3",
-    "uterine remodeling",
-    "placental development",
-    "maternal-fetal immune tolerance",
-    "endometrium",
-    "tissue-resident T cells",
-    "effector memory phenotype",
-    "extracellular matrix remodeling",
-    "vasculogenesis",
-    "hypoxia response",
-    "endothelial cell proliferation",
-    "fetal growth restriction",
-    "parabiosis",
-    "pregnancy",
-    "Reproductive System and Pregnancy"
-   ],
-   "sources": [
-    "openalex"
-   ],
-   "score": 0.6844885248554081,
-   "score_detail": {
-    "recency": 0.886,
-    "keyword": 0.5,
-    "citations": 0.458,
-    "matched_keywords": [
-     "mice"
-    ]
-   },
-   "key": "doi:10.1016/j.celrep.2026.118277",
-   "url": "https://doi.org/10.1016/j.celrep.2026.118277",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43123679/",
-   "summary": {
-    "title_ja": "非妊娠子宮内膜に存在する組織常在性子宮FOXP3+T細胞は子宮リモデリングと胎盤発達を支える（マウス研究）",
-    "summary_ja": "本研究は、マウスの非妊娠子宮内膜に存在する組織常在性の子宮制御性T細胞（uTregs）を、表現型・転写解析およびパラビオーシス法を用いて同定した。uTregsは低いまたは欠如したCD25発現、常在性エフェクターメモリー表現型、ポリクローナルなT細胞受容体レパトアを示す。妊娠中にはuTregsが増加しつつ常在性表現型とレパトアを維持し、低酸素応答や血管形成関連経路を高発現する。さらにuTregsはin vitroで子宮微小血管内皮細胞の増殖を促進し、妊娠初期に選択的に除去すると、着床には影響せず子宮内胎児発育不全を引き起こした。",
-    "key_findings_ja": [
-     "非妊娠子宮内膜に、CD25低値または欠如の組織常在性エフェクターメモリー型Treg（uTregs）が存在する",
-     "uTregsは循環Tregや他の組織常在Tregと転写プロファイルが異なり、細胞外マトリックスリモデリングおよび血管新生関連プログラムが濃縮している",
-     "妊娠中にuTregsは増加し、低酸素応答と血管発達経路を上昇させる",
-     "妊娠初期のuTregs選択的除去は着床に影響せず、著明な子宮内発育遅延を引き起こす"
-    ],
-    "method_ja": "マウスを用いた表現型解析、転写プロファイリング、パラビオーシス実験により非妊娠および妊娠子宮のuTregsを解析した。TCRレパトアの多様性も評価された。in vitroで内皮細胞増殖を測定し、妊娠初期にuTregsを選択的に除去して胎児発育と着床への影響を調べた。",
-    "significance_ja": "Tregsが免疫寛容にとどまらず、子宮リモデリングや胎盤血管発達を促す栄養的機能を持つことを示した。妊娠中の胎児発育制限の病態理解に新たな視点を与える可能性がある。"
-   }
-  },
-  {
-   "title": "Behavioral Analyses of Parkinson's Disease Model Mice.",
-   "abstract": "Parkinson's disease (PD) mice models have been generated to investigate the pathology of PD. Until now, we have reported dopaminergic (DA) neuron-specific autophagy-deficient mice and familial PD-associated gene mutant mice as models of PD. These mice provided in vivo evidence for PD pathology and motor dysfunction. In DA neuron-specific autophagy-deficient mice, this resulted in the formation of Lewy body. Consequently, DA neuron loss and motor dysfunction are observed in 120-week-old mice. Furthermore, to assess the critical role of familial PD causative genes Parkin and CHCHD2 in vivo, we characterized these mutant mice over a long period of time. Over 110 weeks, these mice exhibited age-related locomotor impairments, neuronal loss, and fragmented mitochondrial accumulation in DA neurons. This section describes representative behavioral tests to assess motor coordination of PD model mice.",
-   "doi": "10.1007/978-1-0716-5699-0_21",
-   "pmid": "43050161",
-   "openalex_id": null,
-   "journal": "Methods in molecular biology (Clifton, N.J.)",
-   "published": "2027-01-01",
+   "title": "Droplet-Shielded Micropore Raman-Activated Cell Sorting Improves Recovery of Emerging-Contaminant-Degrading Microorganisms.",
+   "abstract": "Identifying, isolating, and cultivating functional microorganisms from complex environmental microbiomes remains a central challenge in linking microbial identity with contaminant transformation. Conventional Raman-activated cell sorting (RACS) enables label-free single-cell phenotyping but often compromises cell viability during laser interrogation and ejection, limiting the cultivation of functional indigenous microorganisms. Tire-wear-derived 6PPD-quinone (6PPDQ) is increasingly recognized as a highly toxic emerging contaminant in roadside soils, yet the indigenous microorganisms associated with its biological attenuation in roadside soils remain poorly characterized. Using 6PPDQ as a model emerging contaminant, we developed a droplet-shielded RACS platform based on a monolayer micropore-array chip that confines individual cells within picoliter-scale aqueous droplets during Raman phenotyping and laser ejection. Under the tested workflow-specific conditions, droplet-shielded RACS increased postsorting cultivation success of Escherichia coli from 13.9% to 95.6% and improved the cultivation success of 13C-6PPDQ-assimilating soil cells from 6.67% to 36.7%. Isotopic red shifts at 1001 and 1668 cm-1 enabled identification of cells assimilating 13C-6PPDQ-derived carbon. Guided by this strategy, we recovered indigenous 6PPDQ degraders affiliated with Bordetella and Brucella and confirmed their degradation capacity in pure culture. DNA-SIP provided complementary evidence for assimilation of 13C-labeled ring-derived carbon by the corresponding taxa. Single-cell genome amplification and sequencing identified cytochrome P450-, protocatechuate-, and catechol-metabolism-associated genes, indicating predicted metabolic potential in 6PPDQ transformation. Overall, droplet-shielded RACS provides a high-viability workflow for recovering contaminant-associated microorganisms from complex environmental microbiomes and enables their subsequent cultivation and functional characterization.",
+   "doi": "10.1021/acs.est.6c11891",
+   "pmid": "43076732",
+   "openalex_id": "https://openalex.org/W7225636550",
+   "journal": "Environmental science & technology",
+   "published": "2026-11-24",
    "cited_by": 0,
    "authors": [
-    "Yuki Takayanagi",
-    "Miwa Sato",
-    "Shigeto Sato"
-   ],
-   "countries": [],
-   "terms": [
-    "Dopaminergic neuron",
-    "Model mouse",
-    "Motor dysfunction",
-    "Neuronal cell death",
-    "Parkinson’s disease",
-    "Animals",
-    "Disease Models, Animal",
-    "Parkinson Disease",
-    "Mice",
-    "Dopaminergic Neurons",
-    "Behavior, Animal",
-    "Ubiquitin-Protein Ligases",
-    "Motor Activity",
-    "Autophagy",
-    "Male"
-   ],
-   "sources": [
-    "pubmed"
-   ],
-   "score": 0.65,
-   "score_detail": {
-    "recency": 1.0,
-    "keyword": 0.5,
-    "citations": 0.0,
-    "matched_keywords": [
-     "mice"
-    ]
-   },
-   "key": "doi:10.1007/978-1-0716-5699-0_21",
-   "url": "https://doi.org/10.1007/978-1-0716-5699-0_21",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43050161/",
-   "summary": {
-    "title_ja": "パーキンソン病モデルマウスの行動解析",
-    "summary_ja": "本章は、パーキンソン病(PD)の病態を調べるために作製されたモデルマウスの行動解析法をまとめたものである。ドパミン(DA)神経特異的オートファジー欠損マウスでは、レビー小体様の封入体形成、120週齢でのDA神経脱落および運動機能障害が観察された。また家族性PD原因遺伝子ParkinおよびCHCHD2の変異マウスを長期(110週以上)にわたり解析し、加齢に伴う運動機能低下、神経脱落、DA神経における分断化したミトコンドリアの蓄積が見られたと述べられている。本節では、PDモデルマウスの運動協調性を評価する代表的な行動試験を紹介している。",
-    "key_findings_ja": [
-     "DA神経特異的オートファジー欠損マウスではレビー小体様構造の形成がみられた",
-     "同マウスでは120週齢でDA神経の脱落と運動機能障害が観察された",
-     "Parkin・CHCHD2変異マウスでは110週以上にわたり加齢依存的な運動機能低下と神経脱落が認められた",
-     "変異マウスのDA神経では分断化したミトコンドリアの蓄積が観察された"
-    ],
-    "method_ja": "DA神経特異的オートファジー欠損マウス、ならびにParkinおよびCHCHD2の家族性PD関連変異マウスを用い、長期間にわたり行動試験で運動協調性を評価する方法を解説している。アブストラクトに具体的な試験名や詳細な手順は記載されていない。",
-    "significance_ja": "in vivoでPD様の病理と運動障害を再現するモデルの評価法を示し、遺伝的要因や加齢がDA神経変性に与える影響を検討する研究に役立つ。アブストラクトのみに基づく記述であり、個々の試験の詳細は原文参照が必要である。"
-   }
-  },
-  {
-   "title": "Analyzing Spatial Learning Behavior and Cognitive Function in Aging Mice Using the Barnes Maze.",
-   "abstract": "Testing cognitive functions in aging rodents presents unique challenges. Aged mice may have deficits in senses and movement that require careful consideration. Further, the translatability of rodent behavior to the human condition is difficult to assess. However, deficits in spatial memory are seen in both rodents and humans with increasing age. Thus, tests of spatial memory could be reasonably argued to be the most translationally relevant. The Barnes maze was developed to test spatial learning and memory and can be evaluated in ways that are easily adaptable to many of the issues that affect older mice. There is a wide variety of protocols used with variations of almost every step. A protocol is described here that has been adapted to the needs of aged mice.",
-   "doi": "10.1007/978-1-0716-5703-4_8",
-   "pmid": "43024204",
-   "openalex_id": null,
-   "journal": "Methods in molecular biology (Clifton, N.J.)",
-   "published": "2027-01-01",
-   "cited_by": 0,
-   "authors": [
-    "Amy Christensen"
-   ],
-   "countries": [],
-   "terms": [
-    "Aging",
-    "Barnes maze",
-    "Mice",
-    "Spatial learning",
-    "Spatial memory",
-    "Animals",
-    "Mice",
-    "Aging",
-    "Maze Learning",
-    "Spatial Learning",
-    "Cognition",
-    "Spatial Memory",
-    "Behavior, Animal"
-   ],
-   "sources": [
-    "pubmed"
-   ],
-   "score": 0.65,
-   "score_detail": {
-    "recency": 1.0,
-    "keyword": 0.5,
-    "citations": 0.0,
-    "matched_keywords": [
-     "mice"
-    ]
-   },
-   "key": "doi:10.1007/978-1-0716-5703-4_8",
-   "url": "https://doi.org/10.1007/978-1-0716-5703-4_8",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43024204/",
-   "summary": {
-    "title_ja": "Barnesメイズを用いた老齢マウスの空間学習行動と認知機能の解析",
-    "summary_ja": "加齢に伴う空間記憶の低下はげっ歯類とヒトの双方で見られるため、空間記憶検査は加齢研究において翻訳性の高い手法と考えられている。本論文では、空間学習と記憶の評価に用いられるBarnesメイズについて、老齢マウスの感覚・運動機能の低下に対応できるよう調整されたプロトコルを解説している。アブストラクトによれば、このテストは多様な手順のバリエーションがあるため、老齢マウス向けの方法を示すことが主な目的である。",
-    "key_findings_ja": [
-     "空間記憶の低下は加齢したげっ歯類とヒトの両方で認められる",
-     "Barnesメイズは老齢マウスに起きやすい感覚・運動機能の問題に対応しやすい評価法である",
-     "老齢マウス向けに調整されたBarnesメイズのプロトコルを提示している"
-    ],
-    "method_ja": "Barnesメイズを用いた空間学習・記憶試験の具体的なプロトコルを、老齢マウスの特性に合わせて調整して記述している。アブストラクトには詳細な手順や数値条件は記載されていない。",
-    "significance_ja": "加齢による認知機能低下を、ヒトに翻訳しやすい空間記憶課題で評価するための実践的な手順を提供する点で意義がある。ただし本要約はアブストラクトに基づくものであり、具体的な結果は示されていない。"
-   }
-  },
-  {
-   "title": "40-Hz Transcranial Magneto-Acoustic Stimulation Restores Gamma Oscillations and Cognition in AD Mice with Lateral Entorhinal Cortex Involvement.",
-   "abstract": "BACKGROUND: Alzheimer's disease (AD) is associated with early disruption of gamma-band oscillations (30-80 Hz), which are critical for memory processing and cognitive function. Although 40 Hz gamma entrainment has shown therapeutic potential, the underlying circuit mechanisms, particularly the role of long-range entorhinal-hippocampal connectivity, remain incompletely understood.\nMETHODS: We applied 40 Hz transcranial magneto-acoustic stimulation (TMAS), a non-invasive neuromodulation technique that induces focal hippocampal microcurrents via Lorentz-force coupling, in 5xFAD mice. Spiking neural network (SNN) modeling, chemogenetic inhibition of lateral entorhinal cortex (LEC) neurons, in vivo electrophysiological recordings in the LEC and ventral CA1 (vCA1), fiber photometry, behavioral assessments, and neuropathological analyses were used to investigate the circuit mechanisms underlying TMAS-mediated gamma entrainment.\nRESULTS: 40 Hz TMAS increased hippocampal parvalbumin-positive (PV+) interneuron calcium activity, restored gamma oscillations, enhanced LEC-vCA1 synchrony, improved cognitive performance, and reduced β-amyloid deposition. Compared with AD+TMAS mice, AD+TMAS+V mice receiving chemogenetic inhibition of LEC neurons showed less pronounced improvements across these measures. In the SNN model, 40 Hz stimulation enhanced inhibitory synaptic activity and partially restored synchrony in the AD-like network. Removing modeled LEC-vCA1 connections attenuated these responses despite continued stimulation.\nCONCLUSION: The combined experimental and computational findings support LEC neuronal involvement in responses observed during 40 Hz TMAS in AD mice and suggest that the LEC-vCA1 circuit may contribute to the recovery of hippocampal gamma oscillations.",
-   "doi": "10.1016/j.brs.2026.103273",
-   "pmid": "43139093",
-   "openalex_id": null,
-   "journal": "Brain stimulation",
-   "published": "2026-12-04",
-   "cited_by": 0,
-   "authors": [
-    "Kai Zhu",
-    "Yuyan Guo",
-    "Yuqin Zhang",
-    "Ruru Wang",
-    "Shunqi Zhang"
-   ],
-   "countries": [],
-   "terms": [
-    "40 Hz gamma entrainment",
-    "Alzheimer’s disease",
-    "LEC–vCA1 circuit",
-    "transcranial magneto-acoustic stimulation"
-   ],
-   "sources": [
-    "pubmed"
-   ],
-   "score": 0.6357142857142857,
-   "score_detail": {
-    "recency": 0.971,
-    "keyword": 0.5,
-    "citations": 0.0,
-    "matched_keywords": [
-     "mice"
-    ]
-   },
-   "key": "doi:10.1016/j.brs.2026.103273",
-   "url": "https://doi.org/10.1016/j.brs.2026.103273",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43139093/",
-   "summary": {
-    "title_ja": "40 Hz経頭蓋磁気音響刺激は外側嗅内皮質の関与を伴うAD マウスのガンマ振動と認知を回復させる",
-    "summary_ja": "アルツハイマー病(AD)では早期からガンマ帯域(30-80 Hz)振動の障害が生じ、記憶処理に重要とされる。本研究では、5xFADマウスに対し、ローレンツ力により海馬に局所的な微小電流を誘導する非侵襲的神経修飾法である40 Hz経頭蓋磁気音響刺激(TMAS)を適用した。LEC(外側嗅内皮質)の化学遺伝学的抑制、LECとvCA1(腹側CA1)での生体内電気生理記録、スパイキングニューラルネットワーク(SNN)モデル等を用いて回路機構を検討した。その結果、TMASは海馬PV+介在ニューロンの活動を高め、ガンマ振動の回復、LEC-vCA1間の同期増強、認知機能の改善、β-アミロイド沈着の低減をもたらした。LEC抑制を加えた群では、これらの改善が弱まった。SNNモデルでもLEC-vCA1結合を除去すると刺激下でも応答が減弱した。",
-    "key_findings_ja": [
-     "40 Hz TMASは海馬PV+介在ニューロンのカルシウム活動を増加させ、ガンマ振動を回復させた",
-     "TMASはLEC-vCA1間の同期を強め、認知機能を改善し、β-アミロイド沈着を減少させた",
-     "LEC神経活動の化学遺伝学的抑制により、TMASによる改善効果は弱まった",
-     "SNNモデルでは、LEC-vCA1結合の除去により刺激下でも応答が減弱し、LEC-vCA1回路の関与が示唆された"
-    ],
-    "method_ja": "5xFADマウスに40 Hz TMASを適用し、LECの化学遺伝学的抑制、LECおよびvCA1での in vivo電気生理記録、ファイバーフォトメトリー、行動試験、神経病理解析を実施した。加えてSNNモデルで回路の寄与を計算論的に検討した。アブストラクトに記載のない詳細な数値や群構成は確認できない。",
-    "significance_ja": "非侵襲的な40 Hz刺激がADモデルで海馬ガンマ振動と認知を改善しうる回路機構の一端を示し、LEC-vCA1経路を標的とする治療的神経修飾の検討に示唆を与える。ただし動物モデルの結果であり、ヒトへの有効性は今後の検証が必要である。"
-   }
-  },
-  {
-   "title": "Mitigative effect of topical carnosol on imiquimod-induced model of psoriasis in male mice.",
-   "abstract": "Psoriasis is a chronic systemic disease characterized by immune mechanisms, environmental factors, and genetic susceptibility. It affects more than just the skin and is known to have a significant systemic impact due to its associated comorbidities. Pro-inflammatory cytokines primarily cause these comorbidities. Carnosol is an ortho-phenolic diterpene composed of an abietane carbon skeleton with hydroxyl groups at C-11 and C-12, as well as a lactone moiety across the B ring. Carnosol is a naturally occurring polyphenol that is created by the oxidative breakdown of carnosic acid and is present in many plants, including rosemary. It has been shown to have antioxidant, antimicrobial, antidiabetic, and cancer-fighting properties.Objectives To investigate the possible influence of two different concentrations of carnosol emulgel on psoriasis induced via imiquimod in mice.Methods Forty mice were randomly divided into five groups (8 mice per group). Group I served as the untreated control, while groups II-V received imiquimod to induce psoriasiform dermatitis for 8 days. Group II received imiquimod alone, whereas groups III-V received calcipotriol 0.005% ointment, carnosol 3% emulgel, or carnosol 5% emulgel, respectively, once daily for 8 days following the four-hour induction period.Results The findings of the present preclinical study suggest that topical carnosol (3% and 5%) may exert anti-psoriatic effects through its anti-inflammatory, antioxidant, and immunomodulatory properties. Further studies are warranted to confirm its efficacy and clinical applicability.Conclusion The findings of the present preclinical study suggest that topical carnosol (3% and 5%) may exert anti-psoriatic effects through its anti-inflammatory, antioxidant, and immunomodulatory properties. Further studies are warranted to confirm its efficacy and clinical applicability.",
-   "doi": "10.1007/s10735-026-11075-9",
-   "pmid": "43133048",
-   "openalex_id": null,
-   "journal": "Journal of molecular histology",
-   "published": "2026-12-04",
-   "cited_by": 0,
-   "authors": [
-    "Ahmed F Abed Mansoor",
-    "Aevan T Abd",
-    "Abdulla K Raheem",
-    "Firas Ghafil Abbas",
-    "Hayder Ridha-Salman"
-   ],
-   "countries": [],
-   "terms": [
-    "Antipsoriatic therapy",
-    "Carnosol",
-    "Imiquimod-induced",
-    "Immune-mediated diseases",
-    "Inflammation",
-    "Topical effect"
-   ],
-   "sources": [
-    "pubmed"
-   ],
-   "score": 0.6357142857142857,
-   "score_detail": {
-    "recency": 0.971,
-    "keyword": 0.5,
-    "citations": 0.0,
-    "matched_keywords": [
-     "mice"
-    ]
-   },
-   "key": "doi:10.1007/s10735-026-11075-9",
-   "url": "https://doi.org/10.1007/s10735-026-11075-9",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43133048/",
-   "summary": {
-    "title_ja": "イミキモド誘発性乾癬モデルマウスに対する外用カルノソールの緩和効果",
-    "summary_ja": "本研究は、イミキモドで誘発した雄マウスの乾癬様皮膚炎に対し、2種類の濃度のカルノソール乳剤ゲル（3%および5%）を外用した際の影響を調べた前臨床研究である。マウス40匹を5群（各8匹）に分け、対照群、イミキモドのみの群、カルシポトリオール0.005%軟膏群、カルノソール3%および5%乳剤ゲル群を設定し、8日間毎日外用した。結果として、外用カルノソールが抗炎症・抗酸化・免疫調節作用を介して抗乾癬効果を示す可能性が示唆されたが、効果と臨床応用性の確認にはさらなる研究が必要とされている。",
-    "key_findings_ja": [
-     "外用カルノソール（3%および5%）は、イミキモド誘発乾癬モデルに対して抗乾癬効果を示す可能性が示唆された",
-     "その作用機序として、抗炎症、抗酸化、免疫調節作用が関与する可能性が考えられている",
-     "効果の確証と臨床適用性の評価には追加研究が必要とされている"
-    ],
-    "method_ja": "雄マウス40匹を5群に分け、イミキモドを8日間塗布して乾癬様皮膚炎を誘導した。対照群を除く各群に、カルシポトリオール軟膏、カルノソール3%または5%乳剤ゲルを4時間の誘導後から毎日1回、8日間外用した。アブストラクトに記載された範囲での情報に基づく要約である。",
-    "significance_ja": "カルノソールは食用ハーブのローズマリーに含まれる天然ポリフェノールであり、外用による新たな抗乾癬治療の候補となりうることを示唆する。ただし本研究は前臨床の動物実験であり、ヒトでの有効性や安全性は未確認である。"
-   }
-  },
-  {
-   "title": "Early-Onset Saccular Dysfunction in DBA/2N Mice: Behavioral and Histological Evidence for a Time-Efficient Model of Vestibular Aging.",
-   "abstract": "OBJECTIVES: To characterize vestibular aging in DBA/2N mice, a strain known for early-onset hearing loss, and to identify behavioral and histological markers of otolith dysfunction.\nMETHODS: Twenty-five DBA/2N mice were examined at 1, 2, 4, and 6 months of age. Vestibular function was assessed using rotarod, open-field locomotion, tail-lift reflex, and a composite dysfunction score. Histological analyses of the utricle and saccule included hematoxylin-eosin staining for epithelial thickness and immunofluorescence for quantification of hair cell subtypes and ribbon synapses.\nRESULTS: By 6 months, DBA/2N mice exhibited significant vestibular dysfunction, including reduced tail-lift angles and decreased low head acceleration. Epithelial thickness remained unchanged; however, saccule-predominant degeneration was evident, with significant reduction of type I-associated hair cells and ribbon-synapse density, while subtle utricular involvement could not be excluded.\nCONCLUSIONS: DBA/2N mice develop early-onset saccular degeneration with functional and cellular alterations detectable by 6 months, preceding overt epithelial changes. Tail-lift angle and low head acceleration serve as sensitive behavioral markers of otolith dysfunction. These findings support the use of DBA/2N mice as a practical and time-efficient model for investigating vestibular aging and for testing therapeutic interventions.",
-   "doi": "10.1159/aud/abnag024",
-   "pmid": "43138182",
-   "openalex_id": null,
-   "journal": "Audiology & neuro-otology",
-   "published": "2026-12-04",
-   "cited_by": 0,
-   "authors": [
-    "Shinho Kang",
-    "Yonghee Kim",
-    "John Patrick Cuenca",
-    "So-Young Chang",
-    "Min Young Lee"
-   ],
-   "countries": [],
-   "terms": [],
-   "sources": [
-    "pubmed"
-   ],
-   "score": 0.6357142857142857,
-   "score_detail": {
-    "recency": 0.971,
-    "keyword": 0.5,
-    "citations": 0.0,
-    "matched_keywords": [
-     "mice"
-    ]
-   },
-   "key": "doi:10.1159/aud/abnag024",
-   "url": "https://doi.org/10.1159/aud/abnag024",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43138182/",
-   "summary": {
-    "title_ja": "DBA/2Nマウスにおける早期発症の球形嚢機能障害：前庭加齢の時間効率的モデルに向けた行動学的・組織学的証拠",
-    "summary_ja": "早期発症の難聴を示すDBA/2Nマウスの前庭加齢を特徴づけ、耳石器機能障害の行動学的・組織学的マーカーを同定することを目的とした研究である。1・2・4・6か月齢のマウス25匹を対象に、ロータロッド、オープンフィールド歩行、尾挙げ反射、複合機能障害スコアで前庭機能を評価し、卵形嚢と球形嚢についてHE染色による上皮厚の測定と免疫蛍光法による有毛細胞サブタイプおよびリボンシナプスの定量を行った。6か月齢では尾挙げ角度の低下と低頭部加速度の減少など有意な前庭機能障害が認められ、上皮厚は変化しなかったが、主に球形嚢の変性として I型関連有毛細胞とリボンシナプス密度の有意な減少が見られた。卵形嚢の関与は否定できないとされている。",
-    "key_findings_ja": [
-     "6か月齢のDBA/2Nマウスで尾挙げ角度の低下と低頭部加速度の減少など、有意な前庭機能障害が見られた",
-     "上皮厚は変化しなかったが、球形嚢を中心とした変性が認められた",
-     "球形嚢でI型関連有毛細胞とリボンシナプス密度が有意に減少していた",
-     "尾挙げ角度と低頭部加速度は耳石器機能障害に対する感度の高い行動学的マーカーとして示唆された"
-    ],
-    "method_ja": "DBA/2Nマウス25匹を1・2・4・6か月齢で評価し、ロータロッド、オープンフィールド、尾挙げ反射、複合スコアで前庭機能を測定した。組織学的には卵形嚢と球形嚢についてHE染色と免疫蛍光による有毛細胞サブタイプおよびリボンシナプスの定量を行った。",
-    "significance_ja": "DBA/2Nマウスは短期間で球形嚢の機能・細胞変化を示すため、前庭加齢の時間効率的なモデルとして、治療介入の検証に役立つ可能性がある。尾挙げ角度や低頭部加速度は、評価指標として利用できる可能性がある。"
-   }
-  },
-  {
-   "title": "Vantictumab, an anti-FZD antibody, Rescues the Osteopetrotic Bone Phenotypes in Heterozygous ADO mice.",
-   "abstract": "Autosomal Dominant Osteopetrosis (ADO) is a rare bone disorder caused by impaired osteoclast-mediated bone resorption, most commonly due to heterozygous mutations in CLCN7. We developed a Clcn7 p.G213R knock-in mouse model that recapitulates the human disease, enabling testing new therapies for ADO. Vantictumab (VAN), an anti-Frizzled monoclonal antibody that inhibits Wnt signaling, has been shown to significantly increase serum CTX levels in clinical trials, suggesting enhanced osteoclast activity. In this study, we evaluated the skeletal effects of a murine chimera of vantictumab, VAN, in 12-week-old female heterozygous ADO mice treated using a wide dose range (0.5-20 mg/kg) for short-term (1 month) and long-term (3 months) durations. Longitudinal DXA, μCT, serum bone turnover markers, and static and dynamic histomorphometry were performed. High-dose VAN (5 and 20 mg/kg) normalized whole-body and femoral aBMD, cortical and trabecular bone mass and structure in ADO mice by 1 month but caused pronounced effects on these measurements with continued treatment, resulting in values below wild-type levels by 3 months. In contrast, low-dose VAN treatment (0.5 mg/kg) restored aBMD, trabecular bone mass and microarchitecture without compromising cortical bone mass and structure, or bone formation parameters. Static histomorphometry revealed no significant changes in osteoblast or osteoclast numbers across treatment groups. High-dose VAN treatment (20 mg/kg) altered bone turnover markers in ADO mice at early time points, significantly increasing TRAPc5b at weeks 2 and 4, and decreasing P1NP levels at week 4. In addition, a trend for increased CTX/TRAPc5b ratio was observed for VAN treatment groups pooled at month 3 in ADO mice, suggesting enhanced osteoclast activity. Collectively, these results demonstrate that VAN treatment rescued the osteopetrotic bone phenotypes in ADO heterozygous mice in a dose- and duration-dependent manner, and these findings support clinical investigation of VAN in patients with ADO.",
-   "doi": "10.1093/jbmr/zjag175",
-   "pmid": "43130971",
-   "openalex_id": "https://openalex.org/W7242381753",
-   "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
-   "published": "2026-12-03",
-   "cited_by": 0,
-   "authors": [
-    "Imranul Alam",
-    "Victoria Smith",
-    "Rita L Gerard-O'Riley",
-    "Dena Acton",
-    "Kurstin Thompson"
-   ],
-   "countries": [
-    "US"
-   ],
-   "terms": [
-    "Bone Metabolism and Diseases"
-   ],
-   "sources": [
-    "openalex",
-    "pubmed"
-   ],
-   "score": 0.6214285714285714,
-   "score_detail": {
-    "recency": 0.943,
-    "keyword": 0.5,
-    "citations": 0.0,
-    "matched_keywords": [
-     "mice"
-    ]
-   },
-   "key": "doi:10.1093/jbmr/zjag175",
-   "url": "https://doi.org/10.1093/jbmr/zjag175",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43130971/",
-   "summary": {
-    "title_ja": "ヘテロ接合型ADOマウスの骨石化表現型をレスキューする抗FZD抗体ヴァンティクツマブ",
-    "summary_ja": "常染色体優性骨石化症(ADO)は、CLCN7のヘテロ接合変異による破骨細胞性骨吸収障害を特徴とする希少骨疾患である。本研究では、ヒト疾患を再現するClcn7 p.G213R ノックインマウスを用い、Wntシグナルを阻害する抗Frizzled抗体ヴァンティクツマブ(VAN)のマウス版キメラ抗体を、12週齢の雌マウスに0.5〜20 mg/kgの広範な用量で1か月(短期)および3か月(長期)投与して骨への影響を評価した。高用量(5および20 mg/kg)は1か月時点で全身および大腿骨の面積骨密度、皮質骨・海綿骨の量と構造を野生型レベルに正常化したが、3か月継続すると野生型未満まで変化した。低用量(0.5 mg/kg)は皮質骨や骨形成指標を損なわずに、海綿骨量と微細構造を回復させた。高用量では早期にTRAPc5bの上昇とP1NPの低下がみられ、3か月時点ではCTX/TRAPc5b比の上昇傾向が認められた。",
-    "key_findings_ja": [
-     "高用量VAN(5および20 mg/kg)は1か月でADOマウスの全身・大腿骨aBMDと骨量・構造を正常化した",
-     "高用量を継続すると3か月時点で値が野生型を下回った",
-     "低用量VAN(0.5 mg/kg)は皮質骨や骨形成を損なわず海綿骨を回復させた",
-     "静的組織形態計測では骨芽細胞・破骨細胞数に有意な変化はなかった",
-     "高用量VAN(20 mg/kg)では早期にTRAPc5bが上昇し、P1NPが4週で低下した"
-    ],
-    "method_ja": "ヘテロ接合型Clcn7 p.G213R ノックインマウスの12週齢雌に、VANの0.5〜20 mg/kgを1か月および3か月投与した。DXA、μCT、血清骨代謝マーカー、静的・動的組織形態計測で評価した。",
-    "significance_ja": "VANは用量・投与期間に依存してADOの骨表現型を改善し、臨床試験での骨吸収マーカー上昇と整合する結果であった。本結果はADO患者へのVANの臨床応用研究を支持するものである。"
-   }
-  },
-  {
-   "title": "Transcriptional retention induced by distinct intermittent fasting regimens in visceral adipose tissue and hypothalamic nuclei of mice.",
-   "abstract": "BACKGROUND: Intermittent fasting (IF) remodels whole‑body metabolism. Whether distinct IF regimens trigger metabolic memory manifested as persistent transcriptional changes in adipose‑derived stem cells (ADSCs) and hypothalamic arcuate‑paraventricular nucleus (ARC‑PVN) remains unclear.\nMETHODS: Male C57BL/6J mice underwent long‑term 12 h time‑restricted feeding (IF12) or alternate‑day fasting (IF24), followed by a 4‑week ad libitum (AL) refeeding phase to evaluate phenotype persistence or reversal. We assessed systemic metabolism and performed RNA‑seq on subcutaneous and visceral ADSCs, as well as hypothalamic ARC and PVN.\nRESULTS: Long‑term IF12 lowered serum lipids independent of weight loss; long‑term IF24 induced weight loss and lower blood glucose with limited lipid‑regulating effects. Most metabolic phenotypes reverted to baseline after AL refeeding, except for sustained weight loss in IF24 mice. Hepatic glucose‑ and lipid‑associated gene expression alterations were reversible. Visceral ADSCs from IF12+AL mice exhibited transcriptional retention of matrix‑remodeling and cell‑fate‑related pathways, whereas IF24‑provoked transcriptomic changes were largely reversible. Persistent transcriptional signatures were also identified in ARC and PVN exclusively under IF12, with PVN displaying more extensive transcriptomic alterations than ARC.\nCONCLUSIONS: Our findings demonstrate regimen‑specific, tissue‑level transcriptional retention in visceral ADSCs and hypothalamic nuclei after IF cessation in male mice. Long‑term IF12, rather than IF24, produces persistent transcriptional signatures post‑refeeding. This work supports further functional studies to dissect the metabolic consequences of these retained signatures, and offers clues for developing tailored IF strategies for healthy individuals.",
-   "doi": "10.1016/j.jnutbio.2026.110563",
-   "pmid": "43132142",
-   "openalex_id": "https://openalex.org/W7242411622",
-   "journal": "The Journal of nutritional biochemistry",
-   "published": "2026-12-03",
-   "cited_by": 0,
-   "authors": [
-    "Yannan Zhang",
-    "Yi Xiao",
-    "Longxiang Sheng",
-    "Zheng Li",
-    "Changhao Xu"
-   ],
-   "countries": [],
-   "terms": [
-    "adipose-derived stem cells",
-    "arcuate nucleus",
-    "intermittent fasting",
-    "paraventricular nucleus",
-    "transcriptional retention"
-   ],
-   "sources": [
-    "pubmed"
-   ],
-   "score": 0.6214285714285714,
-   "score_detail": {
-    "recency": 0.943,
-    "keyword": 0.5,
-    "citations": 0.0,
-    "matched_keywords": [
-     "mice"
-    ]
-   },
-   "key": "doi:10.1016/j.jnutbio.2026.110563",
-   "url": "https://doi.org/10.1016/j.jnutbio.2026.110563",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43132142/",
-   "summary": {
-    "title_ja": "異なる間欠的断食法がマウスの内臓脂肪組織および視床下部核に誘導する転写的残存",
-    "summary_ja": "本研究は、12時間時間制限給餌(IF12)と隔日断食(IF24)という異なる間欠的断食(IF)が、脂肪由来幹細胞(ADSC)および視床下部の弓状核-室傍核(ARC-PVN)に持続的な転写変化(代謝記憶)を残すかを雄マウスで検討したものです。長期IF後に4週間の自由摂食(AL)へ戻し、表現型の持続と回復を評価し、皮下・内臓ADSCと視床下部ARC・PVNについてRNA-seqを実施しました。結論として、IF中止後に組織・レジメン特異的な転写的残存が内臓ADSCと視床下部核で認められ、特にIF12で持続的な転写シグネチャーが生じると報告しています。",
-    "key_findings_ja": [
-     "長期IF12は体重減少を伴わずに血清脂質を低下させた",
-     "長期IF24は体重減少と血糖低下を誘導したが、脂質への効果は限定的だった",
-     "AL再摂食後、IF24マウスの持続的体重減少を除き、多くの代謝表現型はベースラインに戻った",
-     "IF12+ALの内臓ADSCでは基質リモデリングや細胞運命関連経路の転写的残存が見られた一方、IF24による変化の多くは可逆的だった",
-     "持続的な転写シグネチャーはIF12に限ってARCとPVNで認められ、PVNの方がARCより広範な転写変化を示した"
-    ],
-    "method_ja": "雄のC57BL/6Jマウスに長期IF12またはIF24を負荷し、その後4週間ALで再摂食させた。全身代謝を評価し、皮下・内臓ADSCおよび視床下部ARC・PVNについてRNA-seqを行った。",
-    "significance_ja": "断食法の中止後にも組織レベルで転写変化が残ることを示し、代謝記憶の概念を支持する。今後、残存シグネチャーの機能的意義を検証し、健康な人に向けた個別化した断続的断食戦略の設計に示唆を与える可能性がある。"
-   }
-  },
-  {
-   "title": "Rapid development of high-penetrance gastric intestinal metaplasia in H. pylori-infected Myd88-deficient mice: A novel precancerous animal model.",
-   "abstract": "BACKGROUND: Reliable Helicobacter pylori-driven Gastric intestinal metaplasia (GIM) animal models are lacking; existing models exhibit long latency and low penetrance. We aimed to generate a mouse model of H. pylori-driven GIM with short latency and high penetrance.\nMETHODS: Wild-type (WT) and Myd88 knockout (Myd88-/-) mice were infected with the H. pylori SS1 strain. GIM development was assessed at 4, 10, and 16 weeks post-infection using histopathology, GIM scoring, qPCR, and multiplex immunofluorescence.\nRESULTS: At 4 weeks, Myd88-/- mice exhibited a \"high colonization, low inflammation\" phenotype, with higher bacterial loads (p < 0.05) and reduced IL-1β/IL-6 expression (p < 0.05) compared with WT mice. At 16 weeks, Myd88-/-+H. pylori mice showed significantly higher GIM scores (3.50 ± 2.07 vs. 1.00 ± 1.55, p < 0.05). The GIM modeling rate in Myd88-/- mice reached 83.33% at 16 weeks (vs. 33.33% in WT), with 60% of GIM-positive mice exhibiting diffuse lesions. CDX2 was markedly upregulated in Myd88-/-+H. pylori mice, and IL-11 expression correlated positively with CDX2 (r = 0.69, p < 0.05). Foxp3+ regulatory T cell density in Myd88-/-+H. pylori mice was 4.8-fold higher than in WT+H. pylori mice (1528 ± 693.6 vs. 317.4 ± 135.6 cells/mm2, p < 0.05) and correlated positively with GIM scores (r = 0.705, p < 0.05).\nCONCLUSIONS: We established an H. pylori-driven GIM mouse model on an Myd88-deficient background with rapid onset (16 weeks), high penetrance (83.33%), and diffuse involvement (60%), recapitulating key molecular and immune features of human GIM.",
-   "doi": "10.1002/ame2.70316",
-   "pmid": "43131144",
-   "openalex_id": "https://openalex.org/W7242419989",
-   "journal": "Animal models and experimental medicine",
-   "published": "2026-12-03",
-   "cited_by": 0,
-   "authors": [
-    "Qingqing Zhang",
-    "Tai Zhang",
-    "Di Wu",
-    "Zheng Wang",
-    "Fengyun Guo"
+    "Jibing Li",
+    "Xixi Cai",
+    "Ying Xue",
+    "Jiarui Liu",
+    "Weiping Mei"
    ],
    "countries": [
     "CN"
    ],
    "terms": [
-    "Helicobacter pylori",
-    "IL‐11",
-    "Myd88",
-    "animal model",
-    "gastric intestinal metaplasia",
-    "gastric precancerous lesion"
+    "6PPD-quinone",
+    "DNA stable-isotope probing",
+    "Droplet-shielded Raman-activated single-cell sorting",
+    "indigenous degraders",
+    "tire-wear contaminants",
+    "Biodegradation, Environmental",
+    "Escherichia coli",
+    "Soil Microbiology",
+    "Spectrum Analysis, Raman",
+    "emerging contaminants",
+    "soil microbes",
+    "DNA stable isotope probing",
+    "cell viability",
+    "Bordetella",
+    "Brucella",
+    "cytochrome P450",
+    "catechol metabolism",
+    "roadside soils",
+    "Microfluidic and Bio-sensing Technologies"
    ],
    "sources": [
+    "openalex",
     "pubmed"
    ],
-   "score": 0.6214285714285714,
+   "score": 0.4928571428571429,
    "score_detail": {
-    "recency": 0.943,
+    "recency": 0.686,
     "keyword": 0.5,
     "citations": 0.0,
     "matched_keywords": [
-     "mice"
+     "6PPDQ"
     ]
    },
-   "key": "doi:10.1002/ame2.70316",
-   "url": "https://doi.org/10.1002/ame2.70316",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131144/",
+   "key": "doi:10.1021/acs.est.6c11891",
+   "url": "https://doi.org/10.1021/acs.est.6c11891",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43076732/",
    "summary": {
-    "title_ja": "H. pylori感染Myd88欠損マウスにおける高浸透率の胃腸上皮化生の急速な発生：新規前がん動物モデル",
-    "summary_ja": "H. pylori由来の胃腸上皮化生(GIM)を再現できる信頼性の高い動物モデルが不足しており、既存モデルは潜伏期間が長く浸透率が低い問題があった。本研究では、野生型(WT)とMyd88欠損(Myd88-/-)マウスにH. pylori SS1株を感染させ、4・10・16週時点でGIMの発生を組織病理、GIMスコア、qPCR、多重免疫蛍光で評価した。Myd88-/-マウスでは短期間で高い定着と低い炎症を示し、16週時点でGIMスコアとGIM陽性率が高く、CDX2上昇やIL-11とCDX2の相関、Foxp3+制御性T細胞の増加も認められた。",
+    "title_ja": "微細孔アレイ内の液滴シールドによるラマン活性化細胞選別：新興汚染物質分解微生物の回収率向上",
+    "summary_ja": "本研究は、タイヤ摩耗由来の新興汚染物質6PPD-キノン（6PPDQ）の生物分解に関与する土壌在来微生物を、生存率を保ったまま回収する手法を開発したものである。単層マイクロポアアレイチップを用い、個々の細胞をピコリットル規模の水滴内に閉じ込めてラマン表現型解析とレーザー射出を行う液滴シールド型ラマン活性化細胞選別（droplet-shielded RACS）を構築した。選別後の培養成功率は、大腸菌で13.9%から95.6%、13C標識6PPDQを同化する土壌細胞で6.67%から36.7%に向上した。これにより回収されたBordetella属およびBrucella属の在来分解菌は、純粋培養で分解能が確認され、DNA-SIPや単一細胞ゲノム解析でも関連する代謝遺伝子の存在が示唆された。",
     "key_findings_ja": [
-     "4週時点でMyd88-/-マウスは菌定着が高く(p<0.05)、IL-1β・IL-6発現が低かった(p<0.05)。",
-     "16週時点でMyd88-/-+H. pylori群のGIMスコアはWT+H. pylori群より高かった(3.50±2.07 vs 1.00±1.55, p<0.05)。",
-     "Myd88-/-マウスのGIM造模率は16週で83.33%(WTは33.33%)、GIM陽性例の60%がびまん性病変を示した。",
-     "IL-11とCDX2の発現は正の相関を示し(r=0.69)、Foxp3+制御性T細胞密度はMyd88-/-+H. pylori群でWT+H. pylori群の約4.8倍で、GIMスコアと正の相関を示した(r=0.705)。"
+     "液滴シールドにより、大腸菌の選別後培養成功率は13.9%から95.6%に上昇した（本研究の条件下）",
+     "13C-6PPDQを同化する土壌細胞の培養成功率は6.67%から36.7%に向上した",
+     "1001および1668 cm-1の同位体赤方偏移により、13C由来炭素を同化した細胞を識別できた",
+     "Bordetella属およびBrucella属の在来6PPDQ分解菌を回収し、純粋培養で分解能を確認した"
     ],
-    "method_ja": "野生型とMyd88欠損マウスにH. pylori SS1株を感染させ、4、10、16週後に組織病理学的評価、GIMスコアリング、qPCR、多重免疫蛍光染色によりGIM発生を解析した。",
-    "significance_ja": "Myd88欠損を背景とするH. pylori誘発GIMモデルは、短い潜伏期間と高い浸透率を示し、ヒトGIMの分子・免疫学的特徴を再現する可能性があり、胃がん前駆病変の機序研究や予防・治療法の評価に有用と考えられる。"
+    "method_ja": "単層マイクロポアアレイチップ上で細胞を液滴に封入し、ラマン表現型解析とレーザー射出による選別を行った。土壌試料に13C標識6PPDQを添加し、同位体シフトを指標に分解関連細胞を選別して培養した。DNA-SIPと単一細胞ゲノム増幅・配列解析で代謝遺伝子を検討した。",
+    "significance_ja": "生存率を保った単一細胞選別により、環境中の機能微生物を培養して機能解析まで行える道筋を示した。道路沿い土壌における6PPDQの生物的減衰を担う在来微生物の理解や、新興汚染物質の生物修復戦略の検討に役立つ可能性がある。"
+   }
+  },
+  {
+   "title": "Partition-Buffered Leaching of 6PPD-Quinone from Tire Wear Particles.",
+   "abstract": "6PPD-quinone (6PPDQ; N-(1,3-dimethylbutyl)-N'-phenyl-p-phenylenediamine-quinone) forms on tire-derived solid surfaces, including those of intact tires and environmentally dispersed tire wear particles (TWPs), yet its leaching kinetics remain insufficiently characterized for confident use in watershed and coastal fate-and-transport models. Here, we conducted time-resolved saturated column leaching experiments to quantify 6PPDQ leaching from lab-generated TWPs and to derive a physically based parametrization. Across hour-to-month observation windows, TWPs exhibited sustained, nearly linear 6PPDQ release (α ≈ 1) and weak particle-size scaling of the characteristic time scale, inconsistent with whole-particle Fickian diffusion. We tested a mechanistic hypothesis that strong TWP-water partitioning buffers aqueous concentrations and limits 6PPDQ mass export. Using a well-mixed column reactor (WMCR) representation, we estimated the TWP-water partition coefficient Ksw for the columns. The regression yielded log10 Ksw = 4.37 ± 0.22. Building on this mechanistic interpretation, we derived a Newtonian first-order leaching term suitable for hydrologic and coastal modeling. A two-compartment formulation further indicated that the TWP concentration, cTWP, strongly controls the apparent fraction of 6PPDQ released to the dissolved phase. These findings may help explain variability across prior leaching studies while bridging inconsistencies between experimental and field measurements.",
+   "doi": "10.1021/acs.est.6c08101",
+   "pmid": "43076752",
+   "openalex_id": "https://openalex.org/W7225814538",
+   "journal": "Environmental science & technology",
+   "published": "2026-11-24",
+   "cited_by": 0,
+   "authors": [
+    "Yicheng Huang",
+    "Marlee L Brown",
+    "Melissa Gonzalez",
+    "Edward P Kolodziej",
+    "Zhaoqing Yang"
+   ],
+   "countries": [
+    "US"
+   ],
+   "terms": [
+    "6PPD-quinone",
+    "TWP-water partition",
+    "leaching kinetics",
+    "tire wear particles",
+    "Rubber",
+    "Kinetics",
+    "Particle Size",
+    "Phenylenediamines",
+    "Quinones",
+    "Benzoquinones",
+    "partition coefficient",
+    "particle size scaling",
+    "Fickian diffusion",
+    "two-compartment model",
+    "watershed modeling",
+    "Microplastics and Plastic Pollution"
+   ],
+   "sources": [
+    "openalex",
+    "pubmed"
+   ],
+   "score": 0.4928571428571429,
+   "score_detail": {
+    "recency": 0.686,
+    "keyword": 0.5,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPDQ"
+    ]
+   },
+   "key": "doi:10.1021/acs.est.6c08101",
+   "url": "https://doi.org/10.1021/acs.est.6c08101",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43076752/",
+   "summary": {
+    "title_ja": "タイヤ摩耗粒子からの6PPD-キノンのパーティション緩衝溶出",
+    "summary_ja": "本研究は、タイヤ摩耗粒子(TWP)から6PPD-キノン(6PPDQ)が水中へ溶出する挙動を、飽和カラム溶出実験により時間分解して定量した。時間スケールは数時間から数か月に及び、溶出はほぼ線形(α≈1)で、特性時間の粒径依存性は弱く、粒子全体の Fick 拡散では説明できなかった。TWPと水の強い分配が水相濃度を緩衝し、6PPDQの質量輸送を制限するという仮説を立て、よく混合されたカラム反応器(WMCR)モデルで分配係数 Ksw を推定した。",
+    "key_findings_ja": [
+     "TWPからの6PPDQ溶出はほぼ線形で、粒子全体の Fick 拡散モデルとは一致しない",
+     "特性時間の粒径依存性は弱い",
+     "TWP-水分配係数の対数値は log10 Ksw = 4.37 ± 0.22 と推定された",
+     "二区画モデルでは、TWP濃度 cTWP が溶存相へ放出される見かけの割合を強く支配することが示された"
+    ],
+    "method_ja": "室内で生成したTWPを用い、飽和カラムで時間分解溶出実験を行った。WMCR表現により分配係数を推定し、その機構解釈に基づいて水文・沿岸モデルに使える一次の溶出項を導出した。アブストラクトに基づく範囲では、具体的な試料数や実験条件の詳細は不明である。",
+    "significance_ja": "6PPDQの溶出速度論を物理的に裏付けたパラメータ化は、流域や沿岸の移動・残留モデルへの組み込みを可能にし、既往研究の結果のばらつきや実験と現場観測の不一致の解明に寄与しうる。"
+   }
+  },
+  {
+   "title": "Elucidating organ-specific and cross-organ toxic effects of 6PPDQ in mice via integrated network toxicology and multi-omics analysis.",
+   "abstract": "N-(1,3-Dimethylbutyl)-N'-phenyl-p-phenylenediamine quinone (6PPDQ) is an emerging pollutant generated via environmental oxidation of tire-derived 6PPD. Although concerns have been raised about its potential toxicity, the organ-specific and cross-organ toxicological mechanisms in mammalian liver and kidney remain poorly understood. This study aimed to investigate the toxic mechanisms of 6PPDQ in the liver and kidney of mice, with a focus on elucidating both organ-specific damage and correlations in cross-organ toxicity. By integrating network toxicology with molecular docking, we identified potential targets associated with 6PPDQ-induced liver and kidney toxicity. In vivo assessments confirmed concurrent hepatic inflammation, redox imbalance, and renal edema. Multi-omics analysis revealed that 6PPDQ selectively disrupts hepatic arachidonic acid pathways as well as renal arginine metabolism and osmoregulation. Molecular and in vitro functional validations identified p53 and c-Fos as key transcriptional regulators coordinating these interconnected metabolic dysfunctions across organs. This study provides novel insights into the mechanisms of 6PPDQ-induced liver and kidney injury and contributes to the development of organ-specific and cross-organ biomarkers for toxicity caused by environmental pollutants.",
+   "doi": "10.1016/j.ecoenv.2026.121037",
+   "pmid": "43019659",
+   "openalex_id": "https://openalex.org/W7162198783",
+   "journal": "Ecotoxicology and environmental safety",
+   "published": "2026-11-13",
+   "cited_by": 0,
+   "authors": [
+    "Chao Wang",
+    "Shuting Zhong",
+    "Yuejia Wu",
+    "Yankeng Wang",
+    "Jiewei Deng"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "terms": [
+    "6PPDQ",
+    "Cross-organ",
+    "Multi-omics integration",
+    "Network toxicology",
+    "P53 and Fos",
+    "hepatotoxicity",
+    "nephrotoxicity",
+    "arachidonic acid metabolism",
+    "arginine metabolism",
+    "osmoregulation",
+    "p53",
+    "c-fos",
+    "redox imbalance",
+    "liver inflammation",
+    "renal edema",
+    "network toxicology",
+    "molecular docking",
+    "biomarkers of toxicity",
+    "Environmental Toxicology and Ecotoxicology"
+   ],
+   "sources": [
+    "openalex",
+    "pubmed"
+   ],
+   "score": 0.4857142857142857,
+   "score_detail": {
+    "recency": 0.371,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPDQ"
+    ]
+   },
+   "key": "doi:10.1016/j.ecoenv.2026.121037",
+   "url": "https://doi.org/10.1016/j.ecoenv.2026.121037",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43019659/",
+   "summary": {
+    "title_ja": "マウスにおける6PPDQの臓器特異的および臓器間毒性の解明：ネットワーク毒性学とマルチオミクス解析の統合",
+    "summary_ja": "タイヤ由来の6PPDが環境中で酸化されて生じる新興汚染物質6PPDQについて、マウスの肝臓と腎臓における毒性機構を、臓器特異的な損傷と臓器間の相関の両面から検討した。ネットワーク毒性学と分子ドッキングを組み合わせて標的候補を同定し、in vivo試験で肝臓の炎症、酸化還元バランスの乱れ、腎臓の浮腫を確認した。マルチオミクス解析とin vitro機能実験により、p53とc-Fosが両臓器の代謝異常を連動させる転写調節因子として示唆された。",
+    "key_findings_ja": [
+     "6PPDQは肝臓でアラキドン酸経路を選択的に撹乱する",
+     "6PPDQは腎臓でアルギニン代謝と浸透圧調節を撹乱する",
+     "肝臓の炎症、酸化還元の不均衡、腎臓の浮腫が生体内で確認された",
+     "p53とc-Fosが臓器間の代謝異常を連携させる主要な転写調節因子として同定された"
+    ],
+    "method_ja": "ネットワーク毒性学と分子ドッキングで6PPDQ関連の肝障害・腎障害の標的を探索し、マウスを用いたin vivo評価、マルチオミクス解析、in vitro機能検証を組み合わせた。アブストラクトには用量や動物数の詳細は記載されていない。",
+    "significance_ja": "6PPDQの哺乳類における臓器特異的・臓器間毒性の機構を示し、環境汚染物質による肝臓・腎臓障害のバイオマーカー開発に資する知見を提供する。"
+   }
+  },
+  {
+   "title": "Associations of 6PPD-Quinone Exposure with Macrophage-Related LYN, SOCS3, and TIMP2 Signatures in Cardiometabolic Multimorbidity.",
+   "abstract": "N-(1,3-Dimethylbutyl)-N'-phenyl-p-phenylenediamine quinone (6PPDQ) is a widespread tire-derived contaminant linked to cardiotoxicity and metabolic dysfunction, but its role in cardiometabolic multimorbidity (CMM) remains unclear. Using chronic kidney disease, type 2 diabetes, and ischemic heart disease as surrogate models, we combined network toxicology, multi-omics, machine learning, and molecular dynamics (MD) simulations to identify candidate common molecular drivers of 6PPDQ toxicity and CMM pathogenesis. LYN, SOCS3, and TIMP2 were consistently dysregulated across the three disorders. Docking and MD simulations indicated plausible 6PPDQ binding and relative conformational stability to all three proteins, without confirming actual binding or quantitative affinity ranking. Single-cell RNA-seq of diabetic cardiomyopathy (DCM) and diabetic nephropathy (DN) showed predominant enrichment of these targets in macrophages, while CellChat predicted disease-associated communication patterns (macrophage-fibroblast in DCM; macrophage-endothelial in DN). Dose-response screening identified 20 ng/mL-an estimated high-exposure dose under heavy pollution-as the peak-effect concentration for target-gene modulation and M1-marker (iNOS, CD80) induction; it was used thereafter, although extrapolation to typical exposure warrants caution. At this concentration, 6PPDQ induced RAW264.7 morphological remodeling, intracellular ROS accumulation, and M1-like polarization, characterized by upregulation of iNOS, CD80, LYN, and SOCS3, repression of TIMP2, and elevated proinflammatory cytokines (IL-6, TNF-α, IL-1β). These findings associate 6PPDQ-induced macrophage inflammation and ECM-related changes with coordinated LYN/SOCS3/TIMP2 dysregulation, providing a framework linking 6PPDQ exposure to CMM-related inflammatory-fibrotic signatures.",
+   "doi": "10.1016/j.envpol.2026.129550",
+   "pmid": "43051441",
+   "openalex_id": "https://openalex.org/W7235966653",
+   "journal": "Environmental pollution (Barking, Essex : 1987)",
+   "published": "2026-11-18",
+   "cited_by": 0,
+   "authors": [
+    "Yiyi Zhu",
+    "Wei Zhang",
+    "Xiaodan Wang",
+    "Cheng Zhang",
+    "Gaoshan Yang"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "terms": [
+    "6PPDQ",
+    "Cardiometabolic Multimorbidity",
+    "Experimental Validation",
+    "Machine Learning",
+    "Macrophages",
+    "Network Toxicology",
+    "6PPD-quinone",
+    "cardiometabolic multimorbidity",
+    "macrophage polarization",
+    "Lyn kinase",
+    "SOCS3",
+    "TIMP-2",
+    "diabetic cardiomyopathy",
+    "diabetic nephropathy",
+    "chronic kidney disease",
+    "ischemic heart disease",
+    "M1 macrophage polarization",
+    "extracellular matrix",
+    "oxidative stress",
+    "inflammation",
+    "fibrosis",
+    "network toxicology",
+    "molecular dynamics simulation",
+    "protein-ligand docking",
+    "Immunotoxicology and immune responses"
+   ],
+   "sources": [
+    "openalex",
+    "pubmed"
+   ],
+   "score": 0.40714285714285714,
+   "score_detail": {
+    "recency": 0.514,
+    "keyword": 0.5,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPDQ"
+    ]
+   },
+   "key": "doi:10.1016/j.envpol.2026.129550",
+   "url": "https://doi.org/10.1016/j.envpol.2026.129550",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43051441/",
+   "summary": {
+    "title_ja": "6PPDキノンへの曝露と、マクロファージ関連のLYN・SOCS3・TIMP2シグネチャーとの関連：心血管代謝多疾患における検討",
+    "summary_ja": "6PPDキノン（6PPDQ）はタイヤ由来の汚染物質で、心毒性や代謝機能障害との関連が示唆されているが、心血管代謝多疾患（CMM）への役割は不明である。本研究は慢性腎臓病、2型糖尿病、虚血性心疾患を代理モデルとして、ネットワーク毒性学、マルチオミクス、機械学習、分子動力学（MD）シミュレーションを組み合わせ、6PPDQ毒性とCMM発症に共通する分子ドライバー候補を探索した。LYN、SOCS3、TIMP2の3つの疾患すべてで一貫した発現異常が認められた。ドッキングとMDシミュレーションでは3タンパク質への結合可能性と構造的安定性が示されたが、実際の結合や定量的な親和性順位は確認されていない。糖尿病性心筋症と糖尿病性腎症の一細胞RNA-seqでは、これら標的はマクロファージに多く発現し、CellChatで疾患関連の細胞間コミュニケーションが予測された。RAW264.7細胞を用いた用量反応解析で20 ng/mLが標的遺伝子変動とM1マーカー誘導のピーク濃度とされ、この濃度で形態変化、活性酸素蓄積、M1様分極（iNOS、CD80上昇、TIMP2抑制、IL-6・TNF-α・IL-1βの増加）が観察された。ただし20 ng/mLは重汚染下での推定高曝露量であり、通常曝露への外挿には注意が必要である。",
+    "key_findings_ja": [
+     "6PPDQは20 ng/mLでRAW264.7マクロファージのM1様分極を誘導し、iNOS・CD80・LYN・SOCS3の上昇とTIMP2の抑制、炎症性サイトカインの増加を示した",
+     "LYN、SOCS3、TIMP2は慢性腎臓病・2型糖尿病・虚血性心疾患で共通して発現異常を示した",
+     "シングルセル解析では、これら標的は糖尿病性心筋症と糖尿病性腎症でマクロファージに主に濃縮されていた",
+     "ドッキングとMDシミュレーションは結合の可能性を示唆したが、実際の結合や親和性の順位は未検証である"
+    ],
+    "method_ja": "ネットワーク毒性学、マルチオミクス解析、機械学習で共通標的を抽出し、ドッキングとMDシミュレーションで結合可能性を評価した。単一細胞RNA-seqとCellChatで細胞間通信を解析し、RAW264.7細胞で用量反応とM1分極・ROS・炎症性サイトカインを検証した。",
+    "significance_ja": "6PPDQが、マクロファージを介した炎症と細胞外マトリックス関連の変化を通じて心血管代謝多疾患に寄与する可能性を示す分子的枠組みを提示する。ただし結果は主に計算解析と単一細胞株での検証に基づき、20 ng/mLは高曝露条件のため、実際の環境曝露リスクへの直接的な適用には慎重な検討が必要である。"
    }
   }
  ],
  "trend": {
-  "overview_ja": "今月のヒットはPubMed 5253件・OpenAlex 16500件で、6PPDQ関連の全件に対する検索キーワード一致は少数（PubMed 23件、OpenAlex 34件）にとどまる。全体ではマウス研究（mice）が大半を占め、6PPDQに直接言及する研究は限られている。国別ではCN、掲載誌では Scientific Reports、キーワードでは oxidative stress が多く、酸化ストレスや炎症を介した毒性評価の文脈が目立つ。",
+  "overview_ja": "今月は6PPDQ（6PPD-キノン）をテーマに、PubMed 23件・OpenAlex 34件がヒットした。full集計では6PPDQ関連キーワードが全件に含まれ、国別では中国が23件と最多、次いで米国6件。掲載誌はEnvironmental Science & Technology（5件）やEnvironmental Pollution（4件）が多い。研究内容は毒性機序（ネットワーク毒性学、マルチオミクス、酸化ストレス）、環境動態（タイヤ摩耗粒子からの溶出、土壌・河川・海洋堆積物での検出）、ヒットの健康影響（生殖毒性、神経発達、ヒト生体モニタリング）に広がっている。",
   "trends": [
    {
-    "title": "6PPDQのマウス毒性評価の出現",
-    "description": "全件（full）でのキーワード一致は6PPDQがPubMed 23件、OpenAlex 34件と少数だが、論文タイトルには6PPDQを直接扱う研究（経口曝露による卵母細胞・生殖能、臓器横断毒性のネットワーク毒性学、腸管のアミノ酸・プリン代謝撹乱など）が含まれる。"
+    "title": "毒性メカニズム解析（ネットワーク毒性学・マルチオミクス）",
+    "description": "fullのキーワードでは network toxicology が4件、6PPD-quinone 31件、oxidative stress 6件。複数臓器・疾患（腎臓、肝臓、卵巣、副腎皮質癌、糖尿病性腎症など）への予測標的解析が目立つ。"
    },
    {
-    "title": "酸化ストレス・炎症を軸とした機序研究",
-    "description": "full全体ではoxidative stress（1301件）、neuroinflammation（562件）、inflammation（498件）、reactive oxygen species（482件）が上位で、6PPDQ研究でも酸化ストレス・炎症経路が主要な評価軸となっている可能性がある。ただし6PPDQ特異的な件数は示されていない。"
+    "title": "発生・生殖毒性と行動影響",
+    "description": "ゼブラフィッシュや雌マウスを用いた生殖・発生影響の研究が複数あり（雄偏重の生殖毒性、卵母細胞の発達能、眼の障害など）。一方で成体ゼブラフィッシュでは行動影響が見られなかったとの報告もあり、結果は一様ではない。"
    },
    {
-    "title": "腸内細菌叢との関連",
-    "description": "full全体ではgut microbiota（844件）が高頻度で、タイトル中にも腸管代謝やマイクロbiomeを扱う研究がみられる。6PPDQと腸内環境の関係を調べる流れがうかがえるが、6PPDQ限定の集計ではない。"
+    "title": "タイヤ摩耗粒子・環境動態と環境リスク",
+    "description": "タイヤ摩耗粒子からの溶出、道路脇土壌・都市河川堆積物・マングローブでの分布、植物（小麦）への取り込みなど、環境中の挙動とリスク評価が継続的に扱われている。"
+   },
+   {
+    "title": "ヒト曝露と生体モニタリング",
+    "description": "中国の高齢者の体内曝露、妊娠期曝露と乳児の神経発達遅延の関連など、ヒトデータが増えつつある。"
+   },
+   {
+    "title": "腸内細菌・微生物応答",
+    "description": "海産二枚貝や魚類の腸内細菌、短鎖脂肪酸軸の関与、土壌微生物群集の変化など、微生物を介した影響の研究も見られる。"
    }
   ],
   "emerging_topics": [
-   "6PPDQの臓器横断・ネットワーク毒性学的評価",
-   "6PPDQ曝露による腸管代謝（アミノ酸・プリン代謝）撹乱",
-   "6PPDQ経口曝露と卵母細胞品質・生殖能への影響",
-   "マイクロプラスチック（ポリスチレンナノプラスチック）との複合曝露影響"
+   "マイクロプラスチックとの複合影響（ポリスチレンナノプラスチックとの共曝露）",
+   "ラマン活性細胞選別など、分解菌を探索する手法",
+   "6PPDQの水酸化代謝物の毒性差",
+   "バイオベース抗劣化剤など、代替素材の開発",
+   "気候ストレス（熱波）下での挙動変化"
   ],
-  "change_from_last_month_ja": "前月の集計はないため比較はできない。今月を基準値として記録する。",
-  "caveats_ja": "集計のmice件数は対象語が広く、6PPDQ研究の多くがマウス実験であることを示すにすぎない可能性がある。top_termsやtop_countries等はサンプル（関連度上位約867件）に基づくため、6PPDQ特化の傾向とは限らない。タイトル一覧には「Abstract Supplement」など6PPDQと無関係な論文が多数含まれ、検索ノイズが大きい。6PPDQ固有の件数はfullのkeyword_countsに限られる。"
+  "change_from_last_month_ja": "前月のデータがないため、比較は行えない。",
+  "caveats_ja": "集計のtop_terms等の多くは関連度上位のサンプル（分析対象4件）に基づくため、件数は少なく偏りがあり得る。全体の傾向はfull集計（ヒット全件）を優先して解釈すべきである。国別件数は著者所属等に基づく推定であり、論文数の正確な比率を示すものではない。また、タイトル一覧にはタイヤ由来物質全般や6PPD以外の化合物を扱う論文も含まれる。"
  },
  "usage": {
-  "input_tokens": 35126,
-  "output_tokens": 8859
+  "input_tokens": 13875,
+  "output_tokens": 4475
  }
 }
