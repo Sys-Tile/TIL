@@ -2,11 +2,11 @@
  "reports": [
   {
    "id": "2026-12",
-   "theme": "6PPDQ",
-   "generated_at": "2026-12-05T12:14:03+00:00",
-   "paper_count": 0,
-   "analyzed": 0,
-   "headline": "今月の検索（6PPDQ AND respiratory、動物実験のみ）では、ヒット件数はOpenAlexの3件のみで、PubMedは0件でした。3件中の用語はいずれも6PPD-quinone（6PPDQ）に関するもので、タイヤ摩耗由来の環境"
+   "theme": "6PPD-quinon",
+   "generated_at": "2026-12-05T12:21:14+00:00",
+   "paper_count": 10,
+   "analyzed": 15,
+   "headline": "今月のヒットは6PPD関連で合計50件（PubMed 16件、OpenAlex 34件）。動物実験に限定した解析対象は15件で、ゼブラフィッシュを中心とした毒性試験が多い。6PPD-quinone（6PPD-Q）による酸化ストレス、アポトー"
   }
  ]
 }

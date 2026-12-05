@@ -1,22 +1,19 @@
 {
  "id": "2026-12",
- "theme": "6PPDQ",
+ "theme": "6PPD-quinon",
  "keywords": [
-  "6PPDQ",
-  "respiratory"
+  "6PPD"
  ],
  "query": {
   "any_of": [
-   "6PPDQ"
+   "6PPD"
   ],
-  "all_of": [
-   "respiratory"
-  ],
+  "all_of": [],
   "study_type": "animal",
   "study_mode": "only",
-  "text": "6PPDQ AND respiratory［動物実験のみ］"
+  "text": "6PPD［動物実験のみ］"
  },
- "generated_at": "2026-12-05T12:14:03+00:00",
+ "generated_at": "2026-12-05T12:21:14+00:00",
  "period": {
   "from": "2026-10-31",
   "to": "2026-12-05"
@@ -24,35 +21,324 @@
  "model": "claude-haiku-5-5",
  "stats": {
   "source_hits": {
-   "pubmed": 0,
-   "openalex": 3,
-   "pubmed_fetched": 0,
-   "openalex_fetched": 3
+   "pubmed": 16,
+   "openalex": 34,
+   "pubmed_fetched": 16,
+   "openalex_fetched": 34
   },
-  "analyzed": 0,
-  "keyword_counts": {},
-  "top_terms": [],
-  "top_journals": [],
-  "top_countries": [],
+  "analyzed": 15,
+  "keyword_counts": {
+   "6PPD": 15
+  },
+  "top_terms": [
+   [
+    "6ppd-quinone",
+    9
+   ],
+   [
+    "zebrafish",
+    8
+   ],
+   [
+    "oxidative stress",
+    7
+   ],
+   [
+    "animals",
+    5
+   ],
+   [
+    "apoptosis",
+    4
+   ],
+   [
+    "phenylenediamines",
+    4
+   ],
+   [
+    "benzoquinones",
+    4
+   ],
+   [
+    "6ppd",
+    3
+   ],
+   [
+    "environmental toxicology and ecotoxicology",
+    3
+   ],
+   [
+    "microplastics and plastic pollution",
+    3
+   ],
+   [
+    "water pollutants, chemical",
+    3
+   ],
+   [
+    "akkermansia muciniphila",
+    2
+   ],
+   [
+    "6ppd-q",
+    2
+   ],
+   [
+    "network toxicology",
+    2
+   ],
+   [
+    "nanoplastics",
+    2
+   ],
+   [
+    "short-chain fatty acids",
+    2
+   ],
+   [
+    "spermatogenesis",
+    2
+   ],
+   [
+    "hypothalamic-pituitary-gonadal axis",
+    2
+   ],
+   [
+    "environmental pollutants",
+    2
+   ],
+   [
+    "risk assessment",
+    2
+   ],
+   [
+    "neurotoxicity",
+    2
+   ],
+   [
+    "reactive oxygen species",
+    2
+   ],
+   [
+    "granulosa cell apoptosis",
+    2
+   ],
+   [
+    "zebrafish larvae",
+    2
+   ],
+   [
+    "tire wear particles",
+    2
+   ],
+   [
+    "oral drug delivery",
+    1
+   ],
+   [
+    "bile acid metabolism",
+    1
+   ],
+   [
+    "hyaluronic acid coating",
+    1
+   ],
+   [
+    "ppar signaling",
+    1
+   ],
+   [
+    "gut–gonad axis",
+    1
+   ],
+   [
+    "vitamin a metabolism",
+    1
+   ],
+   [
+    "sustained drug release",
+    1
+   ],
+   [
+    "reproductive disorders",
+    1
+   ],
+   [
+    "advanced drug delivery systems",
+    1
+   ],
+   [
+    "host-microbiome interactions",
+    1
+   ],
+   [
+    "living probiotics",
+    1
+   ],
+   [
+    "biohybrid materials",
+    1
+   ],
+   [
+    "paeoniflorin",
+    1
+   ],
+   [
+    "fecundity",
+    1
+   ],
+   [
+    "ferroptosis",
+    1
+   ]
+  ],
+  "top_journals": [
+   [
+    "Journal of hazardous materials",
+    2
+   ],
+   [
+    "Environmental pollution (Barking, Essex : 1987)",
+    2
+   ],
+   [
+    "Chemico-biological interactions",
+    2
+   ],
+   [
+    "Advanced healthcare materials",
+    1
+   ],
+   [
+    "ACS nano",
+    1
+   ],
+   [
+    "ACS environmental Au",
+    1
+   ],
+   [
+    "Ecotoxicology and environmental safety",
+    1
+   ],
+   [
+    "Journal of environmental sciences (China)",
+    1
+   ],
+   [
+    "Aquatic toxicology (Amsterdam, Netherlands)",
+    1
+   ],
+   [
+    "Pathophysiology : the official journal of the International Society for Pathophysiology",
+    1
+   ],
+   [
+    "Environmental science & technology",
+    1
+   ],
+   [
+    "Frontiers in Behavioral Neuroscience",
+    1
+   ]
+  ],
+  "top_countries": [
+   [
+    "CN",
+    10
+   ],
+   [
+    "CA",
+    3
+   ],
+   [
+    "US",
+    3
+   ],
+   [
+    "HK",
+    1
+   ],
+   [
+    "IT",
+    1
+   ],
+   [
+    "OM",
+    1
+   ],
+   [
+    "RU",
+    1
+   ],
+   [
+    "MO",
+    1
+   ],
+   [
+    "JP",
+    1
+   ]
+  ],
   "study_types": {
-   "動物実験": 0,
-   "ヒト研究（疫学・臨床）": 0,
-   "細胞実験（in vitro）": 0
+   "動物実験": 15,
+   "ヒト研究（疫学・臨床）": 3,
+   "細胞実験（in vitro）": 3
   },
   "full": {
    "keyword_counts_pubmed": {
-    "6PPDQ": 0
+    "6PPD": 16
    },
    "keyword_counts_openalex": {
-    "6PPDQ": 3
+    "6PPD": 34
    },
    "top_countries": [
     [
      "China",
+     19
+    ],
+    [
+     "United States",
+     4
+    ],
+    [
+     "United Kingdom",
+     3
+    ],
+    [
+     "Taiwan",
      2
     ],
     [
+     "Australia",
+     1
+    ],
+    [
      "Canada",
+     1
+    ],
+    [
+     "Switzerland",
+     1
+    ],
+    [
+     "Germany",
+     1
+    ],
+    [
+     "Spain",
+     1
+    ],
+    [
+     "Hong Kong",
+     1
+    ],
+    [
+     "Croatia",
+     1
+    ],
+    [
+     "Italy",
      1
     ],
     [
@@ -60,17 +346,137 @@
      1
     ],
     [
-     "United States",
+     "South Korea",
+     1
+    ],
+    [
+     "Macao",
+     1
+    ],
+    [
+     "Mexico",
+     1
+    ],
+    [
+     "Netherlands",
+     1
+    ],
+    [
+     "Oman",
+     1
+    ],
+    [
+     "Pakistan",
+     1
+    ],
+    [
+     "Russia",
      1
     ]
    ],
    "top_journals": [
     [
+     "Environmental Science & Technology",
+     3
+    ],
+    [
+     "Ecotoxicology and Environmental Safety",
+     2
+    ],
+    [
+     "Journal of Hazardous Materials",
+     2
+    ],
+    [
+     "Environmental Pollution",
+     2
+    ],
+    [
+     "Toxics",
+     2
+    ],
+    [
+     "Chemico-Biological Interactions",
+     2
+    ],
+    [
+     "International Journal of Molecular Sciences",
+     1
+    ],
+    [
+     "Integrated Environmental Assessment and Management",
+     1
+    ],
+    [
+     "Frontiers in Pharmacology",
+     1
+    ],
+    [
+     "BMC Medicine",
+     1
+    ],
+    [
+     "Environmental Toxicology and Chemistry",
+     1
+    ],
+    [
+     "Environment International",
+     1
+    ],
+    [
      "Aquatic Toxicology",
      1
     ],
     [
+     "Annals of Medicine",
+     1
+    ],
+    [
+     "Advanced Healthcare Materials",
+     1
+    ],
+    [
+     "Obstetrics & Gynecology Science",
+     1
+    ],
+    [
+     "Anthropocene",
+     1
+    ],
+    [
+     "Science",
+     1
+    ],
+    [
+     "Journal of Hazardous Materials Advances",
+     1
+    ],
+    [
+     "Results in Engineering",
+     1
+    ],
+    [
+     "HydroResearch",
+     1
+    ],
+    [
      "Journal of Environmental Exposure Assessment",
+     1
+    ],
+    [
+     "JÓVENES EN LA CIENCIA",
+     1
+    ],
+    [
+     "Next Sustainability",
+     1
+    ],
+    [
+     "Reviews in Aquaculture",
+     1
+    ],
+    [
+     "Environmental Science Processes & Impacts",
      1
     ],
     [
@@ -81,155 +487,870 @@
    "top_keywords": [
     [
      "6PPD-quinone",
-     3
-    ],
-    [
-     "anxiety-like behavior",
-     1
-    ],
-    [
-     "ATP depletion",
-     1
-    ],
-    [
-     "boldness",
-     1
-    ],
-    [
-     "brake wear particles",
-     1
-    ],
-    [
-     "climate stress",
-     1
-    ],
-    [
-     "combined exposure",
-     1
-    ],
-    [
-     "cytotoxicity",
-     1
-    ],
-    [
-     "dissolved oxygen",
-     1
-    ],
-    [
-     "dose-response relationship",
-     1
-    ],
-    [
-     "exposure assessment",
-     1
-    ],
-    [
-     "fish behavior",
-     1
-    ],
-    [
-     "freshwater ecotoxicity",
-     1
-    ],
-    [
-     "friction materials",
-     1
-    ],
-    [
-     "high temperature",
-     1
-    ],
-    [
-     "human health risk",
-     1
-    ],
-    [
-     "intracellular calcium signaling",
-     1
-    ],
-    [
-     "locomotor activity",
-     1
-    ],
-    [
-     "microplastic pollution",
-     1
-    ],
-    [
-     "mitochondrial dysfunction",
-     1
-    ],
-    [
-     "mitochondrial membrane potential",
-     1
-    ],
-    [
-     "non-exhaust emissions",
-     1
+     13
     ],
     [
      "oxidative stress",
-     1
+     8
     ],
     [
-     "ozone",
-     1
+     "zebrafish",
+     5
     ],
     [
-     "regenerative braking",
-     1
+     "apoptosis",
+     4
     ],
     [
-     "road dust resuspension",
-     1
+     "6PPD",
+     3
     ],
     [
-     "stormwater runoff",
-     1
+     "autophagy",
+     3
     ],
     [
-     "structure-toxicity relationship",
-     1
+     "environmental risk assessment",
+     3
     ],
     [
-     "tire wear",
-     1
+     "inflammation",
+     3
+    ],
+    [
+     "mitochondrial dysfunction",
+     3
+    ],
+    [
+     "network toxicology",
+     3
     ],
     [
      "tire wear particles",
-     1
+     3
+    ],
+    [
+     "aquatic ecotoxicology",
+     2
+    ],
+    [
+     "bioaccumulation",
+     2
+    ],
+    [
+     "climate change",
+     2
+    ],
+    [
+     "combined exposure",
+     2
+    ],
+    [
+     "cytotoxicity",
+     2
+    ],
+    [
+     "emerging contaminants",
+     2
+    ],
+    [
+     "endometrial receptivity",
+     2
+    ],
+    [
+     "environmental pollutants",
+     2
+    ],
+    [
+     "gut microbiota",
+     2
+    ],
+    [
+     "in vitro toxicity testing",
+     2
+    ],
+    [
+     "land use",
+     2
+    ],
+    [
+     "microplastics",
+     2
+    ],
+    [
+     "ovarian toxicity",
+     2
+    ],
+    [
+     "p-phenylenediamine",
+     2
+    ],
+    [
+     "persistent organic pollutants",
+     2
+    ],
+    [
+     "pesticides",
+     2
+    ],
+    [
+     "photoaging",
+     2
+    ],
+    [
+     "polystyrene nanoplastics",
+     2
+    ],
+    [
+     "prenatal exposure",
+     2
     ]
    ]
   }
  },
- "papers": [],
+ "papers": [
+  {
+   "title": "No behavioural effects of 24-hour 6PPD-quinone exposure in adult zebrafish (Danio rerio)",
+   "abstract": "Tire wear particles (TWPs) are an emergent class of microplastic pollution with numerous potential toxic by-products. Through stormwater runoff, TWPs and other pollutants are transported into nearby aquatic ecosystems where they elicit toxic effects on wildlife and contribute to ecosystem degredation. 6PPD-q, an environmental transformation product of 6PPD, is a toxicant identified in urban stormwater runoff that induces mortality in coho salmon at concentrations of 95 ng/L. The sub-lethal behavioural impact of this chemical has not been extensively studied in many fish species. Here, we used zebrafish (Danio rerio) to further examine this compound. In this study, adult zebrafish of two different age cohorts (5 months/7 months) were administered environmentally relevant concentrations of 6PPD-q (0.1, 1, and 10 μg/L) over a 24-h period, and behavior was assessed using locomotor, anxiety-like and boldness variables. These variables were quantified using the open field, novel object approach, and novel tank dive test. Control zebrafish showed differences in behaviour between the two cohorts, suggesting age-dependent behavioral differences. 6PPD-q did not produce dose-dependent behavioural effects in adult zebrafish in either cohort or sex. This study is a timely contribution to future determination of the toxic levels of 6PPD-q in freshwater environments.",
+   "doi": "10.3389/fnbeh.2026.1922316",
+   "pmid": null,
+   "openalex_id": "https://openalex.org/W7241983847",
+   "journal": "Frontiers in Behavioral Neuroscience",
+   "published": "2026-12-01",
+   "cited_by": 0,
+   "authors": [
+    "Matthew M. M. Harper",
+    "Ethan V. Hagen",
+    "Andréa L. Johnson",
+    "Brynn A. O’Connell",
+    "Yanbo Zhang"
+   ],
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "terms": [
+    "6PPD-quinone",
+    "tire wear particles",
+    "microplastic pollution",
+    "zebrafish",
+    "fish behavior",
+    "locomotor activity",
+    "anxiety-like behavior",
+    "boldness",
+    "stormwater runoff",
+    "dose-response relationship",
+    "freshwater ecotoxicity",
+    "Microplastics and Plastic Pollution"
+   ],
+   "sources": [
+    "openalex"
+   ],
+   "study_types": [
+    "animal",
+    "human"
+   ],
+   "score": 0.7428571428571429,
+   "score_detail": {
+    "recency": 0.886,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPD"
+    ]
+   },
+   "key": "doi:10.3389/fnbeh.2026.1922316",
+   "url": "https://doi.org/10.3389/fnbeh.2026.1922316",
+   "pubmed_url": null,
+   "summary": {
+    "title_ja": "成体ゼブラフィッシュ（Danio rerio）における24時間の6PPD-キノン曝露による行動影響の不在",
+    "summary_ja": "タイヤ摩耗粒子（TWP）由来の環境物質である6PPD-キノン（6PPD-q）は、都市雨水流出水に含まれ、コホーサーモンに致死影響を与えることが知られている。本研究では、成体ゼブラフィッシュの2つの年齢コホート（5か月齢と7か月齢）に環境関連濃度（0.1、1、10 μg/L）の6PPD-qを24時間投与し、運動活性、不安様行動、大胆さ（ボルドネス）を評価した。対照群では2コホート間で行動の違いが見られ、年齢依存的な行動差が示唆された。一方、6PPD-qは両コホート・両性のいずれにおいても用量依存的な行動影響を示さなかった。",
+    "key_findings_ja": [
+     "対照群では5か月齢と7か月齢のコホート間で行動に差があり、年齢依存的な行動差が示唆された",
+     "6PPD-qの24時間曝露（0.1、1、10 μg/L）は、成体ゼブラフィッシュの行動に用量依存的な影響を及ぼさなかった",
+     "この影響の不在は両コホートおよび両性で確認された",
+     "本研究は淡水環境における6PPD-qの毒性閾値の将来の決定に寄与するとされている"
+    ],
+    "method_ja": "成体ゼブラフィッシュ（5か月齢・7か月齢の2コホート）を6PPD-qの3濃度に24時間曝露し、オープンフィールド試験、新奇物体接近試験、新奇水槽ダイブ試験により運動活性、不安様行動、大胆さを評価した。",
+    "significance_ja": "6PPD-qは雨水流出水で魚類に致死影響を与える物質であるが、亜致死的な行動影響は十分に研究されていなかった。本研究は、短期・環境関連濃度では成体魚の行動に明確な影響がない可能性を示し、今後の毒性閾値評価や規制検討の基礎データとなる。"
+   }
+  },
+  {
+   "title": "Chronic co-exposure to nanoplastics and 6PPD triggers synergistic ocular toxicity via metabolic-redox reprogramming.",
+   "abstract": "The environmental ubiquity of nanoplastics and tire-derived contaminants like 6PPD poses emerging ecological risks, yet their chronic interactive neurotoxicity remains poorly understood. Here, we evaluated the toxicological impacts of chronic co-exposure to polystyrene nanoplastics (PS, 80 nm, 0.1 mg/L) and 6PPD (10 μg/L) on zebrafish from 20 to 80 days post-fertilization. Integrating phenomics, histopathology, and multi-omics, the results show PS nanoplastics functioned as Trojan-horse vectors, significantly accelerating ocular 6PPD bioaccumulation. This carrier-driven burden precipitated severe synergistic structural lesions, including internal lens fissures and inner nuclear layer (INL) edema, ultimately driving an additive functional breakdown in visual-motor tracking (OKR) and collective social cohesion. Mechanistically, co-exposure triggered profound metabolic-redox reprogramming characterized by additive non-enzymatic antioxidant exhaustion (GSH and T-AOC depletion) paired with the synergistic depletion of retinoic acid and pro-resolving lipids, alongside pro-apoptotic sphingolipid accumulation. This homeostatic collapse elicited synergistic reactive gliosis (Gfap), oligodendroglial failure (Olig2), and robust apoptotic activation ( cdkn1a , gadd45a , casp8 , and bax ). These findings highlight the necessity of incorporating particle-chemical vector dynamics into aquatic hazard identification, confirming that nanoplastic-pollutant mixtures present far greater ecological threats than individual contaminants alone.",
+   "doi": "10.1016/j.jhazmat.2026.144346",
+   "pmid": "43131824",
+   "openalex_id": "https://openalex.org/W7240234435",
+   "journal": "Journal of hazardous materials",
+   "published": "2026-11-27",
+   "cited_by": 0,
+   "authors": [
+    "Xiangqi Lu",
+    "Minyan Xu",
+    "Huimin Shen",
+    "Liang Yang",
+    "Yi Zheng"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "terms": [
+    "6PPD",
+    "Metabolic-redox reprogramming",
+    "Nanoplastics",
+    "Synergistic ocular toxicity",
+    "Trojan-horse effect",
+    "nanoplastics",
+    "polystyrene nanoplastics",
+    "ocular toxicity",
+    "zebrafish",
+    "antioxidant depletion",
+    "retinoic acid",
+    "sphingolipid accumulation",
+    "reactive gliosis",
+    "apoptosis",
+    "social cohesion",
+    "bioaccumulation",
+    "aquatic ecotoxicology",
+    "Microplastics and Plastic Pollution"
+   ],
+   "sources": [
+    "openalex",
+    "pubmed"
+   ],
+   "study_types": [
+    "animal"
+   ],
+   "score": 0.6857142857142857,
+   "score_detail": {
+    "recency": 0.771,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPD"
+    ]
+   },
+   "key": "doi:10.1016/j.jhazmat.2026.144346",
+   "url": "https://doi.org/10.1016/j.jhazmat.2026.144346",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131824/",
+   "summary": {
+    "title_ja": "ナノプラスチックと6PPDの慢性共暴露がもたらす、代謝・酸化還元再プログラミングを介した相乗的眼毒性",
+    "summary_ja": "ゼブラフィッシュを受精後20〜80日齢の期間、ポリスチレンナノプラスチック(80 nm、0.1 mg/L)と6PPD(10 μg/L)に慢性的に共暴露させ、その毒性影響を評価した。ナノプラスチックは「トロイの木馬」様の担体として働き、眼内の6PPD蓄積を著しく促進した。その結果、水晶体の内部裂隙や内顆粒層(INL)の浮腫といった構造的病変が相乗的に生じ、視運動反応(OKR)や集団の社会的結束性が相加的に低下した。機序として、非酵素性抗酸化物質(GSHやT-AOC)の枯渇、レチノイン酸や抑制性脂質の相乗的減少、アポトーシス促進性スフィンゴ脂質の蓄積が見られた。さらにGfapによる反応性グリオーシス、Olig2の機能不全、cdkn1a・gadd45a・casp8・baxによるアポトーシス活性化が相乗的に誘導された。",
+    "key_findings_ja": [
+     "PSナノプラスチックは眼組織への6PPD蓄積を有意に加速させた",
+     "共暴露により水晶体裂隙やINL浮腫など相乗的な構造的病変が生じた",
+     "OKRと集団の社会的結束性が相加的に低下した",
+     "GSHとT-AOCの枯渇、レチノイン酸・抑制性脂質の減少、スフィンゴ脂質の蓄積など代謝・酸化還元の再プログラミングが起きた",
+     "Gfap、Olig2、アポトーシス関連遺伝子の変化から、グリオーシスと神経細胞死の相乗的誘導が示唆された"
+    ],
+    "method_ja": "ゼブラフィッシュ(受精後20〜80日)を対象に、PS-NPs(80 nm、0.1 mg/L)と6PPD(10 μg/L)を単独および共暴露で慢性投与し、表現型解析、組織病理学、マルチオミクスを統合して評価した。対象地域や具体的な統計手法はアブストラクトには記載されていない。",
+    "significance_ja": "ナノプラスチックが汚染物質の担体として働き、単独よりも強い毒性を示す可能性を示した点で、水生生物の有害性評価に粒子と化学物質の相互作用を組み込む必要性を提起している。タイヤ由来の6PPDなど新興汚染物質のリスク評価に関わる知見である。"
+   }
+  },
+  {
+   "title": "Oxidatively treated polystyrene microplastics are associated with enhanced 6PPD-quinone-induced oxidative stress and caspase activation in fish gill and human neuronal cell models: A mechanistic in vitro study at supra-environmental concentrations.",
+   "abstract": "Urban runoff co-transports tire-derived contaminants such as 6PPD-quinone (6PPD-Q) and microplastics (MPs) into aquatic ecosystems, where oxidative weathering continuously alters plastic surface chemistry. This study investigated the individual and combined cytotoxic, oxidative, and apoptotic effects of 6PPD-Q (0.1 μM), pristine polystyrene MPs (5 μg/mL), and oxidized MPs (ox-MPs, 5 μg/mL; UV-C-treated, the degree of surface oxidation inferred from published dose-response data rather than confirmed analytically) using rainbow trout gill epithelial cells (RTgill-W1) and human neuroblastoma cells (SH-SY5Y). Following a 24 h exposure, cell viability, membrane integrity, intracellular ROS generation, antioxidant defenses (SOD, CAT, GPx, GST, total GSH), and caspase-3, -8, and -9 activities were evaluated. Both nominal concentrations exceed those typically reported in the field, and the design is therefore mechanistic and hypothesis-generating rather than environmentally realistic. Oxidized MPs exerted greater intrinsic cytotoxicity than pristine MPs in both cell models. Co-exposure with 6PPD-Q was associated with a stronger response characterized by marked ROS generation, severe depletion of glutathione-dependent defenses, and concurrent activation of caspase-3, -8 and -9, a biochemical pattern compatible with, but not confirmatory of, the engagement of both intrinsic and extrinsic apoptotic signalling, with neuroblastoma cells exhibiting heightened susceptibility. Multivariate analysis separated the adaptive responses of single exposures from the oxidative injury and caspase activation of the combinations. Overall, oxidative treatment of microplastic surfaces was associated with increased particle toxicity, and co-exposure with 6PPD-Q with more pronounced cellular injury, supporting the case for considering particle aging and mixture scenarios in environmental risk assessment.",
+   "doi": "10.1016/j.cbi.2026.112445",
+   "pmid": "43103728",
+   "openalex_id": "https://openalex.org/W7240233064",
+   "journal": "Chemico-biological interactions",
+   "published": "2026-11-27",
+   "cited_by": 0,
+   "authors": [
+    "Sergio Modafferi",
+    "Roberta Fusco",
+    "Luay Rashan",
+    "Anastasia Badaeva",
+    "Alexey Danilov"
+   ],
+   "countries": [
+    "IT",
+    "OM",
+    "RU"
+   ],
+   "terms": [
+    "Apoptosis",
+    "Emerging contaminants",
+    "Microplastics",
+    "Neurotoxicity",
+    "Oxidative stress",
+    "polystyrene microplastics",
+    "6PPD-quinone",
+    "oxidative weathering",
+    "microplastic aging",
+    "oxidative stress",
+    "apoptosis",
+    "caspase activation",
+    "reactive oxygen species",
+    "antioxidant defense",
+    "glutathione depletion",
+    "co-exposure toxicity",
+    "urban runoff",
+    "SH-SY5Y cells",
+    "neurotoxicity",
+    "environmental risk assessment",
+    "Microplastics and Plastic Pollution"
+   ],
+   "sources": [
+    "openalex",
+    "pubmed"
+   ],
+   "study_types": [
+    "animal",
+    "in_vitro"
+   ],
+   "score": 0.6857142857142857,
+   "score_detail": {
+    "recency": 0.771,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPD"
+    ]
+   },
+   "key": "doi:10.1016/j.cbi.2026.112445",
+   "url": "https://doi.org/10.1016/j.cbi.2026.112445",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43103728/",
+   "summary": {
+    "title_ja": "酸化処理されたポリスチレンマイクロプラスチックは、魚類のエラおよびヒト神経細胞モデルにおいて6PPD-キノン誘発性の酸化ストレスとカスパーゼ活性化を増強する：環境濃度を超える条件でのメカニズム的in vitro研究",
+    "summary_ja": "都市排水はタイヤ由来の6PPD-キノン（6PPD-Q）とマイクロプラスチック（MP）を水生生態系へ共輸送し、酸化的風化によりプラスチック表面の化学性が変化する。本研究では、ニジマスのエラ上皮細胞（RTgill-W1）とヒト神経芽細胞腫細胞（SH-SY5Y）を用い、6PPD-Q（0.1 μM）、未処理ポリスチレンMP（5 μg/mL）、UV-C処理による酸化MP（5 μg/mL）の単独および併用曝露による細胞毒性、酸化ストレス、アポトーシスを24時間後に評価した。酸化MPは両細胞系で未処理MPより強い固有毒性を示し、6PPD-Qとの併用では顕著なROS生成、グルタチオン系防御の著しい低下、カスパーゼ-3・-8・-9の同時活性化がみられ、神経芽細胞腫細胞でより感受性が高かった。なお用いた濃度は環境中の報告値を上回り、本研究は実環境を再現するものではなく仮説生成的な位置づけである。酸化は表面の酸化度をUV-C処理の既報用量反応から推定したもので、分析的には確認されていない。",
+    "key_findings_ja": [
+     "酸化処理MPは、両細胞モデルにおいて未処理MPより強い固有の細胞毒性を示した",
+     "6PPD-Qとの併用では、ROSの顕著な増加とグルタチオン依存性防御の激しい低下がみられた",
+     "併用曝露でカスパーゼ-3、-8、-9が同時に活性化し、内因性および外因性アポトーシス経路の関与を示唆する（確証はない）",
+     "神経芽細胞腫細胞（SH-SY5Y）は魚類エラ細胞より感受性が高かった"
+    ],
+    "method_ja": "RTgill-W1細胞とSH-SY5Y細胞に、6PPD-Q（0.1 μM）、未処理PS-MP、UV-C処理酸化PS-MP（いずれ5 μg/mL）を単独または併用して24時間曝露した。細胞生存率、膜完全性、細胞内ROS、SOD・CAT・GPx・GST・総GSH、カスパーゼ-3・-8・-9活性を測定し、多変量解析で応答を比較した。使用濃度は環境濃度を大きく上回る。酸化度は分析的ではなく既報データから推定された。",
+    "significance_ja": "マイクロプラスチックの表面酸化（エイジング）と6PPD-Qなどの混合物が、粒子の毒性を高めうることを示し、環境リスク評価でこれらを考慮する必要性を支持する。ただし高濃度・in vitro研究であるため、実環境への直接的な外挿には慎重さが求められる。"
+   }
+  },
+  {
+   "title": "Oral exposure to 6PPD-quinone compromises oocyte developmental competence and female fertility in mice.",
+   "abstract": "OBJECTIVE: 6PPD-quinone (6PPD-Q), an oxidative transformation product of the tire antioxidant 6PPD, is an emerging environmental contaminant detected in human biological samples. Recent studies have established direct 6PPD-Q toxicity in isolated oocytes and oxidative or endocrine effects in reproductive cell and developmental exposure models, but it remains unclear whether direct oral exposure of female mice produces measurable ovarian exposure and a continuous adverse trajectory from ovarian injury to impaired fertility.\nMETHODS: Female ICR mice received vehicle, 0.4 mg/kg 6PPD-Q or 4 mg/kg 6PPD-Q by oral gavage once daily for 30 days. We quantified ovarian 6PPD-Q and assessed follicular and ovarian injury, estrous cyclicity, stage-matched serum hormones, ovulated metaphase-II (MII) oocyte yield, fertilization, blastocyst formation, litter size, and oocyte ROS, mitochondrial membrane potential and spindle morphology. KGN cell experiments, including NAC co-treatment, were used to assess whether NAC co-treatment attenuated cellular injury, while ovarian RNA sequencing and targeted expression assays provided broader molecular context.\nRESULTS: Repeated oral exposure resulted in measurable ovarian 6PPD-Q and was accompanied by increased follicular atresia, granulosa-cell apoptosis and ovarian malondialdehyde, together with fewer primordial follicles and corpora lutea. Estrous cyclicity was disrupted, and stage-matched AMH and E2 concentrations were lower. Although ovulated MII-oocyte yield was preserved, fertilization and blastocyst formation declined, and high-dose exposure reduced litter size. This dissociation between oocyte quantity and reproductive outcome was accompanied by ROS accumulation, mitochondrial depolarization and spindle abnormalities in MII oocytes. In KGN cells, 6PPD-Q caused concentration-dependent injury, and NAC partially reduced apoptosis, ROS accumulation and mitochondrial depolarization. Ovarian transcriptomics indicated broader redox, metabolic and immune-inflammatory perturbations; reduced Nlrp2, Clstn3 and Nr1h4 expression was confirmed by qPCR and immunoblotting.\nCONCLUSIONS: Direct oral 6PPD-Q exposure in female mice was associated with a continuum from measurable ovarian exposure and follicular-endocrine injury to reduced oocyte developmental competence, preimplantation development and fertility. Oocyte redox and mitochondrial changes accompanied impaired competence, and NAC co-treatment partially attenuated KGN-cell injury.",
+   "doi": "10.1016/j.cbi.2026.112443",
+   "pmid": "43103730",
+   "openalex_id": "https://openalex.org/W7240208494",
+   "journal": "Chemico-biological interactions",
+   "published": "2026-11-27",
+   "cited_by": 0,
+   "authors": [
+    "Chengzi Huang",
+    "Junxiu Liu",
+    "Ke Zhou",
+    "Yan Lu",
+    "Yuhan Wang"
+   ],
+   "countries": [
+    "CN",
+    "MO"
+   ],
+   "terms": [
+    "6PPD-quinone",
+    "Granulosa cell apoptosis",
+    "Oocyte quality",
+    "Ovarian dysfunction",
+    "Oxidative stress",
+    "6PPD",
+    "environmental pollutants",
+    "female fertility",
+    "oocyte developmental competence",
+    "follicular atresia",
+    "granulosa cell apoptosis",
+    "estrous cyclicity",
+    "mitochondrial depolarization",
+    "reactive oxygen species",
+    "spindle abnormalities",
+    "N-acetylcysteine",
+    "litter size",
+    "preimplantation embryo development",
+    "NLRP2",
+    "farnesoid X receptor",
+    "Reproductive Biology and Fertility"
+   ],
+   "sources": [
+    "openalex",
+    "pubmed"
+   ],
+   "study_types": [
+    "animal"
+   ],
+   "score": 0.6857142857142857,
+   "score_detail": {
+    "recency": 0.771,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPD"
+    ]
+   },
+   "key": "doi:10.1016/j.cbi.2026.112443",
+   "url": "https://doi.org/10.1016/j.cbi.2026.112443",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43103730/",
+   "summary": {
+    "title_ja": "6PPD-キノンの経口曝露はマウスの卵母細胞発生能と雌性繁殖能を損なう",
+    "summary_ja": "タイヤ酸化防止剤6PPDの酸化生成物である6PPD-キノン（6PPD-Q）が雌マウスの卵巣と繁殖能に与える影響を、経口投与モデルで検討した研究である。ICRマウスに0.4または4 mg/kgの6PPD-Qを30日間毎日経口投与し、卵巣内濃度、卵胞・内分泌・排卵卵数、受精、胚盤胞形成、産仔数、卵母細胞の酸化ストレス等を評価した。さらにKGN細胞実験とNAC共処理、卵巣トランスクリプトーム解析を行った。",
+    "key_findings_ja": [
+     "経口投与により卵巣内に6PPD-Qが検出され、卵胞閉鎖・顆粒膜細胞アポトーシス・卵巣MDAの増加、原始卵胞と黄体の減少が認められた",
+     "発情周期が乱れ、性腺ホルモン（AMHおよびE2）の濃度が低下した",
+     "排卵MII卵数は維持されていたが、受精率と胚盤胞形成率は低下し、高用量では産仔数が減少した",
+     "MII卵母細胞では活性酸素種の蓄積、ミトコンドリア膜電位の低下、紡錘体異常が見られ、KGN細胞ではNACが一部の障害を軽減した"
+    ],
+    "method_ja": "雌ICRマウスに溶媒、0.4 mg/kg、4 mg/kgの6PPD-Qを30日間経口投与した。卵巣・血清・卵母細胞・胚・産仔を評価し、KGN細胞とNAC共処理、卵巣RNA-seqおよびqPCR、免疫ブロットで分子機構を補足的に調べた。",
+    "significance_ja": "6PPD-Qが経口曝露で卵巣に到達し、卵巣障害から卵母細胞の質低下、受精・胚発生の障害、産仔数減少へと連続的に進む可能性を示した点で、環境化学物質による女性の生殖毒性研究に重要な知見を与える。ヒトへの外挿や曝露基準の検討には追加研究が必要である。"
+   }
+  },
+  {
+   "title": "Developmental N-(1,3-Dimethylbutyl)-N'-phenyl-p-phenylenediamine-quinone (6PPD-Q) Exposure Leads to Ocular Impairments in Zebrafish (Danio rerio) Larvae.",
+   "abstract": "BACKGROUND: N-(1,3-dimethylbutyl)-N'-phenyl-p-phenylenediamine-quinone (6PPD-Q), a stable and toxic oxidative derivative of the tire antioxidant 6PPD, is a widespread aquatic contaminant known to cause acute lethality in fish. However, its ocular developmental toxicity remains poorly understood.\nOBJECTIVE: This study aimed to evaluate the toxicity of early-life exposure to 6PPD-Q on the ocular development of zebrafish (Danio rerio) larvae and to explore the underlying molecular mechanisms.\nMETHODS: Zebrafish embryos were exposed to 33.5 nM and 167.6 nM 6PPD-Q from 2 h post-fertilization (hpf) to 120 hpf. Survival rates and hatching times were recorded at designated time points post-exposure, while ocular size and retinal structure were assessed via microscopic imaging and histopathological analysis. Photomotor response was quantified using the DanioVision behavioral tracking system. Additionally, transcriptomic profiling was performed to identify gene expression alterations.\nRESULTS: Exposure to sublethal concentrations of 6PPD-Q did not significantly alter hatching rates at 48 hpf or cumulative mortality at 120 hpf; however, it reduced heart rates in zebrafish larvae without inducing severe developmental malformations. Notably, the 167.6 nM treatment significantly reduced cell density in the retinal INL, impaired larval locomotor activity in response to light‒dark stimulation, and triggered a variety of transcriptomic changes in genes associated with visual perception and phototransduction pathways.\nCONCLUSION: These findings suggest that 6PPD-Q exposure causes ocular toxicity in zebrafish larvae, characterized by retinal structural damage, impaired photomotor responsiveness, and significant transcriptomic reprogramming.",
+   "doi": "10.1016/j.envpol.2026.129612",
+   "pmid": "43078190",
+   "openalex_id": "https://openalex.org/W7239379352",
+   "journal": "Environmental pollution (Barking, Essex : 1987)",
+   "published": "2026-11-24",
+   "cited_by": 0,
+   "authors": [
+    "Xiaoli Wu",
+    "Ying Li",
+    "Xianghe Zhou",
+    "Xueliang Yuan",
+    "Dan Yu"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "terms": [
+    "6PPD Quinone",
+    "Locomotor Behavior",
+    "Ocular Development",
+    "Transcriptome",
+    "Zebrafish Larvae",
+    "6PPD-quinone",
+    "zebrafish larvae",
+    "photomotor response",
+    "retinal phototransduction",
+    "transcriptional reprogramming",
+    "aquatic contaminants",
+    "sublethal toxicity",
+    "heart rate reduction",
+    "Environmental Toxicology and Ecotoxicology"
+   ],
+   "sources": [
+    "openalex",
+    "pubmed"
+   ],
+   "study_types": [
+    "animal"
+   ],
+   "score": 0.6428571428571428,
+   "score_detail": {
+    "recency": 0.686,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPD"
+    ]
+   },
+   "key": "doi:10.1016/j.envpol.2026.129612",
+   "url": "https://doi.org/10.1016/j.envpol.2026.129612",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43078190/",
+   "summary": {
+    "title_ja": "ゼブラフィッシュ仔魚における発生期の6PPD-Q曝露が眼の機能障害を引き起こす",
+    "summary_ja": "タイヤ酸化防止剤6PPDの酸化誘導体である6PPD-Qは、魚類に急性致死性をもたらすことが知られる一方、眼の発生毒性は十分に解明されていない。本研究では、受精後2時間から120時間までゼブラフィッシュ胚を33.5nMおよび167.6nMの6PPD-Qに曝露し、生存率、孵化時間、眼のサイズ、網膜構造、光運動反応、トランスクリプトームを評価した。",
+    "key_findings_ja": [
+     "低濃度・高濃度ともに48時間時点の孵化率と120時間時点の累積死亡率には有意な影響がなく、心拍数は低下したが重篤な奇形は生じなかった。",
+     "167.6nM曝露では網膜内顆粒層(INL)の細胞密度が有意に低下した。",
+     "同濃度で明暗刺激に対する仔魚の運動活性が低下した。",
+     "視覚知覚や光伝達(フォトトランスダクション)経路に関連する遺伝子で広範な発現変化が認められた。"
+    ],
+    "method_ja": "ゼブラフィッシュ胚を2〜120hpfの期間、33.5nMと167.6nMの6PPD-Qに曝露した。生存率と孵化時間を記録し、顕微鏡観察と組織病理学で眼のサイズと網膜構造を評価、DanioVisionで光運動反応を定量し、トランスクリプトーム解析を実施した。",
+    "significance_ja": "6PPD-Qが水生生物の眼の発生と視覚依存的な行動に悪影響を及ぼす可能性を示し、致死性以外の亜致死的な生態毒性リスク評価の必要性を示唆する。ただし本要約はアブストラクトに基づくもので、曝露濃度は実環境濃度との対応を慎重に検討する必要がある。"
+   }
+  },
+  {
+   "title": "Regioselective In Vitro Toxicity of Aromatic Hydroxylated Metabolites of 6PPD-Quinone.",
+   "abstract": "6PPD-Q undergoes rapid enzymatic reactions within salmonids to form two major hydroxylated metabolites, one alkyl and one aryl. While alkyl-OH-6PPD-Q has been confirmed to be nontoxic, the toxicity of aryl-OH-6PPD-Q remains unknown. We herein synthesized three aryl-OH-6PPD-Q isomers and tested their in vitro toxicity in a coho salmon (O. kisutch) embryo (CSE-119) cell line. para-aryl-OH-6PPD-Q was determined to be the isomer formed in vivo and was marginally more toxic (EC50 = 4.72 μg/L) than the parent 6PPD-Q. The toxicity of aryl-OH-6PPD-Q isomers is highly regioselective, with reduced toxicity observed for meta-aryl-OH-6PPD-Q (EC50 = 32.8 μg/L), while ortho-aryl-OH-6PPD-Q did not exhibit toxicity up to 167 μg/L. The structure-related toxicity trend was also conserved for their methoxy analogues, demonstrating that the regioselective toxicity should not be attributed to the desolvation energy of -OH. Instead, DFT calculations suggest that the reduced toxicity of ortho-aryl-OH-6PPD-Q could be due to its relatively high torsional energy (7.1 kcal/mol) compared to other isomers. In summary, this study highlighted the regioselective toxicity of aryl-OH-6PPD-Q isomers, where steric repulsion and rotational restrictions could possibly play an important role.",
+   "doi": "10.1021/acsenvironau.6c00122",
+   "pmid": "43066370",
+   "openalex_id": "https://openalex.org/W4415296258",
+   "journal": "ACS environmental Au",
+   "published": "2026-10-27",
+   "cited_by": 4,
+   "authors": [
+    "Pranav Nair",
+    "Hannah Byun",
+    "Justin MacLeod",
+    "Maria Jose Gendron Romero",
+    "Linna Xie"
+   ],
+   "countries": [
+    "CA"
+   ],
+   "terms": [
+    "6PPD-Q",
+    "DFT",
+    "coho salmon",
+    "enzymatic hydroxylation",
+    "in vitro toxicity"
+   ],
+   "sources": [
+    "pubmed"
+   ],
+   "study_types": [
+    "animal",
+    "in_vitro"
+   ],
+   "score": 0.5,
+   "score_detail": {
+    "recency": 0.0,
+    "keyword": 1.0,
+    "citations": 1.0,
+    "matched_keywords": [
+     "6PPD"
+    ]
+   },
+   "key": "doi:10.1021/acsenvironau.6c00122",
+   "url": "https://doi.org/10.1021/acsenvironau.6c00122",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43066370/",
+   "summary": {
+    "title_ja": "6PPD-キノンの芳香族水酸化代謝物の位置選択的なin vitro毒性",
+    "summary_ja": "6PPD-キノン(6PPD-Q)はサケ科魚類内で速やかに酵素反応を受け、アルキル系とアリール系の2種類の主要な水酸化代謝物を生じる。本研究では、アルキル系(alkyl-OH-6PPD-Q)が無毒であることが既に確認されている一方、アリール系(aryl-OH-6PPD-Q)の毒性は不明であったため、3種類のアリール系異性体を合成し、ギンザケ(O. kisutch)胚由来細胞株CSE-119でin vitro毒性を評価した。",
+    "key_findings_ja": [
+     "生体内で生成される異性体はpara-aryl-OH-6PPD-Qであり、親化合物6PPD-Qよりわずかに強い毒性(EC50 = 4.72 μg/L)を示した。",
+     "meta-aryl-OH-6PPD-Qは毒性が低下した(EC50 = 32.8 μg/L)。",
+     "ortho-aryl-OH-6PPD-Qは167 μg/Lまで毒性を示さなかった。",
+     "メトキシ類縁体でも同様の毒性傾向が見られ、位置選択的毒性は-OHの脱溶媒和エネルギーでは説明できないことが示された。",
+     "DFT計算によると、ortho体は他の異性体と比べて回転エネルギー障壁が高い(7.1 kcal/mol)ことが毒性低下の一因と考えられ、立体反発と回転制約が重要な役割を果たす可能性が示唆された。"
+    ],
+    "method_ja": "3種のアリール系水酸化6PPD-Q異性体を化学合成し、ギンザケ胚由来CSE-119細胞株に曝露してEC50を求めた。加えてメトキシ類縁体の比較およびDFT計算により構造と毒性の関係を検討した。",
+    "significance_ja": "6PPD-Qの代謝物のうち、アリール系水酸化体の位置(オルト・メタ・パラ)によって毒性が大きく異なることを示し、代謝物を含めたリスク評価や構造に基づく毒性予測の必要性を示唆する。"
+   }
+  },
+  {
+   "title": "Elucidating organ-specific and cross-organ toxic effects of 6PPDQ in mice via integrated network toxicology and multi-omics analysis.",
+   "abstract": "N-(1,3-Dimethylbutyl)-N'-phenyl-p-phenylenediamine quinone (6PPDQ) is an emerging pollutant generated via environmental oxidation of tire-derived 6PPD. Although concerns have been raised about its potential toxicity, the organ-specific and cross-organ toxicological mechanisms in mammalian liver and kidney remain poorly understood. This study aimed to investigate the toxic mechanisms of 6PPDQ in the liver and kidney of mice, with a focus on elucidating both organ-specific damage and correlations in cross-organ toxicity. By integrating network toxicology with molecular docking, we identified potential targets associated with 6PPDQ-induced liver and kidney toxicity. In vivo assessments confirmed concurrent hepatic inflammation, redox imbalance, and renal edema. Multi-omics analysis revealed that 6PPDQ selectively disrupts hepatic arachidonic acid pathways as well as renal arginine metabolism and osmoregulation. Molecular and in vitro functional validations identified p53 and c-Fos as key transcriptional regulators coordinating these interconnected metabolic dysfunctions across organs. This study provides novel insights into the mechanisms of 6PPDQ-induced liver and kidney injury and contributes to the development of organ-specific and cross-organ biomarkers for toxicity caused by environmental pollutants.",
+   "doi": "10.1016/j.ecoenv.2026.121037",
+   "pmid": "43019659",
+   "openalex_id": "https://openalex.org/W7162198783",
+   "journal": "Ecotoxicology and environmental safety",
+   "published": "2026-11-13",
+   "cited_by": 0,
+   "authors": [
+    "Chao Wang",
+    "Shuting Zhong",
+    "Yuejia Wu",
+    "Yankeng Wang",
+    "Jiewei Deng"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "terms": [
+    "6PPDQ",
+    "Cross-organ",
+    "Multi-omics integration",
+    "Network toxicology",
+    "P53 and Fos",
+    "hepatotoxicity",
+    "nephrotoxicity",
+    "arachidonic acid metabolism",
+    "arginine metabolism",
+    "osmoregulation",
+    "p53",
+    "c-fos",
+    "redox imbalance",
+    "liver inflammation",
+    "renal edema",
+    "network toxicology",
+    "molecular docking",
+    "biomarkers of toxicity",
+    "Environmental Toxicology and Ecotoxicology"
+   ],
+   "sources": [
+    "openalex",
+    "pubmed"
+   ],
+   "study_types": [
+    "animal"
+   ],
+   "score": 0.4857142857142857,
+   "score_detail": {
+    "recency": 0.371,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPD"
+    ]
+   },
+   "key": "doi:10.1016/j.ecoenv.2026.121037",
+   "url": "https://doi.org/10.1016/j.ecoenv.2026.121037",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43019659/",
+   "summary": {
+    "title_ja": "マウスにおける6PPDQの臓器特異的および臓器横断的毒性の解明：ネットワーク毒性学とマルチオミクス統合解析による検討",
+    "summary_ja": "タイヤ由来の6PPDが環境中で酸化されて生成する新興汚染物質6PPDQについて、マウスの肝臓と腎臓における毒性機序を、臓器特異的損傷と臓器横断的な相関の両面から検討した研究である。ネットワーク毒性学と分子ドッキングを統合して標的候補を同定し、in vivo試験で肝炎症、酸化還元不均衡、腎浮腫を確認した。マルチオミクス解析とin vitro機能検証により、p53とc-Fosが両臓器の代謝異常を連携させる転写制御因子として示唆された。",
+    "key_findings_ja": [
+     "6PPDQは肝臓でアラキドン酸経路を選択的に乱す",
+     "6PPDQは腎臓でアルギニン代謝と浸透圧調節を乱す",
+     "マウス生体内で肝炎症、酸化還元不均衡、腎浮腫が同時に認められた",
+     "p53とc-Fosが臓器を横断する代謝異常の主要な転写制御因子として同定された"
+    ],
+    "method_ja": "ネットワーク毒性学と分子ドッキングで標的を予測し、マウスを用いたin vivo評価、マルチオミクス解析、in vitro機能試験により検証した。アブストラクトに用量や試料数の詳細は記載されていない。",
+    "significance_ja": "6PPDQの肝腎毒性メカニズムの理解を深め、環境汚染物質による臓器特異的および臓器横断的毒性のバイオマーカー開発に資する知見を提供する。"
+   }
+  },
+  {
+   "title": "Effects of 6PPD-Q and its hydroxylated metabolites on mitochondrial function in the rainbow trout cell line RTgill-W1.",
+   "abstract": "The tire rubber-derived contaminant 6PPD-quinone (6PPD-Q) exhibits high acute toxicity to salmonid species, yet the toxicological profiles of its hydroxylated metabolites and the underlying mitochondrial mechanisms remain poorly characterized. This study investigated cytotoxicity and mitochondrial responses in rainbow trout gill cells (RTgill-W1) exposed to 6PPD-Q and three mono-hydroxylated metabolites (p‑hydroxy 6PPD-Q, 6PPD-Q-1-OH, and 6PPD-Q-4-OH). Using OECD Test Guideline 249 in combination with complementary physiological assays, we identified a clear structure-toxicity relationship. Among the tested compounds, p‑hydroxy 6PPD-Q exhibited the greatest toxicity, exceeding that of 6PPD-Q, whereas the alkyl-hydroxylated metabolite showed little to no detectable toxicity. Exposure to 6PPD-Q and its bioactive hydroxylated metabolites was associated with concentration-dependent reductions in mitochondrial membrane potential (MMP) and measured ATP content, together with altered intracellular calcium signals at 24 h. No statistically significant treatment-related differences in dissolved oxygen levels were detected during the first 60 min of exposure. These findings characterize compound-dependent cytotoxicity and associated mitochondrial responses, supporting further investigation of mitochondrial dysfunction as a potential contributor to toxicity.",
+   "doi": "10.1016/j.aquatox.2026.108084",
+   "pmid": "43050751",
+   "openalex_id": "https://openalex.org/W7147457524",
+   "journal": "Aquatic toxicology (Amsterdam, Netherlands)",
+   "published": "2026-11-13",
+   "cited_by": 0,
+   "authors": [
+    "Chenyang Rao",
+    "Riping Huang",
+    "Kyoshiro Hiki",
+    "Takahiro Yamagishi",
+    "Tao Fang"
+   ],
+   "countries": [
+    "CN",
+    "JP"
+   ],
+   "terms": [
+    "ATP content",
+    "Calcium homeostasis",
+    "Structure–toxicity relationship",
+    "p-hydroxy 6PPD-Q",
+    "6PPD-quinone",
+    "mitochondrial dysfunction",
+    "mitochondrial membrane potential",
+    "ATP depletion",
+    "intracellular calcium signaling",
+    "cytotoxicity",
+    "structure-toxicity relationship",
+    "dissolved oxygen",
+    "Environmental Toxicology and Ecotoxicology"
+   ],
+   "sources": [
+    "openalex",
+    "pubmed"
+   ],
+   "study_types": [
+    "animal",
+    "in_vitro"
+   ],
+   "score": 0.4857142857142857,
+   "score_detail": {
+    "recency": 0.371,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPD"
+    ]
+   },
+   "key": "doi:10.1016/j.aquatox.2026.108084",
+   "url": "https://doi.org/10.1016/j.aquatox.2026.108084",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43050751/",
+   "summary": {
+    "title_ja": "ニジマス鰓細胞株RTgill-W1における6PPD-キノンおよびその水酸化代謝物のミトコンドリア機能への影響",
+    "summary_ja": "タイヤゴム由来の汚染物質6PPD-キノン（6PPD-Q）は、サケ科魚類に対して高い急性毒性を示すが、その水酸化代謝物の毒性プロファイルとミトコンドリアの作用機序は十分に解明されていない。本研究では、6PPD-Qと3種類のモノ水酸化代謝物（p-水酸化6PPD-Q、6PPD-Q-1-OH、6PPD-Q-4-OH）に曝露したニジマス鰓細胞株RTgill-W1の細胞毒性とミトコンドリア応答を調べた。OECD試験ガイドライン249と補完的な生理学的測定法を併用した。",
+    "key_findings_ja": [
+     "p-水酸化6PPD-Qは6PPD-Qより強い毒性を示し、最も高い毒性を持っていた",
+     "アルキル水酸化代謝物はほとんど、あるいは検出可能な毒性を示さなかり、明確な構造-毒性関係が認められた",
+     "6PPD-Qおよび生物活性を持つ水酸化代謝物への曝露は、濃度依存的なミトコンドリア膜電位およびATP含量の低下と、24時間時点での細胞内カルシウムシグナルの変化に関連していた",
+     "曝露開始後60分間において、溶存酸素量に統計的に有意な処理関連差は検出されなかった"
+    ],
+    "method_ja": "RTgill-W1細胞を6PPD-Q、p-水酸化6PPD-Q、6PPD-Q-1-OH、6PPD-Q-4-OHに曝露し、OECD試験ガイドライン249に基づく細胞毒性評価と、ミトコンドリア膜電位、ATP含量、細胞内カルシウム、溶存酸素の測定を行った。アブストラクトに基づく要約であり、詳細な濃度条件や統計解析の内容は本要約には含まれない。",
+    "significance_ja": "6PPD-Qの毒性に寄与する代謝物の役割と構造と毒性の関係を示し、ミトコンドリア機能障害が魚類への毒性メカニズムの一因である可能性を示唆する。大気・タイヤ由来汚染物質のリスク評価や規制検討に資する知見である。"
+   }
+  },
+  {
+   "title": "Nanoplastics Mitigate 6PPD-Induced Zebrafish Cardiac Ferroptosis Mediated by the GRK5/p53/SLC7A11 Pathway.",
+   "abstract": "6PPD, as an antioxidant in tire rubber, constitutes an emerging pollutant together with nanoplastics (NPs) widely present in the environment. This study explored the potential combined toxicity risk of 6PPD and 50 nm polystyrene nanoplastics (PS-NPs) to aquatic ecosystems. The study found that the presence of PS-NPs altered the physicochemical behavior of 6PPD and was associated with reduced cardiac accumulation of 6PPD and its oxidation product 6PPD-Q. The experiment showed that 6PPD activated the p53 signaling pathway by upregulating the expression of GRK5, thereby inhibiting the expression of SLC7A11 and GPX4, leading to increased ROS, iron overload, lipid peroxidation, and mitochondrial damage in zebrafish heart and rat cardiomyocytes (H9C2), thereby triggering ferroptosis. After coexposure of PS-NPs and 6PPD, physicochemical interactions between PS-NPs and 6PPD altered the colloidal state and environmental behavior of the mixture, while the cardiac levels of both 6PPD and 6PPD-Q were reduced, accompanied by weakened ferroptosis-related responses. This study revealed the cardiotoxic mechanism of 6PPD and the mitigation effect of PS-NPs after coexposure, providing a basis for environmental pollution risk assessment.",
+   "doi": "10.1021/acsnano.6c11399",
+   "pmid": "43007740",
+   "openalex_id": "https://openalex.org/W7214518204",
+   "journal": "ACS nano",
+   "published": "2026-11-10",
+   "cited_by": 0,
+   "authors": [
+    "Yilin Huang",
+    "Huan Ru",
+    "Chanlin Fang",
+    "Shanshan Di",
+    "You Weng"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "terms": [
+    "6PPD",
+    "Cardiotoxicity",
+    "Co-exposure",
+    "Ferroptosis",
+    "PS-NPs",
+    "Animals",
+    "Ferroptosis",
+    "Zebrafish",
+    "Tumor Suppressor Protein p53",
+    "G-Protein-Coupled Receptor Kinase 5",
+    "Signal Transduction",
+    "Myocytes, Cardiac",
+    "Rats",
+    "Nanoparticles"
+   ],
+   "sources": [
+    "pubmed"
+   ],
+   "study_types": [
+    "animal"
+   ],
+   "score": 0.44285714285714284,
+   "score_detail": {
+    "recency": 0.286,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPD"
+    ]
+   },
+   "key": "doi:10.1021/acsnano.6c11399",
+   "url": "https://doi.org/10.1021/acsnano.6c11399",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43007740/",
+   "summary": {
+    "title_ja": "ナノプラスチックは GRK5/p53/SLC7A11 経路を介した 6PPD 誘発性ゼブラフィッシュ心臓フェロトーシスを緩和する",
+    "summary_ja": "タイヤゴムの酸化防止剤である 6PPD と、環境中に広く存在するナノプラスチック（50 nm ポリスチレン，PS-NPs）の複合毒性リスクを水生生態系の観点から検討した。PS-NPs の共存は 6PPD の物理化学的挙動を変化させ、心臓における 6PPD および酸化生成物 6PPD-Q の蓄積低下と関連していた。6PPD は GRK5 の発現上昇を介して p53 経路を活性化し、SLC7A11 および GPX4 の発現を抑制することで、ゼブラフィッシュ心臓および rat 心筋細胞（H9C2）において ROS 増加、鉄過剰、脂質過酸化、ミトコンドリア障害を引き起こし、フェロトーシスを誘導した。PS-NPs との共暴露では、両者の相互作用により混合物のコロイド状態や環境挙動が変化し、心臓中の両化合物量が減少してフェロトーシス関連の反応も弱まった。",
+    "key_findings_ja": [
+     "6PPD は GRK5 の上昇を介して p53 経路を活性化し、SLC7A11 と GPX4 の発現を抑制する",
+     "その結果、ROS 増加、鉄過剰、脂質過酸化、ミトコンドリア障害が生じ、ゼブラフィッシュ心臓と H9C2 細胞でフェロトーシスが誘導される",
+     "PS-NPs の共存により心臓における 6PPD および 6PPD-Q の蓄積が減少し、フェロトーシス反応が弱まる",
+     "PS-NPs と 6PPD の物理化学的相互作用が混合物のコロイド状態と環境挙動を変化させる"
+    ],
+    "method_ja": "ゼブラフィッシュおよびラット心筋由来細胞株 H9C2 を用い、6PPD 単独および 50 nm PS-NPs との共暴露を行った。詳細な実験条件や用量は要約に記載がないため、本要約では確認できない。",
+    "significance_ja": "タイヤ由来の 6PPD の心毒性機序を明らかにするとともに、ナノプラスチック共存が毒性を緩和しうるという複合暴露の知見を示し、環境汚染のリスク評価に基礎を提供する。"
+   }
+  },
+  {
+   "title": "Tire rubber-derived contaminant 6PPD-quinone induced male-biased reproductive toxicity in zebrafish (Danio rerio).",
+   "abstract": "N-(1,3-dimethylbutyl)-N'-phenyl-p-phenylenediamine-quinone (6PPD-Q), an ozonide derivative of the tire antioxidant N-(1,3-dimethylbutyl)-N'-phenyl-p-phenylenediamine (6PPD), has been frequently detected in surface waters in recent years. However, the potential reproductive toxicity of 6PPD-Q in fish remains unknown. In this study, zebrafish larvae at 3 h post-fertilization (hpf) were exposed to 0, 0.2, 2, and 20 μg/L of 6PPD-Q for 120 days until sexual maturity. Our results revealed that 6PPD-Q induced significant sex-specific reproductive toxicity in zebrafish. In females, except for the declined proportion of mature oocytes observed in the highest concentration group, 6PPD-Q did not significantly affect the gonadosomatic index (GSI), ovarian development and cell apoptosis, hormonal level and offspring development. However, in males, GSI, spermatogenesis, 11-KT and androstenedione (ASD) levels, and fertility were significantly reduced, especially in the 2 and 20 μg/L groups, accompanied by increased apoptotic cells in testes. Additionally, transcriptions of hypothalamic-pituitary-gonadal (HPG) axis genes including esr1, esr2b, ar, star, cyp11a1, cyp17a1, hsd3b2, and cyp19a1a were disrupted. Molecular docking analysis showed stronger binding affinity of 6PPD-Q to the androgen receptor (AR) than 11-KT, which was further verified through the microscale thermophoresis (MST) and dual-luciferase reporter assays. Collectively, 6PPD-Q exerts significant male reproductive toxicity by disrupting the HPG axis and sex hormone synthesis, and retards testis development and spermatogenesis through competitive binding to AR.",
+   "doi": "10.1016/j.jhazmat.2026.144194",
+   "pmid": "43019828",
+   "openalex_id": "https://openalex.org/W7225700523",
+   "journal": "Journal of hazardous materials",
+   "published": "2026-11-10",
+   "cited_by": 0,
+   "authors": [
+    "Zhuo Li",
+    "Yuxuan Chen",
+    "Xiangxiang Huang",
+    "Fengxiao Hu"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "terms": [
+    "Androgen receptor",
+    "Gonadal development",
+    "Hypothalamic-pituitary-gonadal axis",
+    "Reproductive toxicity",
+    "Tire-derived pollutant",
+    "Animals",
+    "Male",
+    "Zebrafish",
+    "Female",
+    "Reproduction",
+    "Water Pollutants, Chemical",
+    "Apoptosis",
+    "Spermatogenesis",
+    "Phenylenediamines",
+    "Receptors, Androgen",
+    "Testis",
+    "Ovary",
+    "Benzoquinones",
+    "6PPD-quinone",
+    "male reproductive toxicity",
+    "zebrafish",
+    "androgen receptor binding",
+    "hypothalamic-pituitary-gonadal axis",
+    "spermatogenesis",
+    "testicular apoptosis",
+    "sex hormone synthesis",
+    "11-ketotestosterone",
+    "androstenedione",
+    "sex-specific toxicity",
+    "Reproductive biology and impacts on aquatic species"
+   ],
+   "sources": [
+    "openalex",
+    "pubmed"
+   ],
+   "study_types": [
+    "animal"
+   ],
+   "score": 0.44285714285714284,
+   "score_detail": {
+    "recency": 0.286,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "6PPD"
+    ]
+   },
+   "key": "doi:10.1016/j.jhazmat.2026.144194",
+   "url": "https://doi.org/10.1016/j.jhazmat.2026.144194",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43019828/",
+   "summary": {
+    "title_ja": "タイヤ由来汚染物質6PPD-キノンがゼブラフィッシュ(Danio rerio)にもたらす雄優位の生殖毒性",
+    "summary_ja": "タイヤ酸化防止剤6PPDのオゾン分解物である6PPD-キノン(6PPD-Q)の魚類に対する生殖毒性を、ゼブラフィッシュを用いて検討した。受精後3時間の仔魚を0、0.2、2、20 μg/Lの6PPD-Qに性成熟まで120日間曝露した。雌では最高濃度群で成熟卵母細胞の割合低下がみられたものの、多くの指標に有意な影響はなかった。一方、雄では生殖腺指数、精子形成、11-KTおよびアンドロステンジオン濃度、繁殖能力が有意に低下し、精巣のアポプトーシス細胞が増加した。HPG軸関連遺伝子の発現も乱れた。",
+    "key_findings_ja": [
+     "雌では最高濃度群で成熟卵母細胞の割合が低下した以外、生殖腺指数、卵巣発達、ホルモン、次世代の発生に有意な影響は認められなかった",
+     "雄では生殖腺指数、精子形成、11-KTおよびASD濃度、繁殖能力が低下し、特に2および20 μg/L群で顕著だった",
+     "精巣でアポトーシス細胞が増加し、HPG軸関連遺伝子(esr1、esr2b、ar、star、cyp11a1、cyp17a1、hsd3b2、cyp19a1a)の発現が乱れた",
+     "分子ドッキング、MST、デュアルルシフェラーゼ解析により、6PPD-QはアンドロゲンレセプターにAR天然リガンドの11-KTより強く結合し、これが精巣発達と精子形成の遅延につながると考えられた"
+    ],
+    "method_ja": "受精後3時間のゼブラフィッシュ仔魚を0、0.2、2、20 μg/Lの6PPD-Qに性成熟まで120日間曝露し、生殖指標、ホルモン濃度、遺伝子発現、組織学的解析を行った。分子ドッキング、MST、デュアルルシフェラーゼ法でAR結合を検証した。",
+    "significance_ja": "タイヤ由来の新興汚染物質が水環境で検出されることを踏まえ、6PPD-Qが魚類の雄の生殖機能に影響しうることを示した点で、水生生物のリスク評価や環境規制の検討に重要な知見となる。"
+   }
+  }
+ ],
  "trend": {
-  "overview_ja": "今月の検索（6PPDQ AND respiratory、動物実験のみ）では、ヒット件数はOpenAlexの3件のみで、PubMedは0件でした。3件中の用語はいずれも6PPD-quinone（6PPDQ）に関するもので、タイヤ摩耗由来の環境汚染物質としての生態毒性や挙動への影響が中心です。ただし、タイトルに呼吸器（respiratory）に関する研究は含まれておらず、検索条件との整合性は限定的です。",
+  "overview_ja": "今月のヒットは6PPD関連で合計50件（PubMed 16件、OpenAlex 34件）。動物実験に限定した解析対象は15件で、ゼブラフィッシュを中心とした毒性試験が多い。6PPD-quinone（6PPD-Q）による酸化ストレス、アポトーシス、ミトコンドリア障害、生殖毒性（卵巣・精巣）、腸内細菌叢の変化などが主なテーマである。全体（full）では中国からの報告が19件と最多で、米国4件、英国3件が続く。",
   "trends": [
    {
-    "title": "水生生物への毒性・行動影響",
-    "description": "ゼブラフィッシュへの24時間曝露で行動への影響が認められなかったとする研究があり、淡水魚での行動影響評価が行われています（full集計のキーワードでもfish behaviorやlocomotor activityが各1件）。"
+    "title": "ゼブラフィッシュを用いた発生・生殖毒性研究",
+    "description": "解析対象15件のうちゼブラフィッシュ関連は8件（top_terms）で最多。生殖毒性（雄性偏向の影響、卵巣や顆粒膜細胞のアポトーシス）や眼・心臓の発生毒性が報告されている。"
    },
    {
-    "title": "細胞レベルのミトコンドリア機能障害",
-    "description": "ニジマス由来細胞株RTgill-W1を用いて6PPD-Qおよびその水酸化代謝物のミトコンドリア機能への影響を調べた研究があり、mitochondrial dysfunctionやmembrane potentialといったキーワードが見られます（各1件）。"
+    "title": "酸化ストレスとアポトーシス・フェロプトーシスの機序解明",
+    "description": "oxidative stressは解析対象で7件、fullのキーワードでも8件と多い。アポトーシス、ミトコンドリア機能障害、フェロプトーシス（GRK5/p53/SLC7A11経路）など、細胞レベルの機序研究が目立つ。"
    },
    {
-    "title": "タイヤ摩耗粒子の環境影響と健康リスク",
-    "description": "気候ストレス下でのタイヤ・ブレーキ由来の非排気ガス排出物の物理化学的変化と健康リスクを扱う研究があり、tire wear particlesやnon-exhaust emissionsなどが関連キーワードとして挙がっています。"
+    "title": "6PPD-Qの代謝物・ネットワーク毒性解析",
+    "description": "6PPD-Qの水酸化代謝物の毒性差や、ネットワーク毒性学・マルチオミクスによる臓器横断的影響の解析が見られる。"
+   },
+   {
+    "title": "マイクロ・ナノプラスチックとの複合曝露",
+    "description": "ナノプラスチックやマイクロプラスチックとの共曝露による相乗的毒性（眼毒性、酸化ストレス増強など）を扱う研究が複数ある。"
+   },
+   {
+    "title": "腸内細菌叢・代謝物を介した毒性",
+    "description": "短鎖脂肪酸やAkkermansia muciniphilaなど腸内細菌叢を介した影響、およびそれを利用した経口送達（バイオハイブリッド材料）の研究が現れている。"
    }
   ],
   "emerging_topics": [
-   "6PPD-quinoneの代謝物を含む毒性評価",
-   "タイヤ摩耗粒子の気候ストレス下での変化",
-   "淡水魚の行動指標を用いた環境曝露影響評価"
+   "6PPD-Qの水酸化代謝物の毒性（regioselective toxicity）",
+   "腸–生殖腺軸（gut–gonad axis）と腸内細菌叢",
+   "フェロプトーシスなどの細胞死経路",
+   "マイクロ・ナノプラスチックとの複合影響",
+   "タイヤ摩耗粒子由来物質の水生生態系への影響（群集レベル・生態リスク）"
   ],
-  "change_from_last_month_ja": "前月の集計データがないため、前月との比較はできません。",
-  "caveats_ja": "OpenAlexでの3件のみに基づく集計で、PubMedのヒットは0件、分析対象は0件です。呼吸器関連の動物実験研究は今回の結果に含まれておらず、検索条件に合う論文が実質的に見つかっていない可能性があります。国別・掲載誌別・キーワード別の件数も少数のため、傾向として一般化することはできません。タイトルから確認できる内容に限って記述しており、研究の詳細な方法や結論は確認できていません。"
+  "change_from_last_month_ja": "前月の集計データがないため、前月との比較はできない。",
+  "caveats_ja": "解析対象は関連度上位の15件のサンプルであり、件数（top_terms等）はこのサンプルに基づく。全体傾向の把握にはfull（PubMed16件・OpenAlex34件の全件に対する国・掲載誌・キーワード集計）を優先すべきである。また、研究タイプの分類（動物実験15件など）やキーワード・国の集計は、論文の抄録や表記揺れ（6PPD-Q、6PPDQ、6PPD-quinone等）の影響を受けている可能性がある。タイトル一覧には動物実験以外の研究（細胞実験、疫学研究、環境調査、レビュー）も含まれている。"
  },
  "usage": {
-  "input_tokens": 2455,
-  "output_tokens": 849
+  "input_tokens": 25654,
+  "output_tokens": 9451
  },
  "used_fallback_model": false
 }
