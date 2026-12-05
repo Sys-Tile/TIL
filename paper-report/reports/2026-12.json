@@ -4,7 +4,7 @@
  "keywords": [
   "6PPDQ",
   "mice",
-  "repiratory"
+  "respiratory"
  ],
  "query": {
   "any_of": [
@@ -12,13 +12,13 @@
   ],
   "all_of": [
    "mice",
-   "repiratory"
+   "respiratory"
   ],
   "study_type": "animal",
   "study_mode": "prefer",
-  "text": "6PPDQ AND mice AND repiratory［動物実験を優先］"
+  "text": "6PPDQ AND mice AND respiratory［動物実験を優先］"
  },
- "generated_at": "2026-12-05T12:05:02+00:00",
+ "generated_at": "2026-12-05T12:08:09+00:00",
  "period": {
   "from": "2026-10-31",
   "to": "2026-12-05"
@@ -27,9 +27,9 @@
  "stats": {
   "source_hits": {
    "pubmed": 0,
-   "openalex": 0,
+   "openalex": 1,
    "pubmed_fetched": 0,
-   "openalex_fetched": 0
+   "openalex_fetched": 1
   },
   "analyzed": 0,
   "keyword_counts": {},
@@ -46,28 +46,39 @@
     "6PPDQ": 0
    },
    "keyword_counts_openalex": {
-    "6PPDQ": 0
+    "6PPDQ": 1
    },
-   "top_countries": [],
-   "top_journals": []
+   "top_countries": [
+    [
+     "China",
+     1
+    ]
+   ]
   }
  },
  "papers": [],
  "trend": {
-  "overview_ja": "今月の検索（6PPDQ AND mice AND repiratory）では、PubMedおよびOpenAlexのヒットがいずれも0件でした。そのため、6PPDQに関する動物実験を含む研究動向は集計上確認できません。分析対象となる論文も0件です。",
+  "overview_ja": "今月の検索（6PPDQ AND mice AND respiratory）では、PubMedでのヒットは0件、OpenAlexでのヒットは1件にとどまり、研究動向を統計的に語れるほどのデータはありません。唯一のヒット論文は非排気（タイヤ摩耗等）由来粒子の気候ストレス下での変化と健康リスクを扱うもので、6PPDQを直接の対象とする動物実験ではないと考えられます。",
   "trends": [
    {
-    "title": "該当論文なし",
-    "description": "ヒット件数が0件のため、国・掲載誌・キーワード別の傾向は把握できません。"
+    "title": "動物実験に該当する論文は確認されず",
+    "description": "full集計でも6PPDQのキーワード一致はOpenAlexの1件のみで、マウス・呼吸器を対象とした動物実験研究は今月の検索範囲では見つかりませんでした（study_typesもすべて0）。"
+   },
+   {
+    "title": "非排気排出と健康影響への関心",
+    "description": "唯一のヒット論文のタイトルは、気候ストレス下での非排気排出粒子の理化学的変化と健康リスクに言及しており、タイヤ由来物質の健康影響という広い文脈に位置づけられます。ただし1件のみのため傾向とは断定できません。"
    }
   ],
-  "emerging_topics": [],
+  "emerging_topics": [
+   "タイヤ摩耗など非排気排出粒子の気候変動下での変化",
+   "非排気排出粒子の健康リスク評価"
+  ],
   "change_from_last_month_ja": "前月の集計データがないため、前月との比較はできません。",
-  "caveats_ja": "検索語『repiratory』はスペルが『respiratory』の誤りである可能性があります。誤記が検索結果を0件にしている恐れがあるため、検索条件の確認と再実行を推奨します。また、6PPDQは比較的新しい化合物名であり、表記ゆれ（6PPD-quinone、6PPDQ等）も考慮すると検索結果が変わる可能性があります。"
+  "caveats_ja": "ヒット件数が極めて少なく（PubMed 0件、OpenAlex 1件）、国別・掲載誌別・キーワード別の集計も実質的に意味を持ちません。検索語の6PPDQは表記揺れや関連用語（6PPD-quinone等）を含まない可能性があり、検索条件が過度に狭い恐れがあります。また、論文タイトルのみからの推測であり、抄録や本文に基づく評価ではありません。"
  },
  "usage": {
-  "input_tokens": 1542,
-  "output_tokens": 355
+  "input_tokens": 1582,
+  "output_tokens": 660
  },
  "used_fallback_model": false
 }
