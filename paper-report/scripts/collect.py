@@ -561,23 +561,29 @@ TREND_SYSTEM = (
 
 
 class Summarizer:
-    def __init__(self, model: str):
+    def __init__(self, model: str, fallback_model: str | None = None):
         import anthropic
         # 月1回のバッチ処理なので、長めのタイムアウトで非ストリーミング呼び出しを許可します
         self.client = anthropic.Anthropic(timeout=900.0)
         self.model = model
+        self.fallback_model = fallback_model
+        self.used_fallback = False
         self.PaperSummary, self.TrendReport = _models()
         self.usage = {"input_tokens": 0, "output_tokens": 0}
 
     def _parse(self, system: str, content: str, fmt, max_tokens: int):
-        """構造化出力で呼び出します。思考トークンも max_tokens に含まれるため、
-        出力が途中で切れたときは上限を倍にして1回だけやり直します。"""
+        """構造化出力で呼び出します。
+        - 思考トークンも max_tokens に含まれるため、出力が途中で切れたら上限を倍にしてやり直します。
+        - 安全判定で断られた（refusal）ときは同じモデルで1回やり直し、それでも断られたら
+          fallback_model（既定: claude-sonnet-5-5）で1回だけ試します。Haiku には自動の代替がないためです。"""
         from pydantic import ValidationError
         last_err: Exception | None = None
-        for limit in (max_tokens, max_tokens * 2):
+        model, limit = self.model, max_tokens
+        refusals = 0
+        for _ in range(4):
             try:
                 resp = self.client.messages.parse(
-                    model=self.model,
+                    model=model,
                     max_tokens=limit,
                     system=system,
                     output_config={"effort": "low"},  # コストを抑えるため思考は最小限
@@ -587,14 +593,27 @@ class Summarizer:
             except ValidationError as e:  # 出力が途中で切れて JSON が壊れた
                 last_err = e
                 print(f"truncated output at max_tokens={limit}, retrying", file=sys.stderr)
+                limit *= 2
                 continue
             self.usage["input_tokens"] += resp.usage.input_tokens
             self.usage["output_tokens"] += resp.usage.output_tokens
             if resp.stop_reason == "max_tokens":
                 last_err = RuntimeError("hit max_tokens")
+                limit *= 2
                 continue
-            if resp.stop_reason == "refusal" or resp.parsed_output is None:
+            if resp.stop_reason == "refusal":
+                refusals += 1
+                last_err = RuntimeError(f"refused by {model}")
+                print(f"::warning::{model} declined the request (attempt {refusals})", file=sys.stderr)
+                if refusals == 2 and self.fallback_model and self.fallback_model != model:
+                    model = self.fallback_model
+                elif refusals > 2:
+                    break
+                continue
+            if resp.parsed_output is None:
                 raise RuntimeError(f"model returned no parsed output (stop_reason={resp.stop_reason})")
+            if model != self.model:
+                self.used_fallback = True
             return resp.parsed_output
         raise RuntimeError(f"structured output failed: {last_err}")
 
@@ -729,7 +748,7 @@ def run(args) -> int:
     }
 
     if not args.no_llm:
-        s = Summarizer(report["model"])
+        s = Summarizer(report["model"], cfg.get("fallback_model", "claude-sonnet-5-5"))
         for d, p in zip(report["papers"], top):
             try:
                 d["summary"] = s.summarize(p)
@@ -743,6 +762,7 @@ def run(args) -> int:
             print(f"::warning::trend report failed: {e}", file=sys.stderr)
             report["trend_error"] = str(e)
         report["usage"] = s.usage
+        report["used_fallback_model"] = s.used_fallback
         print(f"Claude usage: {s.usage}", file=sys.stderr)
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
