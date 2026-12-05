@@ -23,6 +23,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -94,7 +95,7 @@ class Paper:
 # HTTP
 # ---------------------------------------------------------------------------
 
-def http_get(url: str, params: dict, accept: str = "application/json", retries: int = 4) -> bytes:
+def http_get(url: str, params: dict, accept: str = "application/json", retries: int = 5) -> bytes:
     full = url + "?" + urllib.parse.urlencode(params)
     last_err: Exception | None = None
     for attempt in range(retries):
@@ -102,6 +103,17 @@ def http_get(url: str, params: dict, accept: str = "application/json", retries: 
             req = urllib.request.Request(full, headers={"User-Agent": USER_AGENT, "Accept": accept})
             with urllib.request.urlopen(req, timeout=60) as resp:
                 return resp.read()
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code == 429 or e.code >= 500:
+                # 混雑・回数制限のときは Retry-After に従い、なければ長めに待つ
+                try:
+                    wait = float(e.headers.get("Retry-After") or 0)
+                except ValueError:
+                    wait = 0
+                time.sleep(min(120, max(wait, 10 * (attempt + 1))))
+            else:
+                time.sleep(2 ** attempt)
         except Exception as e:  # noqa: BLE001 - ネットワークの一時エラーは再試行
             last_err = e
             time.sleep(2 ** attempt)
