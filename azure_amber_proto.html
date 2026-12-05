@@ -33,14 +33,20 @@ const UNIT_DEFS = {
        gun: null,                                              melee: { name: 'カトラス', power: 8 } },
 };
 
-// 戦場（8×8）。 . = 甲板 / X = 樽（通れないが射撃はさえぎらない） / 英字 = 上の UNIT_DEFS
+// 障害物の種類。blocksMove = 通れない / blocksShot = 銃の射線をさえぎる
+const OBSTACLES = {
+  X: { name: '樽',     blocksMove: true, blocksShot: false },
+  W: { name: '積み荷', blocksMove: true, blocksShot: true  },
+};
+
+// 戦場（8×8）。 . = 甲板 / X・W = 上の OBSTACLES / 英字 = 上の UNIT_DEFS
 const MAP = [
   '...O....',
   '.G....G.',
   '..X.SX..',
-  '........',
+  '...WW...',
   '..X...X.',
-  '....X...',
+  '.W..X...',
   '........',
   '.R.T.B..',
 ];
@@ -87,6 +93,15 @@ const MAP = [
     content: ''; position: absolute; left: 12px; top: 10px; right: 12px; bottom: 10px;
     background: repeating-linear-gradient(0deg, #5a3a1c 0 8px, #3d2611 8px 10px);
     border-radius: 8px; border: 2px solid #2b1a0a;
+  }
+  .cell.wall::after {
+    content: ''; position: absolute; left: 3px; top: 3px; right: 3px; bottom: 3px;
+    background:
+      linear-gradient(45deg, transparent 47%, #3a2c1d 47% 53%, transparent 53%),
+      linear-gradient(-45deg, transparent 47%, #3a2c1d 47% 53%, transparent 53%),
+      #8a7556;
+    border: 3px solid #2b1a0a; border-radius: 3px;
+    box-shadow: inset 0 0 0 3px #a8916d, 0 3px 4px rgba(0,0,0,.5);
   }
   .cell.move   { box-shadow: inset 0 0 0 3px #6fd3ff; background-color: #6f9dbf; }
   .cell.target { box-shadow: inset 0 0 0 3px #ff5a5a; background-color: #b66a5a; }
@@ -260,7 +275,32 @@ const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const key = (x, y) => x + ',' + y;
 const inBounds = (x, y) => x >= 0 && y >= 0 && x < 8 && y < 8;
-const isBarrel = (x, y) => MAP[y][x] === 'X';
+const obstacleAt = (x, y) => OBSTACLES[MAP[y][x]] || null;
+const blocksMove = (x, y) => !!(obstacleAt(x, y) && obstacleAt(x, y).blocksMove);
+const blocksShot = (x, y) => !!(obstacleAt(x, y) && obstacleAt(x, y).blocksShot);
+
+// 射線：マスの中心どうしを結ぶ線分が、射線をさえぎる障害物のマスの内側を通ればさえぎられる。
+// 角をかすめるだけ（斜めに並んだ2つの障害物のすき間など）は通るものとする
+const SHOT_BLOCKERS = [];
+MAP.forEach((row, y) => [...row].forEach((ch, x) => { if (blocksShot(x, y)) SHOT_BLOCKERS.push([x, y]); }));
+function hasLineOfSight(ax, ay, bx, by) {
+  const x0 = ax + 0.5, y0 = ay + 0.5, dx = bx - ax, dy = by - ay;
+  const E = 1e-6;
+  for (const [cx, cy] of SHOT_BLOCKERS) {
+    if ((cx === ax && cy === ay) || (cx === bx && cy === by)) continue;
+    // 線分と正方形 [cx, cx+1]×[cy, cy+1] の交差（スラブ法）。境界ちょうどは交差としない
+    let t0 = 0, t1 = 1, hit = true;
+    for (const [o, d, lo, hi] of [[x0, dx, cx, cx + 1], [y0, dy, cy, cy + 1]]) {
+      if (Math.abs(d) < E) { if (o <= lo + E || o >= hi - E) { hit = false; break; } continue; }
+      let a = (lo - o) / d, b = (hi - o) / d;
+      if (a > b) [a, b] = [b, a];
+      t0 = Math.max(t0, a); t1 = Math.min(t1, b);
+      if (t1 - t0 <= E) { hit = false; break; }
+    }
+    if (hit) return false;
+  }
+  return true;
+}
 const manhattan = (ax, ay, bx, by) => Math.abs(ax - bx) + Math.abs(ay - by);
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
@@ -301,7 +341,8 @@ function buildCells() {
   c.innerHTML = '';
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
     const d = document.createElement('div');
-    d.className = 'cell' + ((x + y) % 2 ? ' alt' : '') + (isBarrel(x, y) ? ' barrel' : '');
+    const ob = MAP[y][x];
+    d.className = 'cell' + ((x + y) % 2 ? ' alt' : '') + (ob === 'X' ? ' barrel' : '') + (ob === 'W' ? ' wall' : '');
     d.dataset.x = x; d.dataset.y = y;
     d.addEventListener('click', () => onCellClick(x, y));
     d.addEventListener('mouseenter', () => { hoverUnit = unitAt(x, y) || null; hoverTile = { x, y }; renderCells(); renderHover(); });
@@ -324,7 +365,7 @@ function startTurn() {
 // =====================================================================
 //  移動範囲・距離
 // =====================================================================
-// 移動できるマス（key → 歩数）。樽・盤外・相手陣営のユニットは通れない。味方同士はすり抜け可、止まれない
+// 移動できるマス（key → 歩数）。障害物・盤外・相手陣営のユニットは通れない。味方同士はすり抜け可、止まれない
 function reachable(u) {
   const cost = new Map([[key(u.x, u.y), 0]]);
   const q = [[u.x, u.y]];
@@ -334,7 +375,7 @@ function reachable(u) {
     if (c >= u.def.move) continue;
     for (const [dx, dy] of DIRS) {
       const nx = x + dx, ny = y + dy, k = key(nx, ny);
-      if (!inBounds(nx, ny) || isBarrel(nx, ny) || cost.has(k)) continue;
+      if (!inBounds(nx, ny) || blocksMove(nx, ny) || cost.has(k)) continue;
       const o = unitAt(nx, ny);
       if (o && o.def.side !== u.def.side) continue;
       cost.set(k, c + 1);
@@ -350,7 +391,7 @@ function reachable(u) {
   return res;
 }
 
-// 地形だけを見た歩数（樽のみ障害。敵AIが「近づく」方向を決めるのに使う）
+// 地形だけを見た歩数（障害物のみ考慮。敵AIが「近づく」方向を決めるのに使う）
 function terrainDist(sx, sy) {
   const d = Array.from({ length: 8 }, () => Array(8).fill(Infinity));
   d[sy][sx] = 0;
@@ -359,7 +400,7 @@ function terrainDist(sx, sy) {
     const [x, y] = q.shift();
     for (const [dx, dy] of DIRS) {
       const nx = x + dx, ny = y + dy;
-      if (!inBounds(nx, ny) || isBarrel(nx, ny) || d[ny][nx] !== Infinity) continue;
+      if (!inBounds(nx, ny) || blocksMove(nx, ny) || d[ny][nx] !== Infinity) continue;
       d[ny][nx] = d[y][x] + 1;
       q.push([nx, ny]);
     }
@@ -373,7 +414,7 @@ function terrainDist(sx, sy) {
 function canGun(a, t, ax = a.x, ay = a.y) {
   if (!a.def.gun || !a.loaded) return false;
   const d = manhattan(ax, ay, t.x, t.y);
-  return d >= a.def.gun.min && d <= a.def.gun.max;
+  return d >= a.def.gun.min && d <= a.def.gun.max && hasLineOfSight(ax, ay, t.x, t.y);
 }
 function canMelee(a, t, ax = a.x, ay = a.y) {
   return !!a.def.melee && manhattan(ax, ay, t.x, t.y) <= MELEE_RANGE;
@@ -647,11 +688,11 @@ function attackRangeFrom(u, positions) {
   const g = u.def.gun && u.loaded ? u.def.gun : null;
   for (const [px, py] of positions) {
     for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
-      if (isBarrel(x, y)) continue;
+      if (blocksMove(x, y)) continue;
       const d = manhattan(px, py, x, y);
       if (d < 1) continue;
       if (u.def.melee && d <= MELEE_RANGE) melee.add(key(x, y));
-      if (g && d >= g.min && d <= g.max) gun.add(key(x, y));
+      if (g && d >= g.min && d <= g.max && !gun.has(key(x, y)) && hasLineOfSight(px, py, x, y)) gun.add(key(x, y));
     }
   }
   return { gun, melee };
@@ -679,7 +720,9 @@ function renderCells() {
     // 調べている敵の、今いる場所からの攻撃範囲
     for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
       const d = manhattan(x, y, hoverUnit.x, hoverUnit.y);
-      const g = hoverUnit.def.gun && hoverUnit.loaded && d >= hoverUnit.def.gun.min && d <= hoverUnit.def.gun.max;
+      if (blocksMove(x, y)) continue;
+      const g = hoverUnit.def.gun && hoverUnit.loaded && d >= hoverUnit.def.gun.min && d <= hoverUnit.def.gun.max &&
+                hasLineOfSight(hoverUnit.x, hoverUnit.y, x, y);
       if (d > 0 && (g || d <= MELEE_RANGE)) threat.add(key(x, y));
     }
   }
@@ -792,8 +835,12 @@ function renderHover() {
   if (hoverUnit && hoverUnit !== sel) {
     h.innerHTML = unitInfoHTML(hoverUnit) +
       (hoverUnit.def.side === 'enemy' ? '<br><span style="color:#d3a4ff">紫の斜線：この敵が今いる場所から攻撃できる範囲</span>' : '');
+  } else if (hoverTile && obstacleAt(hoverTile.x, hoverTile.y)) {
+    const ob = obstacleAt(hoverTile.x, hoverTile.y);
+    h.innerHTML = `<b>${ob.name}</b><br>` + (ob.blocksMove ? '通れない' : '通れる') + '・' +
+      (ob.blocksShot ? '<span style="color:#ffb27a">銃の射線をさえぎる</span>' : '銃の射線は通る');
   } else {
-    h.innerHTML = '<span style="color:#7d8ea3">ユニットにマウスを乗せると詳しい情報が出ます</span>';
+    h.innerHTML = '<span style="color:#7d8ea3">ユニットや障害物にマウスを乗せると詳しい情報が出ます</span>';
   }
 }
 
