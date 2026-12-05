@@ -336,26 +336,48 @@
     document.getElementById("s-run").addEventListener("click", (ev) => rerunReport(ev.target));
 
     let config = null;
+    // 設定は raw.githubusercontent.com だと数分古い内容が返ることがあり、古い設定のまま保存すると
+    // 直前の変更を上書きしてしまうため、GitHub API から毎回最新を読みます（公開リポジトリなので認証不要）。
     async function loadConfig() {
-      try { config = await fetchJSON("config.json"); renderConfig(); }
-      catch (e) { document.getElementById("cfg").innerHTML = `<p class="error">${esc(e.message)}</p>`; }
+      const box = document.getElementById("cfg");
+      box.innerHTML = '<p class="note">最新の設定を読み込み中…</p>';
+      try {
+        const ref = settings.branch ? `?ref=${encodeURIComponent(settings.branch)}` : "";
+        const res = await fetch(
+          `https://api.github.com/repos/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}/contents/${BASE_PATH}/config.json${ref}`,
+          { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        config = await res.json();
+        renderConfig();
+      } catch (e) {
+        config = null;
+        box.innerHTML = `<p class="error">最新の設定を読み込めませんでした（${esc(e.message)}）。古い設定で上書きしないよう、編集を止めています。少し待ってから開き直してください。</p>
+          <button class="btn secondary" id="c-retry">読み込み直す</button>`;
+        document.getElementById("c-retry").addEventListener("click", loadConfig);
+      }
     }
     function renderConfig() {
       const box = document.getElementById("cfg");
       box.innerHTML = `
-        <label>テーマ<input type="text" id="c-theme" value="${esc(config.theme)}"></label>
+        <label>テーマ（レポートの見出しに使います）<input type="text" id="c-theme" value="${esc(config.theme)}"></label>
+        <p class="note">テーマとキーワードの変更は、次に作られるレポートから反映されます。すぐ確かめたいときは「レポートを取り直す」を押してください。検索にはキーワードだけが使われます。</p>
         <div>${config.keywords.map((k, i) => `<span class="chip">${esc(k)}<button aria-label="${esc(k)} を削除" data-del="${i}">×</button></span>`).join("")}</div>
         <label>キーワードを追加（英語推奨）<input type="text" id="c-new" autocapitalize="off" placeholder="例: black carbon"></label>
         <button class="btn secondary" id="c-add">追加</button>
         <label>要約する本数<input type="number" id="c-topn" min="1" max="20" value="${Number(config.top_n) || 10}"></label>
         <button class="btn" id="c-save">変更を保存</button>`;
+      // 再描画の前に、入力中のテーマと本数を取り込んでおく（消えないように）
+      const syncFields = () => {
+        config.theme = document.getElementById("c-theme").value;
+        config.top_n = Math.min(20, Math.max(1, Number(document.getElementById("c-topn").value) || 10));
+      };
       box.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
-        config.keywords.splice(Number(b.dataset.del), 1); renderConfig();
+        syncFields(); config.keywords.splice(Number(b.dataset.del), 1); renderConfig();
       }));
       document.getElementById("c-add").addEventListener("click", () => {
+        syncFields();
         const k = document.getElementById("c-new").value.trim();
         if (k && !config.keywords.includes(k)) config.keywords.push(k);
-        config.theme = document.getElementById("c-theme").value;
         renderConfig();
       });
       document.getElementById("c-save").addEventListener("click", async (ev) => {
