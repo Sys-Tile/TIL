@@ -16,10 +16,10 @@
     "to": "2026-12-05"
    },
    "theme": "6PPD-quinone",
-   "generated_at": "2026-12-05T12:50:40+00:00",
+   "generated_at": "2026-12-05T13:02:04+00:00",
    "paper_count": 15,
-   "analyzed": 677,
-   "headline": "6PPD-quinone（mice AND lung）の今月の集計では、ヒット全件はPubMed 1,578件、OpenAlex 22,953件で、動物実験由来の研究が中心と考えられる。ただし全件集計はmiceの一語のみで、6PPD-qui"
+   "analyzed": 914,
+   "headline": "テーマは6PPD-quinoneですが、検索条件の「lung」が広すぎるため、ヒット論文の大半は肺疾患・肺がん・肺移植一般に関するものです。6PPD-quinone（タイヤ由来の環境汚染物質）そのものを扱った論文はタイトル一覧からは確認でき"
   }
  ]
 }
