@@ -9,314 +9,698 @@
   "nitrogen dioxide",
   "air quality"
  ],
- "generated_at": "2026-12-05T06:59:37+00:00",
+ "generated_at": "2026-12-05T07:06:40+00:00",
  "period": {
-  "from": "2026-10-21",
+  "from": "2026-10-31",
   "to": "2026-12-05"
  },
  "model": "claude-haiku-5-5",
  "stats": {
   "source_hits": {
-   "pubmed": 1057,
-   "openalex": 10974,
-   "pubmed_fetched": 200,
-   "openalex_fetched": 200
+   "pubmed": 777,
+   "openalex": 8394,
+   "pubmed_fetched": 500,
+   "openalex_fetched": 500
   },
-  "analyzed": 386,
+  "analyzed": 839,
   "keyword_counts": {
-   "air pollution": 131,
-   "particulate matter": 118,
-   "PM2.5": 105,
-   "air quality": 76,
-   "ozone": 53,
-   "nitrogen dioxide": 15
+   "air pollution": 568,
+   "PM2.5": 549,
+   "air quality": 499,
+   "particulate matter": 491,
+   "ozone": 228,
+   "nitrogen dioxide": 156
   },
   "top_terms": [
    [
-    "air pollution",
-    73
+    "pm2.5",
+    406
    ],
    [
-    "air pollutants",
-    66
+    "air pollution",
+    402
    ],
    [
     "particulate matter",
-    66
-   ],
-   [
-    "environmental monitoring",
-    52
-   ],
-   [
-    "humans",
-    47
-   ],
-   [
-    "china",
-    31
-   ],
-   [
-    "environmental exposure",
-    25
-   ],
-   [
-    "female",
-    21
-   ],
-   [
-    "male",
-    21
-   ],
-   [
-    "animals",
-    17
-   ],
-   [
-    "ozone",
-    17
-   ],
-   [
-    "pm2.5",
-    17
-   ],
-   [
-    "volatile organic compounds",
-    16
-   ],
-   [
-    "cities",
-    13
-   ],
-   [
-    "seasons",
-    12
-   ],
-   [
-    "risk factors",
-    12
-   ],
-   [
-    "aerosols",
-    11
+    308
    ],
    [
     "air quality and health impacts",
-    11
+    210
    ],
    [
-    "vehicle emissions",
-    10
+    "ozone",
+    172
    ],
    [
-    "atmospheric chemistry and aerosols",
-    10
+    "pm10",
+    143
    ],
    [
-    "adult",
-    9
+    "nitrogen dioxide",
+    141
    ],
    [
-    "source apportionment",
-    9
+    "air pollutants",
+    133
    ],
    [
-    "machine learning",
-    9
+    "humans",
+    131
    ],
    [
-    "middle aged",
-    8
-   ],
-   [
-    "aged",
-    8
-   ],
-   [
-    "seasonal variation",
-    8
-   ],
-   [
-    "atmosphere",
-    7
+    "environmental exposure",
+    85
    ],
    [
     "sulfur dioxide",
-    7
-   ],
-   [
-    "oxidative stress",
-    7
-   ],
-   [
-    "pm(2.5)",
-    7
-   ],
-   [
-    "particle size",
-    6
-   ],
-   [
-    "risk assessment",
-    6
-   ],
-   [
-    "climate change",
-    6
+    77
    ],
    [
     "air quality",
-    6
+    76
    ],
    [
-    "mice",
-    6
+    "female",
+    70
    ],
    [
-    "adolescent",
-    6
+    "china",
+    68
    ],
    [
     "air quality monitoring and forecasting",
-    6
+    68
    ],
    [
-    "incidence",
-    5
+    "carbon monoxide",
+    65
    ],
    [
-    "air pollution, indoor",
-    5
+    "male",
+    62
+   ],
+   [
+    "environmental monitoring",
+    62
+   ],
+   [
+    "atmospheric chemistry and aerosols",
+    58
+   ],
+   [
+    "seasonal variation",
+    54
+   ],
+   [
+    "urban air pollution",
+    46
+   ],
+   [
+    "middle aged",
+    45
+   ],
+   [
+    "volatile organic compounds",
+    42
+   ],
+   [
+    "adult",
+    39
+   ],
+   [
+    "aged",
+    36
+   ],
+   [
+    "vehicle emissions",
+    35
+   ],
+   [
+    "ambient air pollution",
+    33
+   ],
+   [
+    "urban air quality",
+    32
+   ],
+   [
+    "oxidative stress",
+    30
+   ],
+   [
+    "risk factors",
+    30
+   ],
+   [
+    "asthma",
+    28
+   ],
+   [
+    "climate change",
+    28
    ],
    [
     "indoor air quality",
-    5
+    28
+   ],
+   [
+    "air quality index",
+    28
+   ],
+   [
+    "nitrogen oxides",
+    28
+   ],
+   [
+    "air quality monitoring",
+    27
+   ],
+   [
+    "air pollution exposure",
+    25
+   ],
+   [
+    "cities",
+    23
+   ],
+   [
+    "environmental health",
+    22
+   ],
+   [
+    "seasons",
+    22
    ]
   ],
   "top_journals": [
    [
+    "Environmental science & technology",
+    36
+   ],
+   [
     "Environmental pollution (Barking, Essex : 1987)",
-    32
+    26
    ],
    [
-    "Environmental research",
-    22
-   ],
-   [
-    "Journal of environmental sciences (China)",
+    "Frontiers in public health",
     19
    ],
    [
-    "RSC Advances",
-    9
+    "Environmental research",
+    18
    ],
    [
-    "Journal of Epidemiology and Health Science",
-    8
+    "BMC public health",
+    17
    ],
    [
-    "Environmental science & technology",
-    6
+    "Scientific Reports",
+    15
    ],
    [
-    "Environmental health perspectives",
-    6
+    "Journal of hazardous materials",
+    14
    ],
    [
-    "PloS one",
-    5
+    "Atmospheric Environment",
+    13
+   ],
+   [
+    "Air Quality Atmosphere & Health",
+    13
+   ],
+   [
+    "Atmospheric Pollution Research",
+    12
+   ],
+   [
+    "Journal of environmental sciences (China)",
+    10
    ],
    [
     "Environmental monitoring and assessment",
-    5
+    10
    ],
    [
-    "Environmental epidemiology (Philadelphia, Pa.)",
-    5
+    "Atmosphere",
+    10
    ],
    [
-    "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-    5
+    "Toxics",
+    9
    ],
    [
-    "Atmospheric measurement techniques",
-    5
-   ],
-   [
-    "Atmospheric chemistry and physics",
-    4
-   ],
-   [
-    "Materials Research Express",
-    3
-   ],
-   [
-    "Discover Environment",
-    3
+    "Sustainability",
+    9
    ]
   ],
   "top_countries": [
    [
     "CN",
-    110
+    280
    ],
    [
     "US",
-    64
+    143
    ],
    [
     "IN",
-    27
+    59
    ],
    [
     "GB",
-    24
-   ],
-   [
-    "DE",
-    20
-   ],
-   [
-    "ID",
-    19
+    43
    ],
    [
     "KR",
-    17
-   ],
-   [
-    "AU",
-    15
+    39
    ],
    [
     "IT",
-    14
+    27
    ],
    [
-    "CA",
-    12
+    "AU",
+    25
    ],
    [
-    "TR",
-    12
+    "DE",
+    24
    ],
    [
     "FR",
-    11
+    23
    ],
    [
-    "JP",
-    9
+    "CA",
+    23
    ],
    [
-    "PL",
-    9
+    "TH",
+    22
+   ],
+   [
+    "NG",
+    22
+   ],
+   [
+    "ID",
+    20
    ],
    [
     "ES",
-    8
+    19
+   ],
+   [
+    "BR",
+    19
    ]
-  ]
+  ],
+  "full": {
+   "keyword_counts_pubmed": {
+    "air pollution": 351,
+    "PM2.5": 148,
+    "particulate matter": 320,
+    "ozone": 160,
+    "nitrogen dioxide": 52,
+    "air quality": 217
+   },
+   "keyword_counts_openalex": {
+    "air pollution": 3457,
+    "PM2.5": 1622,
+    "particulate matter": 2538,
+    "ozone": 2490,
+    "nitrogen dioxide": 614,
+    "air quality": 3241
+   },
+   "top_countries": [
+    [
+     "China",
+     1790
+    ],
+    [
+     "United States",
+     979
+    ],
+    [
+     "India",
+     664
+    ],
+    [
+     "Indonesia",
+     542
+    ],
+    [
+     "United Kingdom",
+     464
+    ],
+    [
+     "Germany",
+     298
+    ],
+    [
+     "South Korea",
+     276
+    ],
+    [
+     "Italy",
+     256
+    ],
+    [
+     "Spain",
+     233
+    ],
+    [
+     "Turkey",
+     225
+    ],
+    [
+     "Nigeria",
+     224
+    ],
+    [
+     "Brazil",
+     222
+    ],
+    [
+     "Australia",
+     213
+    ],
+    [
+     "Canada",
+     200
+    ],
+    [
+     "France",
+     190
+    ],
+    [
+     "Saudi Arabia",
+     176
+    ],
+    [
+     "Japan",
+     175
+    ],
+    [
+     "Malaysia",
+     153
+    ],
+    [
+     "Iran",
+     137
+    ],
+    [
+     "Poland",
+     134
+    ],
+    [
+     "Thailand",
+     134
+    ],
+    [
+     "Pakistan",
+     128
+    ],
+    [
+     "Netherlands",
+     122
+    ],
+    [
+     "Switzerland",
+     104
+    ],
+    [
+     "Sweden",
+     102
+    ],
+    [
+     "Bangladesh",
+     99
+    ],
+    [
+     "South Africa",
+     99
+    ],
+    [
+     "Iraq",
+     94
+    ],
+    [
+     "Russia",
+     93
+    ],
+    [
+     "Hong Kong",
+     90
+    ]
+   ],
+   "top_journals": [
+    [
+     "Scientific Reports",
+     230
+    ],
+    [
+     "Atmospheric chemistry and physics",
+     66
+    ],
+    [
+     "Sustainability",
+     63
+    ],
+    [
+     "Atmospheric Environment",
+     59
+    ],
+    [
+     "RSC Advances",
+     51
+    ],
+    [
+     "Frontiers in Public Health",
+     49
+    ],
+    [
+     "Environmental Science & Technology",
+     48
+    ],
+    [
+     "Environmental Pollution",
+     46
+    ],
+    [
+     "Frontiers in Environmental Science",
+     43
+    ],
+    [
+     "PLoS ONE",
+     41
+    ],
+    [
+     "Journal of Geophysical Research Atmospheres",
+     39
+    ],
+    [
+     "ACS Omega",
+     36
+    ],
+    [
+     "Nature Communications",
+     36
+    ],
+    [
+     "Atmospheric measurement techniques",
+     35
+    ],
+    [
+     "Journal of Hazardous Materials",
+     34
+    ],
+    [
+     "Sustainable Development",
+     32
+    ],
+    [
+     "International Journal of Research and Innovation in Social Science",
+     32
+    ],
+    [
+     "Results in Engineering",
+     32
+    ],
+    [
+     "Atmosphere",
+     32
+    ],
+    [
+     "Journal of Ecological Engineering",
+     30
+    ],
+    [
+     "Atmospheric Pollution Research",
+     30
+    ],
+    [
+     "Environmental Research",
+     27
+    ],
+    [
+     "Discover Environment",
+     27
+    ],
+    [
+     "Iconic Research and Engineering Journals",
+     25
+    ],
+    [
+     "BMC Public Health",
+     24
+    ],
+    [
+     "International Journal of Molecular Sciences",
+     23
+    ],
+    [
+     "Ecotoxicology and Environmental Safety",
+     23
+    ],
+    [
+     "Journal of Hazardous Materials Advances",
+     23
+    ],
+    [
+     "Advanced Functional Materials",
+     22
+    ],
+    [
+     "Business Strategy and the Environment",
+     22
+    ]
+   ],
+   "top_keywords": [
+    [
+     "PM2.5",
+     590
+    ],
+    [
+     "air pollution",
+     402
+    ],
+    [
+     "particulate matter",
+     239
+    ],
+    [
+     "PM10",
+     194
+    ],
+    [
+     "seasonal variation",
+     184
+    ],
+    [
+     "oxidative stress",
+     179
+    ],
+    [
+     "nitrogen dioxide",
+     162
+    ],
+    [
+     "ozone",
+     160
+    ],
+    [
+     "air quality",
+     150
+    ],
+    [
+     "China",
+     138
+    ],
+    [
+     "climate change",
+     133
+    ],
+    [
+     "volatile organic compounds",
+     132
+    ],
+    [
+     "CO2 emissions",
+     129
+    ],
+    [
+     "indoor air quality",
+     125
+    ],
+    [
+     "carbon monoxide",
+     124
+    ],
+    [
+     "life cycle assessment",
+     118
+    ],
+    [
+     "urban air pollution",
+     115
+    ],
+    [
+     "Internet of Things",
+     107
+    ],
+    [
+     "greenhouse gas emissions",
+     103
+    ],
+    [
+     "circular economy",
+     98
+    ],
+    [
+     "vehicle emissions",
+     97
+    ],
+    [
+     "sulfur dioxide",
+     96
+    ],
+    [
+     "reactive oxygen species",
+     95
+    ],
+    [
+     "chronic obstructive pulmonary disease",
+     90
+    ],
+    [
+     "wastewater treatment",
+     87
+    ],
+    [
+     "air quality monitoring",
+     86
+    ],
+    [
+     "relative humidity",
+     84
+    ],
+    [
+     "energy efficiency",
+     82
+    ],
+    [
+     "climate change adaptation",
+     81
+    ],
+    [
+     "urbanization",
+     80
+    ]
+   ]
+  }
  },
  "papers": [
   {
@@ -359,10 +743,10 @@
    "sources": [
     "openalex"
    ],
-   "score": 0.7666666666666666,
+   "score": 0.7196428571428571,
    "score_detail": {
-    "recency": 0.933,
-    "keyword": 1.0,
+    "recency": 0.914,
+    "keyword": 0.875,
     "citations": 0.0,
     "matched_keywords": [
      "air pollution",
@@ -377,16 +761,16 @@
    "url": "https://doi.org/10.1080/23737484.2026.2763572",
    "pubmed_url": null,
    "summary": {
-    "title_ja": "南イタリア・プーリア州における大気汚染と日次死亡率の時空間的関連：複数モデルによる分析",
-    "summary_ja": "本研究は、ISTATによる2011年1月1日から2024年11月30日までのイタリア全市町村の日次死亡データと、ARPAプーリアの高解像度大気質データを統合し、プーリア州における大気汚染物質（PM10、PM2.5、NO2、SO2、O3）と日次死亡率の関連を検討している。DLNM、Cox比例ハザードモデル、ゴンペルツ死亡モデルを組み合わせた多モデル枠組みを用い、季節別層化、市町村別比較、工業都市タラントにおけるSO2の影響の検討を行った。汚染物質濃度のピークと死亡率の上昇との間に統計的に有意な関連が認められ、特に呼吸器疾患および循環器疾患で顕著であるとされ、市町村間の空間的不均一性と季節による時間的変動も報告されている。",
+    "title_ja": "南イタリア・プーリア州における大気汚染と日次死亡の時空間的関連：多モデル解析",
+    "summary_ja": "本研究は、ISTATの2011年1月1日から2024年11月30日までのイタリア全市町村の日次死亡データと、ARPAプーリアの大気質監視網のデータを統合し、大気汚染物質（PM10、PM2.5、NO2、SO2、O3）と日次死亡との関連を検討したものである。分布ラグ非線形モデル（DLNM）、Cox比例ハザードモデル、ゴンペルツ死亡率モデルを組み合わせた多モデル解析を用い、季節別の層別化、市町村レベルの比較、工業都市タラントにおけるSO2の影響の検討を行った。汚染物質濃度のピークと死亡率上昇の間に統計的に有意な関連が示され、特に呼吸器疾患と循環器疾患で顕著であり、市町村間の空間的不均一性と季節による時間的変動も認められた。",
     "key_findings_ja": [
-     "汚染物質濃度のピークと日次死亡率の増加との間に統計的に有意な関連が示された",
-     "関連は特に呼吸器疾患および循環器疾患による死亡で顕著とされる",
-     "市町村間で空間的な不均一性があり、季節による時間的変動も認められた",
-     "工業都市タラントにおけるSO2の影響も焦点的に検討された"
+     "大気汚染物質の濃度ピークと日次死亡率の増加との間に統計的に有意な関連が認められた",
+     "関連は特に呼吸器疾患および循環器疾患による死亡で顕著であった",
+     "市町村間で空間的な不均一性が見られ、季節によって時間的変動があった",
+     "工業都市タラントにおけるSO2の影響について焦点的な検討が行われた"
     ],
-    "method_ja": "ISTATの全市町村の日次死亡データとARPAプーリアの大気質モニタリングデータを用い、DLNM、Cox比例ハザードモデル、ゴンペルツモデルによる多モデル解析を行った。季節層化と市町村レベルの比較分析を実施している。（アブストラクトに記載された範囲に基づく要約であり、詳細な数値結果は示されていない。）",
-    "significance_ja": "大気汚染が地域的・季節的に異なる形で死亡リスクに関わることを示し、プーリア州、特に南イタリアの都市部における対象を絞った大気質改善施策の根拠を提供するものとされる。"
+    "method_ja": "ISTATの全市町村の日次死亡データとARPAプーリアの高解像度大気質データを用いた。DLNM、Cox比例ハザードモデル、ゴンペルツモデルを組み合わせ、季節別層別化と市町村別比較を実施した。アブストラクトに具体的な効果量や解析の詳細な数値は記載されていない。",
+    "significance_ja": "プーリア州、とくに南イタリアの都市部における大気汚染と死亡の関連についての疫学的根拠を提供し、対象地域での標的を絞った大気質対策の支持材料となることが示唆されている。"
    }
   },
   {
@@ -432,10 +816,10 @@
     "openalex",
     "pubmed"
    ],
-   "score": 0.734920634920635,
+   "score": 0.6964285714285714,
    "score_detail": {
-    "recency": 0.956,
-    "keyword": 0.857,
+    "recency": 0.943,
+    "keyword": 0.75,
     "citations": 0.0,
     "matched_keywords": [
      "air pollution",
@@ -450,16 +834,14 @@
    "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43128260/",
    "summary": {
     "title_ja": "妊娠中のパーソナライズされた大気質モニタリングと胎児発育：ECHOコホートでの知見",
-    "summary_ja": "ECHOコホートのニューヨーク市サイト（2016～2023年）の妊婦のうち、妊娠中に携帯型市販大気モニターを使用し、日常超音波検査で胎児計測値が得られた320名を対象に、個人レベルの大気汚染曝露と胎児発育の関連を検討した。妊娠20、30、36週の胎児計測値を従属変数とし、日平均値および日内変動を表す機能的主成分を説明変数として線形回帰で解析した。個人の二酸化窒素（NO2）および微小粒子状物質（PM2.5）曝露は、地域の周辺大気レベルや推奨される1日最大閾値と比べて全体に低かった。多重比較補正後、大気汚染物質と胎児発育の関連の証拠は限定的であった。NO2曝露が高いほど推定胎児体重が大きい関連がみられた一方、総揮発性有機化合物（TVOC）やPM2.5は胎児計測値と関連しなかった。NO2にはスパイク状の曝露がみられたが、関連はピークではなく日中の持続的な曝露によるものだった。",
+    "summary_ja": "ニューヨーク市のECHOコホートに参加した妊婦のうち、妊娠中に携帯型市販大気モニターを使用し、日常的な超音波検査で胎児計測値が得られた320名を対象に、個人レベルの大気汚染曝露と胎児発育の関連を検討した。20、30、36週の胎児計測値に対し、日平均値と日内変動を表す2つの機能的主成分を説明変数として線形回帰で解析した。個人曝露レベルは一般的に周辺環境基準や推奨最大値より低かった。多重比較補正後には大気汚染物質と胎児発育の関連の証拠は限定的であった。",
     "key_findings_ja": [
-     "個人のNO2およびPM2.5曝露は、地域の周辺大気レベルや推奨閾値と比べて全体に低かった",
-     "多重比較補正後、大気汚染物質と胎児発育の関連の証拠は限定的だった",
-     "NO2曝露が高いほど推定胎児体重が大きい関連がみられた",
-     "TVOCおよびPM2.5は胎児計測値と関連しなかった",
-     "NO2の関連はピーク曝露ではなく日中の持続的曝露によって説明された"
+     "二酸化窒素（NO2）の高い曝露は推定胎児体重の増加と関連していた",
+     "総揮発性有機化合物（TVOC）およびPM2.5は胎児計測値と関連しなかった",
+     "NO2の曝露スパイクは観察されたが、関連は一時的なピークよりも日中の持続的な曝露によって説明された"
     ],
-    "method_ja": "ECHOコホートのニューヨーク市サイトの妊婦320名を対象とした。携帯型市販大気モニターを平均約13日間使用し（79.7%は妊娠初期）、日常超音波検査から胎児計測値を取得した。日平均値と2つの機能的主成分を曝露指標とし、妊娠20、30、36週の胎児計測値との関連を線形回帰で推定した。",
-    "significance_ja": "都市部では妊娠中の個人曝露が低めであっても、交通関連汚染物質を低く保つことの重要性を示す。屋内外の空気質改善に向けた政策や介入を強化する根拠となる。ただし関連の証拠は限定的である点に注意が必要である。"
+    "method_ja": "ECHOコホートのニューヨーク市サイト（2016～2023年）の妊婦320名を対象とした。妊娠中に携帯型市販大気モニターを平均13日間使用し、ルーチンの産科超音波から胎児計測値を取得した。",
+    "significance_ja": "妊娠中の個人レベルの大気質は低く保たれていても、交通関連汚染物質の抑制と屋内外の大気質改善に向けた政策・介入の重要性を示す。ただし関連の証拠は限定的で、今後の検証が必要である。"
    }
   },
   {
@@ -485,10 +867,10 @@
    "sources": [
     "openalex"
    ],
-   "score": 0.734920634920635,
+   "score": 0.6964285714285714,
    "score_detail": {
-    "recency": 0.956,
-    "keyword": 0.857,
+    "recency": 0.943,
+    "keyword": 0.75,
     "citations": 0.0,
     "matched_keywords": [
      "air pollution",
@@ -503,451 +885,531 @@
    "pubmed_url": null,
    "summary": {
     "title_ja": "北コナウェ県における大気汚染源の分布と公衆衛生への影響",
-    "summary_ja": "北コナウェ県はニッケル鉱山会社が最も多い地域の一つであり、鉱業の発展により地域収入の増加や物流の改善といった利益がある一方、環境破壊による大気汚染と住民の健康問題が生じている。本研究は、北コナウェ県における産業由来の大気汚染が公衆衛生に与える影響を明らかにすることを目的とした記述的研究であり、南東スラウェシ州統計局のデータを用いている。",
+    "summary_ja": "北コナウェ県は南东スラウェシ州でニッケル鉱山会社が最も多い地域の一つであり、鉱業の発展に伴う地域所得の増加と引き換えに、環境破壊や大気汚染、住民の健康問題が生じていることが背景として述べられている。本研究は、同県の産業由来の大気汚染が住民の健康に与える影響を明らかにすることを目的とし、南東スラウェシ州統計局のデータを用いた記述的研究として行われた。",
     "key_findings_ja": [
-     "北コナウェ県は南東スラウェシ州で最も大気汚染の深刻な地域であることが示された",
-     "汚染の大部分は産業由来であり、特に重機の使用が主な原因とされる",
-     "排出ガスとして一酸化炭素(CO)、二酸化窒素(NO2)、二酸化硫黄(SO2)、PM2.5、粉じん量が挙げられ、いずれも人の健康に悪影響を及ぼす",
-     "鉱業をはじめとする産業発展が大気汚染と住民の健康問題の増加に寄与するとの結論が得られた"
+     "北コナウェ県は南東スラウェシ州の中で最も大気汚染が高い地域であった",
+     "大気汚染の大部分は産業、特に重機を用いた鉱業に由来していた",
+     "重機からの排出ガスにより一酸化炭素(CO)、二酸化窒素(NO2)、二酸化硫黄(SO2)、PM2.5、粉じんなどが発生していた",
+     "これらの排出物質は人の健康に悪影響を及ぼすと報告されている"
     ],
-    "method_ja": "記述的研究デザインを採用し、南東スラウェシ州統計局から得られたデータを分析している。アブストラクトには具体的な測定値や解析手法の詳細は記載されていない。",
-    "significance_ja": "ニッケル鉱業の急速な拡大に伴う大気汚染と健康影響の関連を示す地域研究であり、鉱山の環境管理や重機排出の規制、住民の健康対策を検討する際の基礎資料となりうる。"
+    "method_ja": "南東スラウェシ州統計局から得られたデータを用いた記述的研究である。アブストラクトには具体的な測定期間や対象数、統計的解析手法の詳細は記載されていない。",
+    "significance_ja": "鉱業開発が大気汚染と地域住民の健康問題を増加させるという結論は、ニッケル鉱業が盛んな地域における産業排出規制や公衆衛生対策の必要性を示唆する。ただし本要約はアブストラクトに基づくものであり、定量的な結果や因果関係の強さは本文を確認する必要がある。"
    }
   },
   {
-   "title": "The effect of transportation activities on air quality in banten province",
-   "abstract": "Background: Air pollution is one of the increasing environmental issues in urban areas due to heavy transportation activities. The increase in the number of motor vehicles in Banten Province can cause high emissions of exhaust gases such as carbon monoxide (CO), nitrogen oxides (NOx), and fine particulate matter (PM2.5) which contribute to the decline in air quality. As an area with high industrial activity and mobility, especially in the cities of South Tangerang and Serang, Banten is one of the provinces with an alarming level of air pollution. Therefore, an analysis of the relationship between the number of motor vehicles and the air quality index needs to be carried out to understand the impact of the transport sector on the environment in the region. Objective: This study aims to examine the change in the number of two-wheeled and four-wheeled vehicles in Banten Province from 2020 to 2024. To find out the changes in the air quality index in Banten during the 2020-2023 period and to identify the relationship between the increase in the number of motor vehicles and the decrease in air quality in Banten Province. Methods: This study uses a quantitative descriptive approach with the aim of describing the relationship between transportation activities and air pollution in Banten Province. The data used is secondary data taken from official publications by the “Badan Pusat Statistik (BPS)”, for the 2020-2024 period. Data analysis was carried out descriptively by presenting the development trend of the number of motor vehicles and the air quality index in the form of a table, then interpretation was carried out to see the relationship between the two. Results: According to information from BPS, the total number of motor vehicles in Banten Province increased from 5,114,426 units in 2020 to 8,478,705 units in 2024. The highest increase occurred in motorcycles, which reached 7,180,120 units in 2024. This increase in the number of vehicles shows the growth of economic activity and community mobility, but it has an impact on increasing exhaust emissions. Meanwhile, the Air Quality Index (IKU) in Banten Province has decreased from 72.83 in 2020 to 66.67 in 2023. This shows a decrease in air quality as the number of motorized vehicles increases. Heavy transportation activities, especially in the cities of Tangerang and Serang, are the main factors in the decline in air quality in this region. Conclusion: The results of the study show a negative relationship between the increase in the number of motor vehicles and air quality in Banten Province. The higher the number of vehicles, the lower the air quality index value. This condition indicates that the transportation sector plays a major role as one of the main causes of air pollution in Banten. Emission control policies, improved environmentally friendly public transportation, and public awareness are needed to reduce the use of private vehicles to improve air quality in the future. Keywords: Air Pollution",
-   "doi": "10.36685/jehs.v3i3.1828",
+   "title": "Long-term air quality index and osteoporosis prevalence: a cross-sectional study in Nanjing, China",
+   "abstract": "Objective To examine the association between long-term air quality index (AQI) and osteoporosis prevalence and assess potential sex differences among adults undergoing health examinations in Nanjing, China. Methods This single-center cross-sectional study used routine health-examination records from 1,033 participants comprising men aged ≥50 years and postmenopausal women in Nanjing (2020–2023). Records were linked by residential address to five-year AQI and pollutant exposures estimated using inverse distance weighting (IDW) from nine monitoring stations. Osteoporosis was defined as a femoral neck or lumbar spine T-score ≤ − 2.5, assessed by dual-energy X-ray absorptiometry (DXA). Modified Poisson regression was used to estimate adjusted prevalence ratios (PRs) and 95% confidence intervals (CIs). Restricted cubic splines and interaction terms were used to assess nonlinearity and sex differences, respectively. Results Osteoporosis prevalence was 25.8%. The AQI association was nonlinear: the adjusted PR for Q4 versus Q1 was 5.46 (95% CI, 3.33–8.97), and the overall log-linear summary PR per interquartile range increase was 1.86 (95% CI, 1.63–2.14). The relative association was stronger in men on the multiplicative scale (PRs, 2.39 and 1.52 in men and women, respectively; p for interaction <0.001). Fine particulate matter (PM₂.₅), inhalable particulate matter (PM₁₀) and sulfur dioxide were associated with higher osteoporosis prevalence and lower T-scores. Carbon monoxide and nitrogen dioxide were associated with osteoporosis prevalence but not continuous T-scores; ozone showed no consistent association. Conclusion Higher long-term AQI was associated with higher osteoporosis prevalence, with a stronger relative association in men on the multiplicative scale. Prospective studies are needed to confirm these associations.",
+   "doi": "10.3389/fpubh.2026.2001072",
    "pmid": null,
-   "openalex_id": "https://openalex.org/W7242511280",
-   "journal": "Journal of Epidemiology and Health Science",
-   "published": "2026-12-03",
+   "openalex_id": "https://openalex.org/W7241662843",
+   "journal": "Frontiers in Public Health",
+   "published": "2026-11-30",
    "cited_by": 0,
    "authors": [
-    "Aminah Andriani",
-    "Agisna",
-    "Arniati"
+    "Liang Zhou",
+    "Xuening Dai",
+    "Xiangyang Dai",
+    "Chengpu Zhong",
+    "Qiuxiang Li"
    ],
    "countries": [
-    "ID"
-   ],
-   "terms": [
-    "Environmental and Air Quality Management"
-   ],
-   "sources": [
-    "openalex"
-   ],
-   "score": 0.692063492063492,
-   "score_detail": {
-    "recency": 0.956,
-    "keyword": 0.714,
-    "citations": 0.0,
-    "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "particulate matter",
-     "air quality"
-    ]
-   },
-   "key": "doi:10.36685/jehs.v3i3.1828",
-   "url": "https://doi.org/10.36685/jehs.v3i3.1828",
-   "pubmed_url": null,
-   "summary": {
-    "title_ja": "バンテン州における交通活動が大気質に与える影響",
-    "summary_ja": "本研究は、バンテン州における二輪車・四輪車の台数変化と大気質指数（IKU）の推移を比較し、交通活動と大気汚染の関係を検討している。BPS（インドネシア中央統計局）の公表データ（2020〜2024年）を用いた量的記述的研究である。アブストラクトによると、同州の自動車総数は2020年の5,114,426台から2024年の8,478,705台に増加し、オートバイの増加が最も大きかった。同期間にIKUは2020年の72.83から2023年の66.67へ低下したと報告されており、著者らは自動車数の増加と大気質の低下に負の関係があると結論づけている。",
-    "key_findings_ja": [
-     "自動車総数は2020年の5,114,426台から2024年の8,478,705台に増加した",
-     "増加の中で最も大きかったのはオートバイで、2024年に7,180,120台に達した",
-     "IKUは2020年の72.83から2023年の66.67に低下したと報告されている",
-     "著者らは自動車数の増加と大気質の低下に負の関係があるとし、交通部門が主要な汚染源の一つだと結論づけている"
-    ],
-    "method_ja": "BPSの公式統計を用いた二次データの量的記述的研究で、自動車台数と大気質指数の推移を表にまとめ、その関係を解釈している。統計的な相関分析や回帰分析が行われたかはアブストラクトには記載されていない。対象地域はバンテン州（特に南タンゲラン市とセラン市に言及あり）である。",
-    "significance_ja": "自動車の増加が大気質低下と関連するという示唆は、排出規制、環境に配慮した公共交通の整備、私用車利用の抑制といった交通・大気政策の根拠となりうる。ただし、本研究は記述的分析であり因果関係や統計的有意性を示すものではないため、解釈には注意が必要である。"
-   }
-  },
-  {
-   "title": "Public Holidays and Urban Air Quality: Weather-Normalised NO2, O3 and PM2.5 Responses in Six Chinese Cities and the Value of Meteorology for Short-Term Forecasting",
-   "abstract": "China’s statutory holidays are associated with reduced traffic and industrial activity, offering recurring quasi-natural experiments, but holiday changes are rarely separated from weather effects. Using hourly city-mean data for six Chinese cities (May 2014–October 2025), we compared 77 holiday periods with ±3-day baselines before and after ERA5-driven extreme gradient boosting (XGBoost) weather normalisation. Weather-adjusted NO2 declined in all six cities (−13.7% to −6.7%; Spring Festival −30.2% to −19.7%), deepening with holiday length (−2.9% per day). O3 rose in all cities (+2.2% to +6.8% observed), but odd oxygen (Ox = O3 + NO2) changed little (−5.5% to +0.3%), suggesting reduced NO titration rather than enhanced photochemical production. Beijing’s apparent holiday PM2.5 increase (+14.8%) was partly meteorological (+0.4% after XGBoost, +8.9% after linear adjustment), whereas a Spring Festival PM2.5 excess persisted in Guangzhou (+23.0%, 95% confidence interval 9.7 to 40.0), consistent with fireworks. An ensemble using only past concentrations had the best mean rank (1.53) of four models for 1 h ahead forecasts across 36 city-pollutant combinations; adding ERA5 meteorology cut the root-mean-square error by 2.7% at 1 h but 11.4% at 24 h, an upper bound (perfect-forecast reanalysis). Attributing holiday PM2.5 changes to emissions requires weather normalisation with reported model sensitivity.",
-   "doi": "10.3390/atmos17121197",
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7242080208",
-   "journal": "Atmosphere",
-   "published": "2026-12-02",
-   "cited_by": 0,
-   "authors": [
-    "Takura Musoni",
-    "Lei Sun"
-   ],
-   "countries": [
+    "BE",
     "CN"
    ],
    "terms": [
-    "national holidays",
-    "urban air quality",
-    "NO2",
+    "air quality index",
+    "osteoporosis prevalence",
+    "long-term air pollution exposure",
+    "sex differences",
+    "PM2.5",
+    "PM10",
+    "sulfur dioxide",
+    "nitrogen dioxide",
+    "carbon monoxide",
     "ozone",
-    "PM2.5",
-    "short-term air quality forecasting",
-    "NO titration",
-    "photochemical production",
-    "fireworks emissions",
-    "Chinese New Year",
-    "Chinese cities",
-    "XGBoost",
-    "ERA5 reanalysis",
-    "Atmospheric chemistry and aerosols"
-   ],
-   "sources": [
-    "openalex"
-   ],
-   "score": 0.680952380952381,
-   "score_detail": {
-    "recency": 0.933,
-    "keyword": 0.714,
-    "citations": 0.0,
-    "matched_keywords": [
-     "PM2.5",
-     "ozone",
-     "air quality"
-    ]
-   },
-   "key": "doi:10.3390/atmos17121197",
-   "url": "https://doi.org/10.3390/atmos17121197",
-   "pubmed_url": null,
-   "summary": {
-    "title_ja": "公休日と都市大気質：中国6都市におけるNO2、O3、PM2.5の気象補正後の応答と短期予測における気象の価値",
-    "summary_ja": "中国6都市の時間別都市平均データ（2014年5月〜2025年10月）を用い、77の祝日期間を前後±3日の基準期間と比較した。ERA5に基づくXGBoostによる気象補正後、NO2は6都市すべてで減少し（−13.7%〜−6.7%）、祝日の長さに応じて減少幅が拡大した（1日あたり−2.9%）。O3は観測値で全都市上昇したが、酸化性オキシダント（Ox=O3+NO2）の変化は小さく、光化学生成の増加よりもNO滴定の減少を示唆する。北京の祝日PM2.5上昇は部分的に気象要因によるもので、広州では春節期間中に花火に関連すると考えられるPM2.5の超過が持続した。",
-    "key_findings_ja": [
-     "気象補正後のNO2は6都市すべてで減少し、春節では−30.2%〜−19.7%と特に大きかった",
-     "O3は観測値で全都市上昇したが、Oxはほぼ変化せず、NO滴定の減少が要因と示唆された",
-     "北京のPM2.5上昇（+14.8%）はXGBoost補正後ほぼ消失（+0.4%）し、気象要因が大きかった",
-     "広州では春節期間にPM2.5が+23.0%（95%信頼区間9.7〜40.0）超過し、花火の影響と整合的とされた",
-     "1時間先予測では過去濃度のみのアンサンブルが最良だったが、ERA5気象の追加はRMSEを1時間で2.7%、24時間で11.4%削減した（完全予測を前提とした上限値）"
-    ],
-    "method_ja": "6都市の時間別都市平均濃度データを用い、77の祝日期間を前後±3日の基準期間と比較した。ERA5気象データによるXGBoost気象補正を適用し、補正前後の変化を評価した。さらに36の都市・汚染物質の組み合わせで4つの予測モデルを比較した。",
-    "significance_ja": "祝日を用いた準自然実験において気象の影響を分離する必要性を示し、排出量変化を論じる前に気象補正とモデル感度の報告が不可欠であることを示した。また、春節の花火による影響や、気象データが短期大気質予測に与える効果の大きさを定量的に示した。"
-   }
-  },
-  {
-   "title": "Chronic fine particulate matter exposure and alzheimer's disease-related plasma biomarkers: A proposed cohort study",
-   "abstract": "Exposure to fine particulate matter (PM2.5) is associated with cognitive decline and dementia. However, little is known from longitudinal studies regarding associations between individual-level PM2.5 exposure and AD-related biomarkers in blood and cognitive decline among older adults in India. A prospective community-based cohort (n= ~1500) of individuals aged ≥50 years will be established in 1 or 2 Indian urban areas. Individual residential PM2.5 exposure will be estimated using an outcome-independent model, incorporating data from ground monitoring systems, satellite data, meteorological information, land-use and traffic-related variables. Personal monitoring data will be collected in a sub-cohort to validate PM2.5 estimates. Plasma p-tau217 levels will be measured repeatedly. Amyloid-β 42/40, glial fibrillary acidic protein, or neurofilament light may also be measured if valid assays can be obtained. Cognitive function will be assessed every 18-24 months. Cases of incident mild cognitive impairment will be determined by masked (to exposure and biomarker) clinical assessment. A subset of participants will undergo MRI to assess structural brain changes and small vessel disease. This cohort may offer insight into the environmental determinants of cognitive ageing among urban populations in India. No data from participants and no study findings are available at this stage of protocol development.",
-   "doi": "10.18231/j.sajhp.92901.1796190724",
-   "pmid": null,
-   "openalex_id": "https://openalex.org/W7242118356",
-   "journal": "Southeast Asian Journal of Health Professional",
-   "published": "2026-12-02",
-   "cited_by": 0,
-   "authors": [
-    "Tejaswi",
-    "Poonam Yadav",
-    "Aman Kashyap",
-    "Neha Paliwal Sharma"
-   ],
-   "countries": [
-    "IN"
-   ],
-   "terms": [
-    "PM2.5",
-    "air pollution exposure",
-    "Alzheimer's disease",
-    "plasma biomarkers",
-    "p-tau217",
-    "amyloid-beta",
-    "glial fibrillary acidic protein",
-    "neurofilament light chain",
-    "cognitive decline",
-    "mild cognitive impairment",
-    "cognitive aging",
-    "urban elderly",
-    "India",
-    "cerebral small vessel disease",
-    "brain structural MRI",
-    "personal exposure monitoring",
+    "bone mineral density",
+    "T-score",
+    "postmenopausal women",
+    "older men",
+    "Nanjing",
     "Air Quality and Health Impacts"
    ],
    "sources": [
     "openalex"
    ],
-   "score": 0.680952380952381,
+   "score": 0.6910714285714286,
    "score_detail": {
-    "recency": 0.933,
-    "keyword": 0.714,
+    "recency": 0.857,
+    "keyword": 0.875,
     "citations": 0.0,
     "matched_keywords": [
      "air pollution",
      "PM2.5",
      "particulate matter",
+     "ozone",
+     "nitrogen dioxide",
      "air quality"
     ]
    },
-   "key": "doi:10.18231/j.sajhp.92901.1796190724",
-   "url": "https://doi.org/10.18231/j.sajhp.92901.1796190724",
+   "key": "doi:10.3389/fpubh.2026.2001072",
+   "url": "https://doi.org/10.3389/fpubh.2026.2001072",
    "pubmed_url": null,
    "summary": {
-    "title_ja": "慢性的な微小粒子状物質(PM2.5)曝露とアルツハイマー病関連血漿バイオマーカー:前向きコホート研究の計画",
-    "summary_ja": "本研究は、インドの都市部に住む50歳以上の高齢者約1500人を対象に、個人レベルの居住地PM2.5曝露と、血漿中のアルツハイマー病関連バイオマーカーおよび認知機能低下との関連を検討する前向きコホート研究の計画(プロトコル)である。PM2.5曝露は地上観測、衛星データ、気象情報、土地利用・交通関連変数を組み合わせたモデルで推定し、一部のサブコホートでは個人暴露計測による検証を行う。血漿p-tau217を反復測定し、アミロイドβ42/40、GFAP、神経フィラメント軽鎖も有効な測定系が得られれば測定する。18〜24か月ごとに認知機能を評価し、曝露とバイオマーカーを知らされていない臨床評価者が軽度認知障害の発症を判定する。一部の参加者はMRIで脳構造変化と小血管病変を評価する。本論文の時点では参加者データや研究結果はまだ存在しない。",
+    "title_ja": "長期大気質指数（AQI）と骨粗鬆症有病率：中国南京市における横断研究",
+    "summary_ja": "本研究は、中国南京市で健康診断を受けた50歳以上の男性と閉経後女性1,033名を対象に、長期の大気質指数（AQI）と骨粗鬆症有病率の関連、および性差を検討した単施設横断研究である。居住地住所に基づき、9つの監視局データから逆距離加重法（IDW）で推定した過去5年間のAQIおよび大気汚染物質曝露を用いた。骨粗鬆症は大腿骨頸部または腰椎のT値が−2.5以下と定義し、修正ポアソン回帰で有病率比（PR）を推定した。有病率は25.8%だった。AQIとの関連は非線形で、第4四分位対第1四分位の調整PRは5.46（95%CI 3.33–8.97）、四分位範囲あたりの対数線形要約PRは1.86（95%CI 1.63–2.14）であった。乗法尺度では男性で関連が強かった（PR：男性2.39、女性1.52；交互作用p<0.001）。PM2.5、PM10、二酸化硫黄はより高い有病率と低いT値に関連し、一酸化炭素と二酸化窒素は有病率とのみ関連、オゾンは一貫した関連を示さなかった。",
     "key_findings_ja": [
-     "本論文は研究プロトコルであり、実際の測定結果や知見は報告されていない",
-     "計画では、PM2.5曝露と血漿AD関連バイオマーカーおよび軽度認知障害発症との関連を縦断的に検討する"
+     "長期AQIが高いほど骨粗鬆症有病率が高く、関連は非線形であった",
+     "第4四分位対第1四分位の調整PRは5.46（95%CI 3.33–8.97）",
+     "四分位範囲増加あたりのPRは1.86（95%CI 1.63–2.14）",
+     "乗法尺度での関連は男性（PR 2.39）で女性（PR 1.52）より強かった（交互作用p<0.001）",
+     "PM2.5、PM10、二酸化硫黄は有病率上昇とT値低下に関連し、オゾンは一貫した関連がなかった"
     ],
-    "method_ja": "インドの1〜2都市で50歳以上の約1500人を登録する地域ベースの前向きコホートを設計している。曝露は結果非依存のモデルで推定し、サブコホートで個人モニタリングにより検証する。認知機能は18〜24か月ごとに評価し、一部でMRIを実施する。",
-    "significance_ja": "インドの都市高齢者という研究の少ない集団で、大気汚染と認知症前段階のバイオマーカー・認知機能低下の関係を縦断的に調べる点に意義がある。結果が得られれば、都市部の大気汚染対策や高齢者の認知症予防政策の基礎資料になりうる。"
+    "method_ja": "南京市の健康診断記録（2020〜2023年）の男性50歳以上と閉経後女性1,033名の横断データを使用。住所から過去5年のAQIと汚染物質濃度をIDWで推定し、修正ポアソン回帰とrestricted cubic splineで解析した。骨粗鬆症はDXAによるT値≤−2.5で定義された。",
+    "significance_ja": "大気汚染、特にAQIの長期曝露が骨粗鬆症有病率と関連する可能性を示し、高齢男性を含む脆弱集団への対策を検討する根拠となる。ただし横断研究のため因果関係は確定できず、前向き研究による確認が必要である。"
    }
   },
   {
-   "title": "Training Machine Learning Models at the Edge: A Survey",
-   "abstract": "Edge computing has gained significant traction in recent years, promising enhanced efficiency by integrating artificial intelligence capabilities at the edge. While the focus has primarily been on the deployment and inference of Machine Learning (ML) models at the edge, the training aspect remains less explored. This survey explores the concept of edge learning, specifically the optimization of ML model training at the edge. The objective is to comprehensively explore diverse approaches and methodologies in edge learning, synthesize existing knowledge, identify challenges, and highlight future trends. Utilizing Scopus and Web of Science advanced search, relevant literature on edge learning was identified, revealing a concentration of research efforts in distributed learning methods, particularly federated learning. This survey further provides a guideline for comparing techniques used to optimize ML for edge learning, along with an exploration of the different frameworks, libraries, and simulation tools available. In doing so, the article contributes to a holistic understanding of the current landscape and future directions in the intersection of edge computing and ML, paving the way for informed comparisons between optimization methods and techniques designed for training at the edge.",
-   "doi": "10.1145/3848509",
+   "title": "Assessing the Impact of Temperature, Humidity, and Wind on Air Pollution in Baghdad Using Google Earth Engine and Satellite Technology",
+   "abstract": "The study utilizes satellite-based data analysis to examine the impact of weather factors on air pollution in Baghdad, Iraq, during 2022. The distribution maps of air pollutants (PM₂.₅, PM₁₀, SO₂, NO₂, CO, and O₃) were extracted from Google Earth Engine using specific codes, particularly by converting aerosol optical depth (AOD) data into particulate matter concentrations using a standard equation; the data of the monthly average air pollutants registered from the VENTUSKY platform. The study aims to assess the impact of meteorological factors on air pollution levels in Baghdad and to analyze seasonal variations in pollutant concentrations. The weather data was extracted from the NASA website, and correlation analysis was conducted using the Microsoft Excel program to assess their relationship with LST, temperature, humidity, and wind direction. The monthly air pollution data and meteorological parameters were processed and analyzed statistically, and thematic maps were created to visualize the study area using Geographic Information System (GIS) techniques. The highest levels of air pollutants for 2022 were observed in certain seasons. PM2.5 was highest in December (47.87 µg/m³) and lowest in March (19.96 µg/m³). PM10 was highest in November (131.90 µg/m³) and lowest in January (48.42 µg/m³). Sulfur dioxide (SO2) and nitrogen dioxide (NO2) had the highest values in November and the lowest in July. Carbon monoxide (CO) was highest in November (2241.00 ppbv) and lowest in June (841.33 ppbv). Ozone (O3) had the highest concentration in June. Some of these data exceed the World Health Organization's standards and pose a danger to the public. Results indicate a strong negative correlation between land surface temperature (LST) and SO₂ (-0.83), NO₂ (-0.68), and CO (-0.76), whereas ozone (O₃) displayed a strong positive correlation (0.96) with LST. Higher humidity levels were associated with increased SO₂ (0.8), NO₂ (0.7), and CO (0.8). The results show that air pollution levels tend to increase during colder months and decrease during warmer periods. The findings suggest that additional variables contribute to fluctuations in air quality. This research underscores the significance of continuous air quality monitoring in gaining a deeper understanding of pollution dynamics throughout the year, thereby mitigating health risks and promoting public awareness for informed decision-making regarding regular outdoor activities.",
+   "doi": "10.24996/ijs.2026.67.11.31",
    "pmid": null,
-   "openalex_id": "https://openalex.org/W4392539763",
-   "journal": "ACM Transactions on Intelligent Systems and Technology",
-   "published": "2026-12-02",
-   "cited_by": 62,
+   "openalex_id": "https://openalex.org/W7242458228",
+   "journal": "Iraqi Journal of Science",
+   "published": "2026-11-30",
+   "cited_by": 0,
    "authors": [
-    "Aymen Rayane Khouas",
-    "Mohamed Reda Bouadjenek",
-    "Hakim Hacid",
-    "Sunil Aryal"
+    "Baraa M. Al Shaikhly",
+    "Bushra A. Ahmed",
+    "Ali Al Maliki"
    ],
    "countries": [
-    "AE",
-    "AU"
+    "IQ"
    ],
    "terms": [
-    "edge machine learning",
-    "edge computing",
-    "machine learning training",
-    "federated learning",
-    "distributed learning",
-    "simulation software",
-    "IoT and Edge/Fog Computing"
+    "Atmospheric chemistry and aerosols"
    ],
    "sources": [
     "openalex"
    ],
-   "score": 0.6666666666666667,
+   "score": 0.6910714285714286,
    "score_detail": {
-    "recency": 0.933,
-    "keyword": 0.0,
-    "citations": 1.0,
-    "matched_keywords": []
+    "recency": 0.857,
+    "keyword": 0.875,
+    "citations": 0.0,
+    "matched_keywords": [
+     "air pollution",
+     "PM2.5",
+     "particulate matter",
+     "ozone",
+     "nitrogen dioxide",
+     "air quality"
+    ]
    },
-   "key": "doi:10.1145/3848509",
-   "url": "https://doi.org/10.1145/3848509",
+   "key": "doi:10.24996/ijs.2026.67.11.31",
+   "url": "https://doi.org/10.24996/ijs.2026.67.11.31",
    "pubmed_url": null,
    "summary": {
-    "title_ja": "エッジでの機械学習モデル訓練：サーベイ",
-    "summary_ja": "本サーベイは、エッジコンピューティングにおける機械学習モデルの訓練（エッジ学習）の最適化に焦点を当て、多様なアプローチや手法を包括的に検討し、既存知見の整理、課題の特定、将来動向の提示を目的とする。Scopus と Web of Science の高度検索を用いて関連文献を収集した結果、分散学習手法、特に連合学習（federated learning）に研究が集中していることが示された。さらに、エッジ学習向けにMLを最適化する技術を比較するためのガイドラインと、利用可能なフレームワーク、ライブラリ、シミュレーションツールの調査を提供している。",
+    "title_ja": "2022年のバグダッドにおける気温・湿度・風が大気汚染に与える影響の評価：Google Earth Engineと衛星技術の利用",
+    "summary_ja": "本研究は、2022年のイラク・バグダッドを対象に、衛星データを用いて気象要因が大気汚染に与える影響を検討したものである。Google Earth Engineを用いてPM2.5、PM10、SO2、NO2、CO、O3の分布図を作成し、エアロゾル光学的厚さ（AOD）を標準的な式で粒子状物質濃度に換算した。大気汚染の月平均データはVENTUSKYから、気象データはNASAから取得し、Excelで相関分析を行い、地表面温度（LST）、気温、湿度、風向との関係を評価した。GISを用いて主題図も作成されている。",
     "key_findings_ja": [
-     "エッジ学習に関する文献は分散学習手法、特に連合学習に集中している",
-     "エッジでのMLモデル訓練の最適化手法を比較するためのガイドラインを提示している",
-     "エッジ学習に利用可能なフレームワーク、ライブラリ、シミュレーションツールを調査している"
+     "PM2.5は12月に最高（47.87 µg/m³）、3月に最低（19.96 µg/m³）を示した。",
+     "PM10は11月に最高（131.90 µg/m³）、1月に最低（48.42 µg/m³）を示した。",
+     "SO2とNO2は11月に最高、7月に最低となった。COは11月に最高（2241.00 ppbv）、6月に最低（841.33 ppbv）であった。",
+     "LSTとSO2（-0.83）、NO2（-0.68）、CO（-0.76）の間には強い負の相関が見られ、O3はLSTと強い正の相関（0.96）を示した。湿度はSO2（0.8）、NO2（0.7）、CO（0.8）と正の関連があった。"
     ],
-    "method_ja": "Scopus と Web of Science の高度検索により関連文献を特定し、エッジ学習の手法・フレームワーク・シミュレーションツールを整理・比較するサーベイ研究である。",
-    "significance_ja": "エッジ側での推論・展開に比べて研究が少ないモデル訓練に着目し、エッジコンピューティングとMLの交differenceの現状と今後の方向性を体系的に示す点で意義がある。ただし本要約はアブストラクトに基づき、大気汚染や環境疫学との直接的な関連は記載されていない。"
+    "method_ja": "Google Earth Engineによる衛星データの解析とAODからの粒子状物質濃度への換算、VENTUSKYによる月平均汚染データ、NASAの気象データを用い、Excelによる相関分析とGISによる主題図作成を行った。対象は2022年のバグダッドである。",
+    "significance_ja": "一部の濃度がWHOの基準を超えており公衆衛生上のリスクがあることを示し、寒候期に汚染が高まる傾向を踏まえた継続的な大気質モニタリングの重要性を強調している。ただし著者らも他の変数の影響を指摘しており、相関結果から因果関係を断定することはできない。"
    }
   },
   {
-   "title": "Uneven Compound Air Pollution Exposure Across Urbanization Gradients Revealed by High-Resolution Machine Learning.",
-   "abstract": "Simultaneous exposure to multiple air pollutants can generate synergistic health risks, yet how compound exposure varies across urbanization gradients under the 2021 WHO Air Quality Guidelines remains poorly understood. Using long-term multi-source observational data, we developed a robust and generalizable ensemble machine learning framework to estimate hourly concentrations of PM2.5, PM10, NO2, and O3 at a 1-km resolution across Switzerland from 2013 to 2022. We found that although compound exposure days declined for PM2.5-O3 (-61.9±34.6%) and NO2-O3 (-3.9±40.5%), co-exposure regimes diverged across urbanization gradients: NO2-O3 increasingly dominated in urban centers (18.4 days/year), whereas PM2.5-O3 remained prevalent in urban clusters (8.4 days/year) and rural areas (6.4 days/year). Reductions in PM2.5-O3 co-exposure were spatially uneven, with the population above the average co-exposure level (8 days/year) declining more slowly in urban clusters (-72.3±37.2%) than in urban centers (-81.2±32.9%) and rural areas (-80.6±34.8%). This persistent burden likely reflects the confluence of urban PM emissions and rural O3 formation, identifying urban clusters as overlooked transition-zone hotspots of compound pollution under current control frameworks. These findings underscore the need for integrated, urban-gradient-aware air pollution control strategies to achieve more equitable air quality benefits.",
-   "doi": "10.1016/j.envpol.2026.129694",
-   "pmid": "43139219",
-   "openalex_id": null,
-   "journal": "Environmental pollution (Barking, Essex : 1987)",
-   "published": "2026-12-04",
-   "cited_by": 0,
+   "title": "Gravimetrically measured water content of filter sampled fine particulate matter at low relative humidity: insight from the surface particulate matter network (SPARTAN)",
+   "abstract": "Accurate measurements of the composition of fine particulate matter (PM 2.5) are important for understanding its sources and health impacts. Water, a portion of PM 2.5 mass, is difficult to measure, especially at the low laboratory relative humidity (RH) used during PM 2.5 mass measurements. We describe developments to the Surface PARTiculate mAtter Network (SPARTAN) to better characterize the chemical composition of PM 2.5 on polytetrafluoroethylene filters. A robotic weighing facility is used to estimate water content of PM 2.5 sampled at three sites (Fajardo, Puerto Rico; Bujumbura, Burundi; Abu Dhabi, United Arab Emirates), and the chemical composition is used to attribute water content to three hygroscopic categories: high growth (sodium chloride), medium growth (ammonium-nitrate-sulfate-potassium), and low growth (organics). The growth rates are tested using two additional sites (Beijing, China; Halifax, Canada). The water content at 35 % RH is estimated to be 16.5 % (11.6 %–26.5 %, 95 % confidence) for the high growth category, 3.9 % (3.0 %–4.2 %, 95 % confidence) for medium growth, and 1.0 % (0.6 %–1.3 %, 95 % confidence) for low growth. We calculate the average water content at 35 % RH for 2442 filters from 24 globally distributed sites from December 2019 to September 2024 to be 2.06 % (0.85 %–5.47 %, range), where 58 % of the aerosol water is associated with the medium growth category (22 % low growth, 19 % high growth).",
+   "doi": "10.5194/amt-19-7933-2026",
+   "pmid": null,
+   "openalex_id": "https://openalex.org/W7165532478",
+   "journal": "Atmospheric measurement techniques",
+   "published": "2026-12-02",
+   "cited_by": 2,
    "authors": [
-    "Yudie Jianyao",
-    "Yuheng Cheng",
-    "Lida Huang",
-    "Tao Chen",
-    "Guofeng Su"
+    "Christopher R. Oxford",
+    "Haihui Zhu",
+    "Maya Mehrotra",
+    "Xuan Liu",
+    "Yuxuan Ren"
    ],
-   "countries": [],
+   "countries": [
+    "AE",
+    "AU",
+    "BD",
+    "BI",
+    "CA",
+    "CN",
+    "ET",
+    "ID",
+    "IL",
+    "IN",
+    "KR",
+    "MX",
+    "NG",
+    "PR",
+    "TW",
+    "US",
+    "ZA"
+   ],
    "terms": [
-    "co-exposure",
-    "compound air pollution",
-    "machine learning",
-    "urbanization gradients"
+    "PM2.5",
+    "aerosol water content",
+    "low relative humidity",
+    "hygroscopic growth",
+    "aerosol chemical composition",
+    "sodium chloride",
+    "ammonium nitrate",
+    "sulfate",
+    "potassium",
+    "organic aerosol",
+    "Spartans",
+    "Atmospheric chemistry and aerosols"
    ],
    "sources": [
+    "openalex"
+   ],
+   "score": 0.682557863953573,
+   "score_detail": {
+    "recency": 0.914,
+    "keyword": 0.375,
+    "citations": 0.565,
+    "matched_keywords": [
+     "PM2.5",
+     "particulate matter"
+    ]
+   },
+   "key": "doi:10.5194/amt-19-7933-2026",
+   "url": "https://doi.org/10.5194/amt-19-7933-2026",
+   "pubmed_url": null,
+   "summary": {
+    "title_ja": "低相対湿度でフィルター捕集した微小粒子状物質の重量法による水分含有量：SPARTAN（地表粒子状物質ネットワーク）からの知見",
+    "summary_ja": "PM2.5の成分測定は発生源や健康影響の理解に重要だが、PM2.5質量測定時の低い実験室相対湿度では、粒子に含まれる水分を測ることが難しい。本研究はSPARTANを改良し、PTFEフィルター上のPM2.5の化学組成をより良く評価できるようにした。ロボット式秤量施設を用いてファジャルド（プエルトリコ）、ブジュンブラ（ブルンジ）、アブダビ（UAE）の3地点でPM2.5の水分含有量を推定し、化学組成に基づいて高成長（塩化ナトリウム）、中成長（硝酸アンモニウム・硫酸塩・カリウム）、低成長（有機物）の3つの吸湿性カテゴリーに分類した。成長率は北京とハリファックスの2地点で検証された。35%相対湿度での水分含有量は、高成長カテゴリーで16.5%、中成長で3.9%、低成長で1.0%と推定された。さらに2019年12月から2024年9月にかけて24地点の2442フィルターを解析し、35%相対湿度での平均水分含有量は2.06%（範囲0.85%～5.47%）で、水分の58%は中成長カテゴリーに由来することが示された。",
+    "key_findings_ja": [
+     "35%相対湿度での水分含有量は、高成長カテゴリー（塩化ナトリウム）16.5%、中成長カテゴリー3.9%、低成長カテゴリー（有機物）1.0%と推定された",
+     "24地点2442フィルターの平均水分含有量は2.06%（範囲0.85%～5.47%）であった",
+     "粒子水分の約58%が中成長カテゴリー、約22%が低成長、約19%が高成長に由来した",
+     "成長率は北京とハリファックスの2地点で検証された"
+    ],
+    "method_ja": "PTFEフィルターにPM2.5を捕集し、ロボット式秤量施設で水分含有量を推定した。化学組成から吸湿性カテゴリーを割り当て、ファジャルド、ブジュンブラ、アブダビの3地点で測定し、北京とハリファックスで成長率を検証した。2019年12月から2024年9月までに24地点から集めた2442フィルターの平均値を算出した。",
+    "significance_ja": "低湿度下で測定されるPM2.5質量には水分が十分に含まれないことがあり、その補正方法を示した点で大気汚染の質量濃度や成分評価の精度向上に寄与する。特に塩化ナトリウムや中成長成分が水分に大きく寄与することは、規制や健康影響研究で用いる濃度評価の解釈に関係する。"
+   }
+  },
+  {
+   "title": "Combined Effects of Extreme Temperature and Air Pollution on Cognitive Decline in Elderly Stroke Survivors: The Mediating Role of Diastolic Blood Pressure.",
+   "abstract": "Post-stroke cognitive impairment is a common complication among elderly stroke survivors, yet the combined effects of extreme temperature and air pollution on cognitive decline remain unclear. Data from the China Health and Retirement Longitudinal Study (CHARLS) from 2011 to 2020 were used to identify 407 stroke survivors aged ≥60 years. Extreme heat and cold were defined using the 90th and 10th percentiles of the historical daily temperature distributions, respectively. Combined exposure indicators were calculated by multiplying the annual number of extreme temperature days by the annual mean concentration of each pollutant (PM2.5, PM10, NO2, and O3) and dividing the product by 100. Cox proportional hazards models assessed associations with cognitive decline, and bootstrap mediation analyses evaluated indirect effects through blood pressure. All eight combined exposure indicators were positively associated with cognitive decline after false discovery rate correction (q < 0.05). The combination of cold and high O3 showed the strongest association (HR = 1.263, 95% CI: 1.170-1.363), whereas heat-related associations were weaker (HR range: 1.040-1.077). Dose-response relationships were nonlinear, and sensitivity analyses supported the robustness of the findings. Diastolic blood pressure (DBP) mediated 43.5%-82.1% of the total associations, whereas systolic blood pressure (SBP) showed no significant mediating effect. These findings suggest that combined exposure to extreme temperature and air pollution is associated with cognitive decline in elderly stroke survivors, with DBP potentially representing an intermediate pathway. Blood pressure management in this population may benefit from greater attention to DBP.",
+   "doi": "10.1016/j.envres.2026.126327",
+   "pmid": "43126300",
+   "openalex_id": "https://openalex.org/W7242331066",
+   "journal": "Environmental research",
+   "published": "2026-12-02",
+   "cited_by": 0,
+   "authors": [
+    "Xue Qin",
+    "Yuanyuan Chen",
+    "Jing Pang",
+    "Lan Pan"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "terms": [
+    "Air pollution",
+    "Cognitive decline",
+    "Combined exposure",
+    "Diastolic blood pressure",
+    "Extreme temperature",
+    "Mediation analysis",
+    "Stroke",
+    "temperature extremes",
+    "air pollution",
+    "cognitive decline",
+    "stroke survivors",
+    "older adults",
+    "diastolic blood pressure",
+    "mediation",
+    "ozone",
+    "particulate matter",
+    "heat and cold exposure",
+    "post-stroke cognitive impairment",
+    "blood pressure control",
+    "Air Quality and Health Impacts"
+   ],
+   "sources": [
+    "openalex",
     "pubmed"
    ],
-   "score": 0.6603174603174603,
+   "score": 0.6821428571428572,
    "score_detail": {
-    "recency": 0.978,
-    "keyword": 0.571,
+    "recency": 0.914,
+    "keyword": 0.75,
     "citations": 0.0,
+    "matched_keywords": [
+     "air pollution",
+     "PM2.5",
+     "particulate matter",
+     "ozone",
+     "air quality"
+    ]
+   },
+   "key": "doi:10.1016/j.envres.2026.126327",
+   "url": "https://doi.org/10.1016/j.envres.2026.126327",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43126300/",
+   "summary": {
+    "title_ja": "極端な気温と大気汚染の複合曝露が高齢脳卒中生存者の認知機能低下に及ぼす影響：拡張期血圧の媒介役割",
+    "summary_ja": "本研究は、中国健康・退職縦断調査（CHARLS）2011〜2020年のデータを用いて、60歳以上の脳卒中生存者407名を対象に、極端な暑熱・寒冷と大気汚染（PM2.5、PM10、NO2、O3）の複合曝露が認知機能低下に及ぼす影響を検討した。極端な気温は過去の日別気温分布の90パーセンタイル（暑熱）と10パーセンタイル（寒冷）で定義され、Cox比例ハザードモデルとブートストラップ媒介分析が用いられた。8つの複合曝露指標すべてが認知機能低下と正の関連を示し（FDR補正後q<0.05）、寒冷とO3の組み合わせで最も強い関連（HR=1.263）が認められた。拡張期血圧（DBP）は全体の関連の43.5〜82.1%を媒介したが、収縮期血圧（SBP）に有意な媒介効果はみられなかった。",
+    "key_findings_ja": [
+     "8つの複合曝露指標すべてが認知機能低下と有意に正の関連を示した（FDR補正後q<0.05）",
+     "寒冷と高濃度O3の組み合わせが最も強い関連を示した（HR=1.263, 95%CI: 1.170-1.363）",
+     "暑熱に関連する効果は相対的に弱かった（HR範囲: 1.040-1.077）",
+     "DBPは全体の関連の43.5〜82.1%を媒介したが、SBPには有意な媒介効果はなかった"
+    ],
+    "method_ja": "CHARLS 2011〜2020年データを用い、60歳以上の脳卒中生存者407名を解析。年間の極端気温日数と年平均汚染物質濃度を掛け合わせて複合曝露指標を作成し、Cox比例ハザードモデルとブートストラップ媒介分析で関連と血圧経由の間接効果を評価した。なお、要約は提供されたアブストラクトに基づく。",
+    "significance_ja": "極端な気温と大気汚染の複合影響が脳卒中後の高齢者の認知機能低下と関連することを示し、特に拡張期血圧の管理が脳卒中生存者の認知保護に重要である可能性を示唆する。ただし観察研究であり、因果関係の確定には追加研究が必要である。"
+   }
+  },
+  {
+   "title": "Spatiotemporal assessment of urban air pollution in Bengaluru, India from 2018 to 2025",
+   "abstract": "This study analyzes the variations in the concentration of PM2.5, PM10, CO, SO 2 , NO 2 , and O 3 from 2018 to 2025 in the study area of Bengaluru. Data was collected from the Central Pollution Control Board (CPCB) & Karnataka State Pollution Control Board (KPSCB) ground monitoring stations to prepare interpolation maps. Assessing the interpolation techniques using Leave One Out cross validation yielded lowest error for Kriging interpolation technique. Comparison with the National Ambient Air Quality Standards & World Health Organization Air Quality Guidelines (WHO AQG) highlights exceedance across multiple stations in the city, especially for PM pollutants. NO 2 exceeded the WHO AQG levels. Additive seasonal decomposition & autocorrelation points to the presence of seasonality in the concentration of PM pollutants, NO 2 & O 3 . Holt-Winters and SARIMA models were trained after monthly resampling of data estimated reduction in the concentration of all pollutants in 2026 and 2027 except SO 2 as subject to data availability & model design. The total column methane concentration & the dry-air column averaged mole fraction of carbon dioxide reported an increase. Correlation analysis on the pre-whitened time series data presented no statistically significant correlation between greenhouse gases & concentrations of the pollutants. Strong positive correlation was observed between PM10 & PM2.5 while weak positive correlations were observed between PM pollutants & other pollutants. Weak negative correlations were observed between relative humidity, wind speed & the concentration of polltutants.",
+   "doi": "10.1007/s44274-026-01257-3",
+   "pmid": null,
+   "openalex_id": "https://openalex.org/W7242305683",
+   "journal": "Discover Environment",
+   "published": "2026-12-02",
+   "cited_by": 0,
+   "authors": [
+    "Hukam Chand",
+    "Ambika Thakur",
+    "Sovan Sankalp",
+    "Muralitharan Jothimani"
+   ],
+   "countries": [
+    "ET",
+    "IN"
+   ],
+   "terms": [
+    "urban air pollution",
+    "Bangalore",
+    "PM2.5",
+    "PM10",
+    "nitrogen dioxide",
+    "ozone",
+    "sulfur dioxide",
+    "carbon monoxide",
+    "air quality trends",
+    "kriging",
+    "seasonal decomposition",
+    "SARIMA forecasting",
+    "greenhouse gases",
+    "methane",
+    "carbon dioxide",
+    "spatio-temporal analysis",
+    "Air Quality Monitoring and Forecasting"
+   ],
+   "sources": [
+    "openalex"
+   ],
+   "score": 0.6821428571428572,
+   "score_detail": {
+    "recency": 0.914,
+    "keyword": 0.75,
+    "citations": 0.0,
+    "matched_keywords": [
+     "air pollution",
+     "PM2.5",
+     "ozone",
+     "nitrogen dioxide",
+     "air quality"
+    ]
+   },
+   "key": "doi:10.1007/s44274-026-01257-3",
+   "url": "https://doi.org/10.1007/s44274-026-01257-3",
+   "pubmed_url": null,
+   "summary": {
+    "title_ja": "2018年から2025年におけるインド・ベンガルールの都市大気汚染の時空間評価",
+    "summary_ja": "本研究は、2018年から2025年にかけてベンガルール市域におけるPM2.5、PM10、CO、SO2、NO2、O3の濃度変動を分析したものである。中央汚染管理委員会(CPCB)およびカルナータカ州汚染管理委員会の地上監視局データを用い、補間地図を作成した。Leave-One-Out交差検証により、クリギング法が最も誤差が小さいと判定された。国家大気質基準およびWHO大気質ガイドラインとの比較では、特にPM類を中心に複数地点で超過が見られ、NO2はWHO基準を上回った。加法的季節分解と自己相関分析から、PM、NO2、O3に季節性が認められた。月次データを用いたHolt-WintersおよびSARIMAモデルにより、2026年と2027年にはSO2を除く全汚染物質の濃度が減少すると推定されたが、データの利用可能性とモデル設計に依存する。全量メタン濃度と二酸化炭素の乾燥空気柱平均モル分率は増加を示した。温室効果ガスと汚染物質の間には統計的に有意な相関は認められなかった。PM10とPM2.5の間には強い正の相関があり、その他の汚染物質との間には弱い正の相関が見られた。相対湿度と風速は汚染物質濃度と弱い負の相関を示した。",
+    "key_findings_ja": [
+     "クリギング補間法が交差検証で最も低い誤差を示した",
+     "PM類、特にNO2がWHO基準などを超過した地点が複数あった",
+     "PM、NO2、O3に季節性が認められた",
+     "メタンと二酸化炭素は増加傾向を示したが、汚染物質との有意な相関は見られなかった",
+     "PM10とPM2.5の間には強い正の相関があった"
+    ],
+    "method_ja": "CPCBおよび州汚染管理委員会の地上監視局データを用い、クリギングなどの補間手法を比較した。加法的季節分解、自己相関、Holt-Winters法およびSARIMAモデルによる月次時系列解析を行い、温室効果ガスデータとの相関も前処理後の時系列で評価した。",
+    "significance_ja": "ベンガルールにおける長期的な大気汚染の実態と季節性を示し、WHO基準超過の現状を明らかにした点で、都市の大気質管理や政策立案に示唆を与える。ただし予測結果はデータ利用可能性に依存するため解釈には注意が必要である。"
+   }
+  },
+  {
+   "title": "Identifying critical windows of susceptibility to ambient air pollution and meteorological stressors in gestational hypothyroidism: a large-scale cohort study",
+   "abstract": "Gestational hypothyroidism (GH) significantly threatens maternal and fetal well-being, yet the continuous susceptibility windows to air pollution and the modulating roles of meteorological factors remain poorly characterized. In this large retrospective cohort study of 44,526 pregnant women in Chongqing, China, we utilized Constrained Distributed Lag Non-linear Models to systematically evaluate the stage-specific and cumulative effects of six air pollutants and two meteorological factors from preconception to the second trimester. All estimates were standardized per global interquartile range increase. Our analysis identified the first trimester (T1) as the core susceptibility window for PM 2.5 , PM 10 , and NO 2 . Notably, increases during T1 significantly elevated GH risk for PM 2.5 and NO 2 . In contrast, O 3 exhibited a distinct delayed adverse association originating from preconception exposure. Crucially, atmospheric moisture functioned as a powerful bidirectional lever: while low humidity independently increased GH risk and unmasked O 3 effects, high humidity profoundly amplified the thyroid-disrupting effects of PM 2.5 and NO 2 during T1. Ambient temperature similarly exerted a dual role, with cumulative heat stress acting as a potent independent risk factor and cold environments serving as a synergistic catalyst for pollutant hazards. Subgroup analyses highlighted suggestive higher point estimates among female fetuses and younger mothers. Sensitivity analyses using unconstrained models, single-window models, and two-pollutant models confirmed the robustness of the first-trimester peak. These findings suggest that the impairment of gestational thyroid function is co-driven by chemical pollution and physical meteorological stress, with early pregnancy representing the critical window for endocrine vulnerability. This study underscores the need for integrated pollution-meteorology early-warning strategies to safeguard prenatal health.",
+   "doi": "10.1186/s12889-026-30117-1",
+   "pmid": null,
+   "openalex_id": "https://openalex.org/W7242342961",
+   "journal": "BMC Public Health",
+   "published": "2026-12-02",
+   "cited_by": 0,
+   "authors": [
+    "Yifei Ren",
+    "Xin Ming",
+    "Linna Wei",
+    "Ping Yin",
+    "Jin Cheng"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "terms": [
+    "gestational hypothyroidism",
+    "ambient air pollution",
+    "PM2.5",
+    "PM10",
+    "nitrogen dioxide",
+    "ozone",
+    "humidity",
+    "ambient temperature",
+    "first trimester exposure",
+    "cumulative exposure",
+    "fetal sex differences",
+    "maternal age",
+    "prenatal health",
+    "thyroid function",
+    "Air Quality and Health Impacts"
+   ],
+   "sources": [
+    "openalex"
+   ],
+   "score": 0.6821428571428572,
+   "score_detail": {
+    "recency": 0.914,
+    "keyword": 0.75,
+    "citations": 0.0,
+    "matched_keywords": [
+     "air pollution",
+     "PM2.5",
+     "ozone",
+     "nitrogen dioxide",
+     "air quality"
+    ]
+   },
+   "key": "doi:10.1186/s12889-026-30117-1",
+   "url": "https://doi.org/10.1186/s12889-026-30117-1",
+   "pubmed_url": null,
+   "summary": {
+    "title_ja": "妊娠性甲状腺機能低下症における大気汚染および気象ストレス因子に対する感受性の重要期間の同定：大規模コホート研究",
+    "summary_ja": "中国重慶市の44,526人の妊婦を対象とした大規模後ろ向きコホート研究で、妊娠前から妊娠中期までの大気汚染物質6種と気象因子2種が妊娠性甲状腺機能低下症（GH）に与える段階別および累積的影響を、制約付き分布ラグ非線形モデルで評価した。すべての推定値は全球の四分位範囲増加あたりで標準化された。",
+    "key_findings_ja": [
+     "PM2.5、PM10、NO2では妊娠初期（T1）が中心的な感受性期間として同定された。",
+     "T1期間中のPM2.5およびNO2の増加はGHリスクを有意に上昇させた。",
+     "O3は妊娠前の曝露に由来する遅延型の有害な関連を示した。",
+     "低湿度はGHリスクを独立に上昇させ、高湿度はT1期間のPM2.5およびNO2の甲状腺への影響を増幅した。累積的な暑熱ストレスは独立したリスク因子であり、寒冷環境は汚染物質の有害性を増強した。",
+     "性別・母親年齢による層別解析では、女児および若年の母親で点推定値が高い傾向が示唆された。"
+    ],
+    "method_ja": "分布ラグ非線形モデルを用い、妊娠前から妊娠中期までの段階別・累積的な曝露影響を推定した。未制約モデル、単一期間モデル、二汚染物質モデルによる感度分析でT1のピークの頑健性を確認した。",
+    "significance_ja": "大気汚染と気象ストレスが共同して妊娠中の甲状腺機能を障害しうること、また妊娠初期が内分泌的脆弱性の重要期間であることを示唆する。汚染と気象を統合した早期警戒戦略の必要性を示す知見である。"
+   }
+  },
+  {
+   "title": "Análise da movimentação de navios no porto de Santos e seu impacto ambiental no ar da região",
+   "abstract": "This study analyzed the relationship between ship traffic at the Port of Santos and the emission of atmospheric pollutants (PM2.5, PM10, NO2, NOx and SO2) between 2021 and 2024. Using qualitative and descriptive bibliographic research, public data from CETESB and the Santos Export Terminal (TES) were processed in Excel and analyzed through Power BI charts, comparing monthly average and total emissions with ship movement. Results showed stronger seasonal correlation between NOx, SO2 and PM10 with periods of higher ship traffic, mainly between June and August, while PM2.5 behaved more independently, linked to other urban and industrial sources. It is concluded that port activity influences regional air quality, though it is not the exclusive source, reinforcing the need for an environmental management plan that also considers climatic and external factors.",
+   "doi": null,
+   "pmid": null,
+   "openalex_id": "https://openalex.org/W7119357544",
+   "journal": "Revista Datapoint",
+   "published": "2026-12-01",
+   "cited_by": 2,
+   "authors": [
+    "Jorge Fernando Sampaio Santana",
+    "Claudia Maria Sodero Salles",
+    "Maria Aparecida Santos Macedo"
+   ],
+   "countries": [
+    "BR"
+   ],
+   "terms": [
+    "ship traffic",
+    "Santos port",
+    "air pollution",
+    "air pollutant emissions",
+    "PM2.5",
+    "PM10",
+    "nitrogen oxides",
+    "sulfur dioxide",
+    "seasonal variation",
+    "port environmental management",
+    "air quality",
+    "Maritime Transport Emissions and Efficiency"
+   ],
+   "sources": [
+    "openalex"
+   ],
+   "score": 0.6682721496678588,
+   "score_detail": {
+    "recency": 0.886,
+    "keyword": 0.375,
+    "citations": 0.565,
     "matched_keywords": [
      "air pollution",
      "PM2.5",
      "air quality"
     ]
    },
-   "key": "doi:10.1016/j.envpol.2026.129694",
-   "url": "https://doi.org/10.1016/j.envpol.2026.129694",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43139219/",
+   "key": "oa:https://openalex.org/W7119357544",
+   "url": "https://openalex.org/W7119357544",
+   "pubmed_url": null,
    "summary": {
-    "title_ja": "高解像度機械学習によって明らかになった都市化勾配に沿った不均一な複合大気汚染曝露",
-    "summary_ja": "スイスを対象に、2013年から2022年までの長期多源観測データを用いて、PM2.5、PM10、NO2、O3の時間別濃度を1km解像度で推定するアンサンブル機械学習フレームワークを構築した。2021年WHO大気質ガイドラインのもとで、複合曝露が都市化勾配によってどう変化するかを解析している。PM2.5-O3の複合曝露日数は減少したものの、都市化勾配ごとに共曝露のパターンは異なり、都市中心部ではNO2-O3が、都市クラスターと農村部ではPM2.5-O3が優勢であった。",
+    "title_ja": "サントス港における船舶の動きとその地域大気環境への影響の分析",
+    "summary_ja": "本研究は、2021年から2024年にかけてのサントス港の船舶交通量と大気汚染物質排出（PM2.5、PM10、NO2、NOx、SO2）との関係を分析した。定性的・記述的な文献調査の方法を用い、CETESBおよびサントス輸出ターミナル（TES）の公開データをExcelで処理し、Power BIのグラフにより月平均値と総排出量を船舶の移動と比較した。結果として、NOx、SO2、PM10は船舶交通量が多い時期、主に6月から8月にかけて季節的な相関が強いことが示された。一方、PM2.5は都市・産業由来の他の発生源と結びつき、より独立した挙動を示した。港湾活動は地域の大気質に影響を与えるが唯一の発生源ではないと結論づけられ、気候要因など外部要因も考慮した環境管理計画の必要性が強調されている。",
     "key_findings_ja": [
-     "PM2.5-O3の複合曝露日数は-61.9±34.6%、NO2-O3は-3.9±40.5%減少した",
-     "都市中心部ではNO2-O3の共曝露が増加し年間18.4日、都市クラスターでは年間8.4日、農村部では年間6.4日のPM2.5-O3共曝露が見られた",
-     "平均共曝露レベル(年間8日)を上回る人口におけるPM2.5-O3共曝露の減少は、都市クラスター(-72.3±37.2%)で都市中心部(-81.2±32.9%)や農村部(-80.6±34.8%)より緩やかだった",
-     "都市クラスターは、都市のPM排出と農村のO3生成が重なる移行帯のホットスポットとして見過ごされている可能性がある"
+     "NOx、SO2、PM10は船舶交通量の多い時期と季節的な相関が強く、主に6月から8月に顕著であった",
+     "PM2.5は船舶交通量とのつながりが弱く、都市・産業などの他の発生源の影響を受けている可能性が示された",
+     "港湾活動は地域大気質に影響するが、唯一の発生源ではないと結論づけられた",
+     "気候要因など外部要因を含めた港湾環境管理計画の必要性が指摘された"
     ],
-    "method_ja": "長期の多源観測データを用いたアンサンブル機械学習で、PM2.5、PM10、NO2、O3の時間別濃度を1km解像度でスイス全域について2013〜2022年に推定した。その推定値を基に複合曝露を評価し、都市化勾配ごとに比較した。",
-    "significance_ja": "複合大気汚染の削減が都市化勾配によって不均等に進むことを示し、都市クラスターを含めた都市勾配を考慮した大気汚染対策の必要性を示唆する。公平な大気質改善に向けた政策設計に資する知見である。"
-   }
-  },
-  {
-   "title": "The impact of ambient air pollution on outcomes of single vitrified-warmed blastocyst transfer.",
-   "abstract": "Ambient air pollution is associated with impaired reproductive and adverse perinatal outcomes, yet evidence from highly polluted settings across the assisted reproductive technology (ART) continuum is limited. Ulaanbaatar, Mongolia, records particulate matter far exceeding WHO thresholds. We investigated associations between six criteria air pollutants and ART outcomes. This retrospective cohort study included 5021 SVBT cycles from 2978 patients at the Ojinmed IVF Centre, Ulaanbaatar (May 2015-August 2025). Monthly city-wide average concentrations of SO2, NO2, CO, PM10, PM2.5, and O3 from 14 fixed monitoring stations were assigned to each cycle, as an area-level proxy for exposure, across seven pre-specified exposure windows. Multivariable logistic regression estimated adjusted odds ratios (aOR, 95% CI) for clinical pregnancy, live birth, pregnancy loss, preterm birth, and low birth weight. PM2.5 in the embryo-transfer month was associated with decreased clinical pregnancy (linear trend p-value = 0.004), and exposure 90 days before oocyte pick-up with decreased live birth (p = 0.03). PM10 within 30 days after blastocyst transfer was associated with lower odds of live birth (highest vs lowest quartile: aOR 0.57, 95% CI 0.34-0.94; p = 0.02), and third-trimester exposure with low birth weight (p = 0.049). Higher third-trimester O3 was associated with higher odds of preterm birth (aOR 1.81, 95% CI 1.01-3.22; p = 0.02); all p-values denote the linear trend across quartiles. In this highly polluted setting, several pollutants were associated with lower odds of clinical pregnancy and live birth, and with perinatal outcomes, in specific exposure windows.",
-   "doi": "10.1016/j.ijheh.2026.114960",
-   "pmid": "43138979",
-   "openalex_id": null,
-   "journal": "International journal of hygiene and environmental health",
-   "published": "2026-12-04",
-   "cited_by": 0,
-   "authors": [
-    "Mungunshagai Baatarsuren",
-    "Jambaldorj Jamiyansuren",
-    "Chinzorig Ganbaatar",
-    "Davaakhuu Sengebaljir",
-    "Sandag Enkhbaatar"
-   ],
-   "countries": [],
-   "terms": [
-    "Air pollution",
-    "Assisted reproductive technology",
-    "Embryo transfer",
-    "In vitro fertilisation",
-    "Perinatal outcomes"
-   ],
-   "sources": [
-    "pubmed"
-   ],
-   "score": 0.6603174603174603,
-   "score_detail": {
-    "recency": 0.978,
-    "keyword": 0.571,
-    "citations": 0.0,
-    "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "particulate matter"
-    ]
-   },
-   "key": "doi:10.1016/j.ijheh.2026.114960",
-   "url": "https://doi.org/10.1016/j.ijheh.2026.114960",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43138979/",
-   "summary": {
-    "title_ja": "単一の凍結融解胚盤胞移植（SVBT）の成績に対する大気汚染の影響",
-    "summary_ja": "ウランバートル（モンゴル）の高濃度大気汚染地域で、2015年5月から2025年8月に実施された5021回のSVBTサイクル（2978名）を対象とした後ろ向きコホート研究。市内14観測点の月別平均濃度（SO2、NO2、CO、PM10、PM2.5、O3）を各サイクルに割り当て、7つの事前設定曝露期間と妊娠・出生転帰との関連を多変量ロジスティック回帰で検討した。",
-    "key_findings_ja": [
-     "移植月のPM2.5濃度上昇は臨床妊娠率の低下と関連した（線形傾向p=0.004）。",
-     "採卵前90日間のPM2.5曝露は生児出産率の低下と関連した（p=0.03）。",
-     "移植後30日以内のPM10は生児出産の低下と関連し、最高四分位で aOR 0.57（95%CI 0.34-0.94）だった。",
-     "妊娠third trimesterのPM10曝露は低出生体重と関連した（p=0.049）。",
-     "妊娠後期のO3濃度上昇は早産の増加と関連し、aOR 1.81（95%CI 1.01-3.22）だった。"
-    ],
-    "method_ja": "後ろ向きコホート研究で、単一施設（Ojinmed IVF Centre）の5021SVBTサイクルを解析した。個人曝露ではなく都市全体の月別平均濃度を地域レベルの曝露指標として用い、四分位や線形傾向の検定により多変量ロジスティック回帰でオッズ比を推定した。",
-    "significance_ja": "WHO基準を大きく超える大気汚染地域で、体外受精の複数段階にわたる曝露の影響を示した知見であり、生殖補助医療における大気汚染対策や曝露管理の必要性を支持する根拠となりうる。ただし地域平均曝露と単一施設データのため、因果関係の断定には限界がある。"
-   }
-  },
-  {
-   "title": "Life-course air pollution exposure and maximally attained lung function in early adulthood: findings from the PIAMA study.",
-   "abstract": "Exposure to air pollution is known to impair lung function growth in children, but the impact of life-course exposure on maximally attained lung function in early adulthood remains unclear. Moreover, the effects of ultrafine particles (UFPs) on lung function are currently understudied. We investigated the associations of life-course exposure trajectories and current exposure , with maximally attained lung function. We included data from a total of 858 participants of the Dutch PIAMA birth cohort of which N=846 and N=806 had pre- and post-bronchodilator (BD) spirometry data, respectively, at mean age of 25.7 years. Annual average residential exposure to NO2, PM2.5 and PMcoarse from birth was estimated using land use regression models, and life-course exposure trajectories were characterized. Annual average exposure to UFPs was estimated at the current address for 848 participants, of which 836 had pre-BD spirometry data. Associations with FEV1 and FVC were assessed using linear regression, adjusting for potential confounders. Higher life-course exposure trajectories to NO2 and PM2.5 were associated with lower pre- and post-BD FVC and FEV1 at mean age 25.7 (e.g. highest versus lowest trajectory, βz-score (95% CI), pre-BD: NO2: FVC -0.203 (-0.409, 0.003) , FEV1 -0.102 (-0.320, 0.115) ; PM2.5: FVC -0.335 (-0.575, -0.096), FEV1 -0.260 (-0.513, -0.007) ). UFP exposure was negatively associated with pre-BD FEV1 (βz-score(95% CI): -0.078 (-0.151, -0.004)) and associations with other pollutants were attenuated in two-pollutant models with UFP. Sustained higher exposure to NO2 and PM2.5 was associated with lower early-adult lung function, particularly FVC, and current-address UFP exposure showed suggestive associations with FEV1 that warrant confirmation.",
-   "doi": "10.1016/j.envres.2026.126321",
-   "pmid": "43132376",
-   "openalex_id": "https://openalex.org/W7242482360",
-   "journal": "Environmental research",
-   "published": "2026-12-03",
-   "cited_by": 0,
-   "authors": [
-    "Diana M Hendrickx",
-    "Gerard H Koppelman",
-    "Judith M Vonk",
-    "Jolanda M A Boer",
-    "Hans Jacob L Koefoed"
-   ],
-   "countries": [],
-   "terms": [
-    "air pollution",
-    "early adulthood",
-    "lung function",
-    "particulate matter",
-    "ultrafine particles"
-   ],
-   "sources": [
-    "pubmed"
-   ],
-   "score": 0.6492063492063492,
-   "score_detail": {
-    "recency": 0.956,
-    "keyword": 0.571,
-    "citations": 0.0,
-    "matched_keywords": [
-     "air pollution",
-     "PM2.5",
-     "particulate matter"
-    ]
-   },
-   "key": "doi:10.1016/j.envres.2026.126321",
-   "url": "https://doi.org/10.1016/j.envres.2026.126321",
-   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43132376/",
-   "summary": {
-    "title_ja": "PIAMA出生コホートにおける生涯曝露大気汚染と成人early adulthoodでの最大到達肺機能",
-    "summary_ja": "本研究は、オランダのPIAMA出生コホートの参加者858名を対象に、出生時からの生涯にわたる居住地での大気汚染曝露軌跡および現住所での超微小粒子(UFP)曝露と、平均25.7歳時点の最大到達肺機能(FEV1・FVC、気管支拡張薬前後)との関連を検討した。NO2、PM2.5、PMcoarseは土地利用回帰モデルで推定し、線形回帰で交絡因子を調整して解析した。",
-    "key_findings_ja": [
-     "NO2およびPM2.5の生涯曝露軌跡が高いほど、気管支拡張薬前後のFVCおよびFEV1が低い傾向が見られた",
-     "PM2.5の最高曝露軌跡と最低軌跡の比較では、気管支拡張薬前のFVC(β z-score -0.335, 95%CI -0.575〜-0.096)とFEV1(-0.260, 95%CI -0.513〜-0.007)が低かった",
-     "NO2ではFVCの関連(-0.203)が統計的に有意とは言えず、FEV1の関連(-0.102)も信頼区間が0をまたいだ",
-     "現住所でのUFP曝露は気管支拡張薬前FEV1と負の関連を示した(β z-score -0.078, 95%CI -0.151〜-0.004)が、確証を得るには追加検証が必要とされている",
-     "UFPを含む二汚染物質モデルでは他の汚染物質の関連が減弱した"
-    ],
-    "method_ja": "土地利用回帰モデルで出生時から各居住地の年平均NO2、PM2.5、PMcoarseを推定し生涯曝露軌跡を作成した。現住所のUFP年平均曝露を848名で推定し、線形回帰で肺機能との関連を評価した。",
-    "significance_ja": "幼少期だけでなく生涯を通じた持続的な大気汚染曝露が、成人早期の最大到達肺機能、特にFVCの低下と関連する可能性を示した。UFPの影響は研究が少なく、本研究の示唆的な結果は今後の確認が必要である。"
+    "method_ja": "2021年から2024年のCETESBおよびTESの公開データを用い、定性的・記述的な文献・データ分析を実施した。Excelでデータを処理し、Power BIで月平均値と総排出量を船舶移動量と比較した。アブストラクトに記載のない統計的検定や詳細な数値は確認できない。",
+    "significance_ja": "港湾の船舶活動が地域の大気汚染に与える影響と季節変動を示し、港湾環境管理において気候や他の発生源を含めた包括的な対策の必要性を示唆する。一方、PM2.5は他要因の影響が大きいことから、発生源別の対策検討が重要であることを示す。"
    }
   }
  ],
  "trend": {
-  "overview_ja": "今月は大気汚染分野で1057件(PubMed)・10974件(OpenAlex)がヒットし、うち386件を分析対象とした。最多のキーワードはair pollution(131件)、particulate matter(118件)、PM2.5(105件)で、PM2.5を中心とした曝露と健康影響の研究が主流である。国別では中国(110件)が突出し、米国(64件)が続く。",
+  "overview_ja": "今月の大気汚染研究は、PM2.5・大気質・PM10・オゾン・二酸化窒素などを対象とした健康影響研究と、大気質予測・モニタリング手法の開発が中心となっている。全体ヒット8,394件（OpenAlex）・777件（PubMed）のうち、分析対象は839件である。ヒット全件に対するキーワード別では、air pollutionが3,457件（OpenAlex）、PM2.5が1,622件、ozoneが2,490件と多い。国別では中国（1,790件）が最多で、米国（979件）、インドが続く。",
   "trends": [
    {
-    "title": "PM2.5の健康影響研究の継続的な主流化",
-    "description": "キーワード集計でPM2.5関連語(particulate matter 118件、PM2.5 105件、pm2.5 17件など)が多数を占め、死亡率、心血管、呼吸器、神経、生殖への影響を扱う論文タイトルが多く見られる。"
+    "title": "大気汚染と健康アウトカムの関連研究",
+    "description": "死亡、心血管疾患、呼吸器疾患、生殖・周産期、認知機能など多様な健康指標との関連を検討する疫学研究が多い。PubMedヒットではair pollutionが351件、PM2.5が148件確認されている。"
    },
    {
-    "title": "中国を中心とした地域別の大気質評価",
-    "description": "国別では中国の論文が110件と最多で、トップジャーナルもEnvironmental pollution(32件)やJournal of environmental sciences (China)(19件)が上位である。中国の大気汚染対策の効果評価やPM2.5の空間分布研究が多い。"
+    "title": "機械学習・深層学習による大気質予測",
+    "description": "LSTMやGNNなどを用いたPM2.5・AQIの予測研究が増えている。全ヒットではPM2.5関連のキーワードが多く、予測モデル研究も一定の割合を占める。"
    },
    {
-    "title": "機械学習による大気質予測・推定",
-    "description": "machine learning 9件、air quality index prediction、PM2.5予測、低コストセンサーを用いた発生源解析など、AI・機械学習を用いた予測や推定の論文がタイトルに複数見られる。"
+    "title": "都市計画・政策評価",
+    "description": "土地利用、都市形態、排出規制・政策効果の評価など、都市スケールでの大気質改善策を扱う研究が見られる。中国の政策評価や交通排出対策が代表例である。"
    },
    {
-    "title": "オゾンの影響研究",
-    "description": "ozone 53件がキーワードに含まれ、農作物被害、地表オゾン、オゾン曝露と内分泌の関係などの研究が見られる。ただし治療用オゾンや食品殺菌等、大気汚染と無関係な論文も一定数含まれている点に注意が必要である。"
+    "title": "オゾン・窒素酸化物など光化学汚染",
+    "description": "ozone（full全体で2,490件、OpenAlex）やNOx・VOCの排出規制と作物被害・健康リスクを扱う研究が確認される。"
    },
    {
-    "title": "発生源解析と汚染源対策",
-    "description": "source apportionment 9件、vehicle emissions 10件、VOCs 16件など、交通・産業・家庭調理等の発生源に着目した研究が見られる。"
+    "title": "室内空気質・植物による除去",
+    "description": "室内空気質（full top_keywordsで125件）や緑化植物による微粒子除去など、屋内・都市緑化の観点の研究がみられる。"
    }
   ],
   "emerging_topics": [
-   "低コストセンサーを用いたリアルタイム発生源解析",
-   "PM2.5の成分(炭素性成分など)と死亡・心血管影響",
-   "山火事煙の健康影響",
-   "室内空気質と家庭内調理燃料",
-   "AIを用いた大気質予測・マルチファクターモデル",
-   "酸化ポテンシャルに基づく毒性評価"
+   "機械学習・深層学習によるPM2.5予測と説明可能AI",
+   "低コストセンサー・UAV・衛星データを用いた大気質観測",
+   "ウイルス感染や大気汚染の複合影響（インフルエンザ、COVID-19、COPD）",
+   "PM2.5成分別・酸化能（oxidative potential）による健康影響評価",
+   "炭素排出削減と大気汚染対策の協調（co-control）"
   ],
-  "change_from_last_month_ja": "前月の集計データが存在しないため、前月との比較はできない。",
-  "caveats_ja": "分析対象は386件で、ヒット総数(約1万件超)の一部に過ぎない。タイトル一覧には大気汚染と無関係な論文(治療用オゾン、食品殺菌、交通流、金融、農業など)が多数含まれており、'ozone'や'air'等の語の一致による誤検出が疑われる。キーワード件数は論文の抄録・メタデータに基づくため、タイトルだけでは傾向を断定できない。また国別件数は著者所属等に基づく概算である。"
+  "change_from_last_month_ja": "前月の集計データがないため、前月との比較は行えない。",
+  "caveats_ja": "集計のうちtop_terms・top_journals・top_countriesなどの一部は関連度上位の約500件ずつのサンプルに基づく。全体の傾向はfullのヒット全件に対する件数を優先して記述したが、PubMedとOpenAlexの重複や検索語の偏りが含まれる可能性がある。また、タイトル一覧にはAbstract Supplementなど内容の不明確なものや、非英語論文も含まれており、テーマ分類は概略的な判断である。"
  },
  "usage": {
-  "input_tokens": 34598,
-  "output_tokens": 8581
+  "input_tokens": 37071,
+  "output_tokens": 8900
  }
 }
