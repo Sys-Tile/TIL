@@ -614,6 +614,7 @@ def keyword_hits(p: Paper, keywords: list[str]) -> tuple[list[str], float]:
 
 
 def score_papers(papers: list[Paper], q: Query, weights: dict, today: date, lookback: int) -> None:
+    """today は期間の終わり、lookback は期間の長さ（日）です。"""
     keywords = q.all_keywords
     max_kw = max((keyword_hits(p, keywords)[1] for p in papers), default=1.0) or 1.0
     max_cite = max((p.cited_by for p in papers), default=0)
@@ -857,6 +858,12 @@ def paper_dict(p: Paper) -> dict:
     return d
 
 
+def hit_dict(p: Paper, summarized: bool) -> dict:
+    return {"title": p.title, "journal": p.journal, "published": p.published, "cited_by": p.cited_by,
+            "url": p.url, "pubmed_url": p.pubmed_url, "study_types": p.study_types,
+            "score": round(p.score, 3), "summarized": summarized}
+
+
 def run(args) -> int:
     cfg = load_json(CONFIG_PATH, {})
     q = Query.from_config(cfg)
@@ -868,6 +875,18 @@ def run(args) -> int:
     today = datetime.now(timezone.utc).date() if not args.date else date.fromisoformat(args.date)
     start = today - timedelta(days=lookback)
     report_id = args.report_id or today.strftime("%Y-%m")
+    # 日付で期間を指定したとき（手動の取り直しだけ）は、月次レポートとは別のレポートとして作ります。
+    # 毎月の自動実行（schedule）では使わず、いつも「直近 lookback_days 日」で作ります。
+    is_range = False
+    if cfg.get("date_from") and cfg.get("date_to") and os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+        start = date.fromisoformat(cfg["date_from"])
+        today = min(date.fromisoformat(cfg["date_to"]), today)
+        if start > today:
+            raise SystemExit("config.json: date_from が date_to より後になっています")
+        lookback = max(1, (today - start).days)
+        report_id = args.report_id or f"range_{start.isoformat()}_{today.isoformat()}"
+        is_range = True
+    print(f"period: {start} .. {today}", file=sys.stderr)
 
     pubmed, pubmed_total = fetch_pubmed(q, start, today, limit)
     openalex, openalex_total = fetch_openalex(q, start, today, limit)
@@ -888,7 +907,9 @@ def run(args) -> int:
     for p in papers:
         p.study_types = classify_study(p)
     score_papers(papers, q, cfg.get("weights", {}), today, lookback)
-    seen = set(load_json(SEEN_PATH, []))
+    seen_all = set(load_json(SEEN_PATH, []))
+    # 期間指定のレポートは過去分の振り返りなので、既出の論文も含めて選びます
+    seen = set() if is_range else set(seen_all)
     # 同じ月を作り直すときは、その月に一度選んだ論文を「既出」として扱わない
     redo = load_json(REPORTS_DIR / f"{report_id}.json", {})
     seen -= {p.get("key") for p in redo.get("papers", [])}
@@ -901,11 +922,15 @@ def run(args) -> int:
     stats["full"] = full_counts(q, start, today)
 
     index = load_json(INDEX_PATH, {"reports": []})
-    prev = next((r for r in index["reports"] if r["id"] < report_id), None)
+    monthly = sorted((r for r in index["reports"] if not r["id"].startswith("range_")),
+                     key=lambda r: r["id"], reverse=True)
+    prev = None if is_range else next((r for r in monthly if r["id"] < report_id), None)
     prev_stats = load_json(REPORTS_DIR / f"{prev['id']}.json", {}).get("stats") if prev else None
 
+    top_keys = {p.key for p in top}
     report = {
         "id": report_id,
+        "kind": "range" if is_range else "monthly",
         "theme": cfg.get("theme", ""),
         "keywords": keywords,
         "query": {"any_of": q.any_of, "all_of": q.all_of, "study_type": q.study_type,
@@ -915,6 +940,8 @@ def run(args) -> int:
         "model": cfg.get("model", "claude-haiku-5-5"),
         "stats": stats,
         "papers": [paper_dict(p) for p in top],
+        # 要約はしないが条件に合った論文の一覧（関連度上位から最大500件。アブストラクトは省略）
+        "hits": [hit_dict(p, p.key in top_keys) for p in sorted(on_topic, key=lambda p: p.score, reverse=True)[:500]],
         "trend": None,
     }
 
@@ -940,14 +967,17 @@ def run(args) -> int:
     (REPORTS_DIR / f"{report_id}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     (REPORTS_DIR / f"{report_id}.md").write_text(render_markdown(report), encoding="utf-8")
 
-    if not args.no_llm:
+    if not args.no_llm and not is_range:
         SEEN_PATH.write_text(json.dumps(sorted(seen | {p.key for p in top}), ensure_ascii=False, indent=0),
                              encoding="utf-8")
-    entry = {"id": report_id, "theme": report["theme"], "generated_at": report["generated_at"],
+    entry = {"id": report_id, "kind": report["kind"], "period": report["period"],
+             "theme": report["theme"], "generated_at": report["generated_at"],
              "paper_count": len(top), "analyzed": stats["analyzed"],
              "headline": (report["trend"] or {}).get("overview_ja", "")[:120]}
     index["reports"] = [entry] + [r for r in index["reports"] if r["id"] != report_id]
-    index["reports"].sort(key=lambda r: r["id"], reverse=True)
+    # 月次レポートを月の新しい順に並べ、期間指定のレポートはその後ろに作成日の新しい順で並べます
+    index["reports"].sort(key=lambda r: r.get("generated_at", ""), reverse=True)
+    index["reports"].sort(key=lambda r: r["id"] if not r["id"].startswith("range_") else "", reverse=True)
     INDEX_PATH.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote reports/{report_id}.json ({len(top)} papers, {stats['analyzed']} analyzed)", file=sys.stderr)
     return 0

@@ -170,6 +170,24 @@ export function validateConfig(c) {
       return "研究の種類の指定が正しくありません";
     }
   }
+  if (c.lookback_days !== undefined) {
+    const d = Number(c.lookback_days);
+    if (!Number.isInteger(d) || d < 7 || d > 1825) return "直近の日数は7〜1825日にしてください";
+    out.lookback_days = d;
+  }
+  if (c.date_from !== undefined || c.date_to !== undefined) {
+    const f = c.date_from || null;
+    const t = c.date_to || null;
+    const isDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+    if ((f === null) !== (t === null)) return "開始日と終了日は両方入力してください";
+    if (f !== null) {
+      if (!isDate(f) || !isDate(t)) return "日付の形式が正しくありません";
+      if (f > t) return "開始日が終了日より後になっています";
+      if (f < "1950-01-01") return "開始日は1950年以降にしてください";
+    }
+    out.date_from = f;
+    out.date_to = t;
+  }
   if (c.top_n !== undefined) {
     const n = Number(c.top_n);
     if (!Number.isInteger(n) || n < 1 || n > 20) return "要約する本数は1〜20にしてください";

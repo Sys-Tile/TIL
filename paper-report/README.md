@@ -27,6 +27,8 @@ iPhone アプリ（SwiftUI）
 - **研究の種類**: `study_type: {"type": "animal" | "human" | "in_vitro", "mode": "only" | "prefer" | "exclude"}`。
   `only` は検索式に種類の語（PubMed は `animals[mh:noexp]` など）を足した上で判定で絞り込み、`prefer` はスコアに `weights.study_type`（既定0.3）を加点、`exclude` は当てはまる論文を外します。
   判定は MeSH とタイトル・アブストラクトの語による推定で、取りこぼし・誤判定があります。
+- **検索期間**: 既定は「直近 `lookback_days` 日」。`date_from` / `date_to`（YYYY-MM-DD）を入れると、手動の取り直しのときだけその期間で `reports/range_<開始>_<終了>.json` を別に作ります（既出の論文も対象、`seen.json` は更新しません）。毎月の自動実行は常に直近の日数で作ります。
+- **一覧**: 各レポートの `hits` に、条件に合った候補（関連度上位から最大500件、アブストラクトなし）を保存し、アプリの「一覧」タブで見られます。
 - 過去のレポートで紹介した論文（`reports/seen.json`）は再掲しません。
 - トレンドレポートは、ヒット全件の集計（キーワード別件数、国・掲載誌・キーワードの上位。PubMed の件数検索と OpenAlex の `group_by` を使用）と、関連度上位サンプルの頻出用語、前月比をもとに作ります。
 
