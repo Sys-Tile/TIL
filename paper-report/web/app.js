@@ -46,12 +46,29 @@
     `https://raw.githubusercontent.com/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}/` +
     `${settings.branch ? settings.branch.split("/").map(encodeURIComponent).join("/") : "HEAD"}/${BASE_PATH}/${file}`;
 
+  const apiUrl = (file) =>
+    `https://api.github.com/repos/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}/contents/${BASE_PATH}/${file}` +
+    (settings.branch ? `?ref=${encodeURIComponent(settings.branch)}` : "");
+
+  // raw.githubusercontent.com は最大5分ほど古い内容を返すことがあるため、まず GitHub API から最新を読みます。
+  // API は未認証だと1時間60回までなので、制限に当たったときだけ raw にフォールバックします。
+  async function fetchFresh(file) {
+    try {
+      const res = await fetch(apiUrl(file), { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+      if (res.ok) return await res.text();
+      if (res.status === 404) throw new Error(`${file} が見つかりません (HTTP 404)`);
+    } catch (e) {
+      if (String(e.message).includes("404")) throw e;
+    }
+    const res = await fetch(rawUrl(file) + `?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`${file} を取得できませんでした (HTTP ${res.status})`);
+    return await res.text();
+  }
+
   async function fetchJSON(file) {
     const cacheKey = "cache:" + file;
     try {
-      const res = await fetch(rawUrl(file) + `?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error(`${file} を取得できませんでした (HTTP ${res.status})`);
-      const text = await res.text();
+      const text = await fetchFresh(file);
       try { localStorage.setItem(cacheKey, text); } catch { /* 容量オーバーは無視 */ }
       return JSON.parse(text);
     } catch (e) {
@@ -61,10 +78,14 @@
     }
   }
 
+  // 同じレポートの画面を行き来するときだけ使う短期キャッシュ（取り直し後に古いものを出さないよう30秒で捨てる）
   const reportCache = new Map();
   async function getReport(id) {
-    if (!reportCache.has(id)) reportCache.set(id, await fetchJSON(`reports/${id}.json`));
-    return reportCache.get(id);
+    const hit = reportCache.get(id);
+    if (hit && Date.now() - hit.at < 30000) return hit.data;
+    const data = await fetchJSON(`reports/${id}.json`);
+    reportCache.set(id, { at: Date.now(), data });
+    return data;
   }
 
   // 変更用 Worker（パスワードで認証し、GitHub への反映は Worker が行う）

@@ -22,6 +22,9 @@ jobs:
         working-directory: paper-report
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 待ち行列に入っていた間に保存された最新の設定で作るため、起動時の SHA ではなくブランチの先頭を取る
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -45,7 +48,9 @@ jobs:
             git commit -m "Add paper report $(date -u +%Y-%m)"
             # 実行中にアプリからキーワードが保存されると push が拒否されるので、取り込んでから再送する
             for i in 1 2 3 4 5; do
-              git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+              # レポートが衝突したら、今回作ったものを優先する（rebase 中の theirs = 今回のコミット）
+              git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+              git rebase --abort 2>/dev/null || true
               sleep $((i * 5))
             done
             exit 1
