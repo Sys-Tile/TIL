@@ -22,6 +22,11 @@ iPhone アプリ（SwiftUI）
   - 引用数: OpenAlex の被引用数（対数）
 - **候補の取り方**: 対象期間（既定35日）全体から関連度順に、各ソース最大500件を取得します（新着順だと直近数日に偏るため）。
 - **テーマ外の除外**: キーワードがタイトルか MeSH・著者キーワードに含まれる、またはアブストラクトに2回以上出る論文だけを選びます。研究計画（プロトコル）論文も除外します。
+- **検索条件（AND / OR）**: `keywords` は「いずれかを含む（OR）」、`required_keywords` は「必ず含む（AND）」です。
+  例: `keywords: ["6PPDQ", "tire wear"]`, `required_keywords: ["liver"]` → `(6PPDQ OR tire wear) AND liver`
+- **研究の種類**: `study_type: {"type": "animal" | "human" | "in_vitro", "mode": "only" | "prefer" | "exclude"}`。
+  `only` は検索式に種類の語（PubMed は `animals[mh:noexp]` など）を足した上で判定で絞り込み、`prefer` はスコアに `weights.study_type`（既定0.3）を加点、`exclude` は当てはまる論文を外します。
+  判定は MeSH とタイトル・アブストラクトの語による推定で、取りこぼし・誤判定があります。
 - 過去のレポートで紹介した論文（`reports/seen.json`）は再掲しません。
 - トレンドレポートは、ヒット全件の集計（キーワード別件数、国・掲載誌・キーワードの上位。PubMed の件数検索と OpenAlex の `group_by` を使用）と、関連度上位サンプルの頻出用語、前月比をもとに作ります。
 

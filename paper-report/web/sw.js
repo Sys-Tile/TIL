@@ -1,6 +1,6 @@
 // アプリ本体（HTML/CSS/JS/アイコン）だけをキャッシュします。レポートのデータは毎回取得し、
 // オフライン時は app.js 側で前回のデータを表示します。
-const CACHE = "paper-report-v6";
+const CACHE = "paper-report-v7";
 const SHELL = ["./", "./index.html", "./style.css", "./app.js", "./manifest.webmanifest",
   "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 

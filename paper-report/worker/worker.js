@@ -84,6 +84,9 @@ export default {
       if (typeof update === "string") return json(400, { error: update });
       const { config, sha } = await gh.getConfig();
       const next = { ...config, ...update };
+      if (!(next.keywords || []).length && !(next.required_keywords || []).length) {
+        return json(400, { error: "キーワードを1つ以上設定してください" });
+      }
       await gh.putConfig(next, sha, `Update paper report keywords (by ${user})`);
       return json(200, { ok: true, config: next });
     } catch (e) {
@@ -134,14 +137,38 @@ export function validateConfig(c) {
     if (typeof c.theme !== "string" || !c.theme.trim() || c.theme.length > 50) return "テーマは1〜50文字で入力してください";
     out.theme = c.theme.trim();
   }
-  if (c.keywords !== undefined) {
-    if (!Array.isArray(c.keywords) || c.keywords.length < 1 || c.keywords.length > 20) return "キーワードは1〜20個にしてください";
+  const kwList = (list, label, min) => {
+    if (!Array.isArray(list) || list.length < min || list.length > 20) return `${label}は${min}〜20個にしてください`;
     const kws = [];
-    for (const k of c.keywords) {
-      if (typeof k !== "string" || !k.trim() || k.length > 80 || /["\[\]]/.test(k)) return `使えないキーワードがあります: ${String(k).slice(0, 30)}`;
+    for (const k of list) {
+      // 検索式を壊す記号（引用符・括弧）は使えません
+      if (typeof k !== "string" || !k.trim() || k.length > 80 || /["()\[\]]/.test(k)) return `使えないキーワードがあります: ${String(k).slice(0, 30)}`;
       if (!kws.includes(k.trim())) kws.push(k.trim());
     }
-    out.keywords = kws;
+    return kws;
+  };
+  if (c.keywords !== undefined) {
+    const r = kwList(c.keywords, "「いずれかを含む」キーワード", 0);
+    if (typeof r === "string") return r;
+    out.keywords = r;
+  }
+  if (c.required_keywords !== undefined) {
+    const r = kwList(c.required_keywords, "「必ず含む」キーワード", 0);
+    if (typeof r === "string") return r;
+    out.required_keywords = r;
+  }
+  if (out.keywords && out.required_keywords && !out.keywords.length && !out.required_keywords.length) {
+    return "キーワードを1つ以上設定してください";
+  }
+  if (c.study_type !== undefined) {
+    const st = c.study_type;
+    if (st === null || st.type === null || st.type === "" || st.type === "any") {
+      out.study_type = null;
+    } else if (["animal", "human", "in_vitro"].includes(st.type) && ["only", "prefer", "exclude"].includes(st.mode)) {
+      out.study_type = { type: st.type, mode: st.mode };
+    } else {
+      return "研究の種類の指定が正しくありません";
+    }
   }
   if (c.top_n !== undefined) {
     const n = Number(c.top_n);

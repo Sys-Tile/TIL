@@ -228,13 +228,14 @@
     const hits = st.source_hits || {};
     let html = `
       <div class="card">
+        ${r.query?.text ? `<div class="row"><span>検索条件</span><span>${esc(r.query.text)}</span></div>` : ""}
         <div class="row"><span>対象期間</span><span>${esc(r.period?.from)} 〜 ${esc(r.period?.to)}</span></div>
         <div class="row"><span>PubMed ヒット</span><span>${num(hits.pubmed)}</span></div>
         <div class="row"><span>OpenAlex ヒット</span><span>${num(hits.openalex)}</span></div>
         <div class="row"><span>分析した候補（関連度上位）</span><span>${num(st.analyzed)}</span></div>
       </div>`;
     if (full.keyword_counts_openalex || full.keyword_counts_pubmed) {
-      const kws = r.keywords || [];
+      const kws = Object.keys(full.keyword_counts_openalex || full.keyword_counts_pubmed || {});
       html += `<div class="section-title">キーワード別の件数（ヒット全件・OpenAlex）</div>
         <div class="card">${bars(kws.map((k) => [k, full.keyword_counts_openalex?.[k] || 0]))}</div>
         <div class="section-title">キーワード別の件数（ヒット全件・PubMed）</div>
@@ -242,6 +243,9 @@
     }
     for (const [label, key] of [["著者の所属国", "top_countries"], ["掲載誌", "top_journals"], ["キーワード", "top_keywords"]]) {
       if (full[key]?.length) html += `<div class="section-title">${label}（ヒット全件・上位）</div><div class="card">${bars(full[key].slice(0, 10))}</div>`;
+    }
+    if (st.study_types && Object.values(st.study_types).some((v) => v)) {
+      html += `<div class="section-title">研究の種類（推定・関連度上位の候補から）</div><div class="card">${bars(Object.entries(st.study_types))}</div>`;
     }
     if (st.top_terms?.length) html += `<div class="section-title">よく出る用語（関連度上位の候補から）</div><div class="card">${rows(st.top_terms.slice(0, 20))}</div>`;
     return html;
@@ -264,6 +268,7 @@
         <div class="row"><span>雑誌</span><span>${esc(p.journal)}</span></div>
         <div class="row"><span>発行日</span><span>${esc(p.published || "不明")}</span></div>
         <div class="row"><span>被引用数</span><span>${num(p.cited_by)}</span></div>
+        ${p.study_types?.length ? `<div class="row"><span>研究の種類（推定）</span><span>${esc(p.study_types.map((t) => ({ animal: "動物実験", human: "ヒト研究", in_vitro: "細胞実験" })[t] || t).join("、"))}</span></div>` : ""}
         ${p.authors?.length ? `<div class="row"><span>著者</span><span>${esc(p.authors.join(", "))}</span></div>` : ""}
       </div>
       <a class="btn" href="${safeUrl(p.url)}" target="_blank" rel="noopener">論文を開く</a>
@@ -356,34 +361,83 @@
         document.getElementById("c-retry").addEventListener("click", loadConfig);
       }
     }
+    const STUDY_LABELS = { animal: "動物実験", human: "ヒト研究（疫学・臨床）", in_vitro: "細胞実験（in vitro）" };
+    const MODE_LABELS = { only: "これだけ集める", prefer: "優先する", exclude: "除外する" };
+    function queryText(c) {
+      const any = c.keywords || [];
+      const all = c.required_keywords || [];
+      const parts = [];
+      if (any.length) parts.push(any.length > 1 ? `(${any.join(" OR ")})` : any[0]);
+      parts.push(...all);
+      let t = parts.join(" AND ") || "（キーワードなし）";
+      const st = c.study_type;
+      const suffix = { only: "のみ", prefer: "を優先", exclude: "を除外" };
+      if (st && STUDY_LABELS[st.type]) t += `［${STUDY_LABELS[st.type]}${suffix[st.mode] || ""}］`;
+      return t;
+    }
+    function chips(list, kind) {
+      return list.map((k, i) => `<span class="chip">${esc(k)}<button aria-label="${esc(k)} を削除" data-del="${kind}:${i}">×</button></span>`).join("")
+        || '<p class="note">（なし）</p>';
+    }
     function renderConfig() {
       const box = document.getElementById("cfg");
+      config.keywords = config.keywords || [];
+      config.required_keywords = config.required_keywords || [];
+      const st = config.study_type || {};
       box.innerHTML = `
         <label>テーマ（レポートの見出しに使います）<input type="text" id="c-theme" value="${esc(config.theme)}"></label>
-        <p class="note">テーマとキーワードの変更は、次に作られるレポートから反映されます。すぐ確かめたいときは「レポートを取り直す」を押してください。検索にはキーワードだけが使われます。</p>
-        <div>${config.keywords.map((k, i) => `<span class="chip">${esc(k)}<button aria-label="${esc(k)} を削除" data-del="${i}">×</button></span>`).join("")}</div>
-        <label>キーワードを追加（英語推奨）<input type="text" id="c-new" autocapitalize="off" placeholder="例: black carbon"></label>
-        <button class="btn secondary" id="c-add">追加</button>
+        <p class="note">変更は次に作られるレポートから反映されます。すぐ確かめたいときは「レポートを取り直す」を押してください。検索にはテーマではなくキーワードが使われます。</p>
+        <h3>いずれかを含む（OR）</h3>
+        <p class="note">このうち1つでも含む論文を探します。</p>
+        <div>${chips(config.keywords, "any")}</div>
+        <label>追加（英語推奨）<input type="text" id="c-new-any" autocapitalize="off" placeholder="例: black carbon"></label>
+        <button class="btn secondary" data-add="any">「いずれか」に追加</button>
+        <h3>必ず含む（AND）</h3>
+        <p class="note">ここに入れた語は、すべて含む論文だけに絞ります。</p>
+        <div>${chips(config.required_keywords, "all")}</div>
+        <label>追加（英語推奨）<input type="text" id="c-new-all" autocapitalize="off" placeholder="例: mice"></label>
+        <button class="btn secondary" data-add="all">「必ず含む」に追加</button>
+        <h3>研究の種類</h3>
+        <label>種類<select id="c-stype">
+          <option value="">指定しない</option>
+          ${Object.entries(STUDY_LABELS).map(([k, v]) => `<option value="${k}" ${st.type === k ? "selected" : ""}>${v}</option>`).join("")}
+        </select></label>
+        <label>扱い<select id="c-smode">
+          ${Object.entries(MODE_LABELS).map(([k, v]) => `<option value="${k}" ${(st.mode || "only") === k ? "selected" : ""}>${v}</option>`).join("")}
+        </select></label>
+        <p class="note">「これだけ集める」は検索条件に加えて絞り込み、「優先する」は当てはまる論文の点数を上げ、「除外する」は当てはまる論文を外します。種類の判定は MeSH とアブストラクトの語による推定なので、取りこぼしや誤判定があります。</p>
+        <div class="card"><p class="note">検索条件</p><p id="c-query">${esc(queryText(config))}</p></div>
         <label>要約する本数<input type="number" id="c-topn" min="1" max="20" value="${Number(config.top_n) || 10}"></label>
         <button class="btn" id="c-save">変更を保存</button>`;
-      // 再描画の前に、入力中のテーマと本数を取り込んでおく（消えないように）
+      // 再描画の前に、入力中のテーマ・本数・研究の種類を取り込んでおく（消えないように）
       const syncFields = () => {
         config.theme = document.getElementById("c-theme").value;
         config.top_n = Math.min(20, Math.max(1, Number(document.getElementById("c-topn").value) || 10));
+        const t = document.getElementById("c-stype").value;
+        config.study_type = t ? { type: t, mode: document.getElementById("c-smode").value } : null;
       };
+      const listOf = (kind) => (kind === "all" ? config.required_keywords : config.keywords);
       box.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
-        syncFields(); config.keywords.splice(Number(b.dataset.del), 1); renderConfig();
-      }));
-      document.getElementById("c-add").addEventListener("click", () => {
         syncFields();
-        const k = document.getElementById("c-new").value.trim();
-        if (k && !config.keywords.includes(k)) config.keywords.push(k);
+        const [kind, i] = b.dataset.del.split(":");
+        listOf(kind).splice(Number(i), 1);
         renderConfig();
-      });
+      }));
+      box.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
+        syncFields();
+        const kind = b.dataset.add;
+        const k = document.getElementById(`c-new-${kind}`).value.trim();
+        if (/["()\[\]]/.test(k)) { msg("引用符と括弧は使えません", true); return; }
+        if (k && !config.keywords.includes(k) && !config.required_keywords.includes(k)) listOf(kind).push(k);
+        renderConfig();
+      }));
+      ["c-stype", "c-smode"].forEach((id) => document.getElementById(id).addEventListener("change", () => {
+        syncFields();
+        document.getElementById("c-query").textContent = queryText(config);
+      }));
       document.getElementById("c-save").addEventListener("click", async (ev) => {
-        if (!config.keywords.length) { msg("キーワードを1つ以上設定してください", true); return; }
-        config.theme = document.getElementById("c-theme").value;
-        config.top_n = Math.min(20, Math.max(1, Number(document.getElementById("c-topn").value) || 10));
+        syncFields();
+        if (!config.keywords.length && !config.required_keywords.length) { msg("キーワードを1つ以上設定してください", true); return; }
         const cred = await credentials();
         if (!cred) return;
         ev.target.disabled = true;
@@ -391,12 +445,19 @@
         try {
           const res = await callWorker("config", {
             ...cred,
-            config: { theme: config.theme, keywords: config.keywords, top_n: config.top_n },
+            config: {
+              theme: config.theme, keywords: config.keywords, required_keywords: config.required_keywords,
+              study_type: config.study_type, top_n: config.top_n,
+            },
           });
           config = res.config;
           try { localStorage.setItem("cache:config.json", JSON.stringify(config)); } catch { /* 無視 */ }
           renderConfig();
-          msg("保存されました。次回のレポートから反映されます");
+          if (!("required_keywords" in config)) {
+            msg("保存されましたが、変更用サーバーが古いため AND 条件と研究の種類は保存されていません。Worker を更新してください", true);
+          } else {
+            msg("保存されました。次回のレポートから反映されます");
+          }
         } catch (e) { msg(e.message, true); } finally {
           const b = document.getElementById("c-save");
           if (b) { b.disabled = false; b.textContent = "変更を保存"; }
