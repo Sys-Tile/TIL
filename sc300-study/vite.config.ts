@@ -43,6 +43,8 @@ export default defineConfig(({ mode }) => {
               globPatterns: ['**/*.{js,css,html,svg,png,json}'],
               globIgnores: ['sc300-study.html'],
               navigateFallback: 'index.html',
+              // 同じ Pages に同梱している論文レポートアプリには SC-300 の画面を返さない
+              navigateFallbackDenylist: [/\/paper-report\//],
             },
           }),
     ],

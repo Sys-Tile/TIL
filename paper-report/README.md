@@ -45,7 +45,16 @@ ANTHROPIC_API_KEY=... python scripts/collect.py
 
 Claude Haiku 5.5（入力 $0.10 / 出力 $0.50 per 1M tokens）で、1回あたり入力 約3〜5万トークン、出力 約1万トークン程度の想定です。月数セント程度に収まる見込みですが、実際の使用量は各レポートの `usage` に記録されます。
 
-## iPhone アプリ
+## iPhone で読む（Web アプリ）
+
+`paper-report/web/` の Web アプリを GitHub Pages で公開しています（SC-300 アプリと同じ Pages に `/paper-report/` として同梱）。
+
+1. iPhone の Safari で https://sys-tile.github.io/TIL/paper-report/ を開きます。
+2. 共有ボタン →「ホーム画面に追加」で、アプリのように全画面で使えます。
+3. レポートは開くたびにこのリポジトリから最新を読み込みます。オフライン時は前回のデータを表示します。
+4. キーワードの変更と「今すぐ作成」を使う場合だけ、設定画面に Fine-grained token を登録します（下記のネイティブ版と同じ権限）。トークンはその端末のブラウザにだけ保存されます。
+
+## iPhone アプリ（ネイティブ版・Mac が必要）
 
 `ios/` に SwiftUI のソースがあります（iOS 17 以上）。
 
