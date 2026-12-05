@@ -1,12 +1,13 @@
 {
-  "theme": "大気汚染",
+  "theme": "大気汚染物資",
   "keywords": [
     "air pollution",
     "PM2.5",
     "particulate matter",
     "ozone",
     "nitrogen dioxide",
-    "air quality"
+    "air quality",
+    "pfas"
   ],
   "lookback_days": 35,
   "max_candidates_per_source": 500,
