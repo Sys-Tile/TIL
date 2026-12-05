@@ -249,23 +249,33 @@
   }
 
   const STUDY_SHORT = { animal: "動物実験", human: "ヒト研究", in_vitro: "細胞実験" };
-  function hitsHTML(r) {
-    const hits = r.hits;
-    if (!hits) return '<p class="empty">このレポートには一覧がありません。<br>取り直すと作られます。</p>';
-    if (!hits.length) return '<p class="empty">条件に合う論文はありませんでした</p>';
-    const hitsTotal = r.stats?.source_hits || {};
+  function hitHTML(h) {
     return `
-      <p class="note">検索で取得した候補のうち、条件に合った論文です（関連度の高い順、最大500件）。
-        ヒット件数（PubMed ${num(hitsTotal.pubmed)} 件 / OpenAlex ${num(hitsTotal.openalex)} 件）が多いときは、全件ではありません。★は要約した論文です。</p>
-      <label>絞り込み<input type="text" id="h-filter" autocapitalize="off" placeholder="タイトル・雑誌名で絞り込み"></label>
-      <p class="note"><span id="h-count">${hits.length}</span> 件</p>
-      ${hits.map((h) => `
         <a class="card hit" href="${safeUrl(h.url)}" target="_blank" rel="noopener"
            data-hit="${esc(`${h.title} ${h.journal}`.toLowerCase())}">
           <h3>${h.summarized ? "★ " : ""}${esc(h.title)}</h3>
           <div class="meta">${esc([h.journal, h.published, `被引用 ${num(h.cited_by)}`,
             (h.study_types || []).map((t) => STUDY_SHORT[t] || t).join("、")].filter(Boolean).join(" ・ "))}</div>
-        </a>`).join("")}`;
+          ${h.excluded ? `<div class="meta">要約対象外: ${esc(h.excluded)}</div>` : ""}
+        </a>`;
+  }
+  function hitsHTML(r) {
+    const hits = r.hits;
+    if (!hits) return '<p class="empty">このレポートには一覧がありません。<br>取り直すと作られます。</p>';
+    if (!hits.length) return '<p class="empty">ヒットした論文はありませんでした</p>';
+    const hitsTotal = r.stats?.source_hits || {};
+    const main = hits.filter((h) => !h.excluded);
+    const weak = hits.filter((h) => h.excluded);
+    return `
+      <p class="note">検索で取り込んだ論文の一覧です（PubMed ${num(hitsTotal.pubmed_fetched)} 件 / OpenAlex ${num(hitsTotal.openalex_fetched)} 件を重複除去、最大500件）。
+        ヒット件数（PubMed ${num(hitsTotal.pubmed)} 件 / OpenAlex ${num(hitsTotal.openalex)} 件）が取り込み数より多いときは、関連度の高いものだけです。★は要約した論文です。</p>
+      <label>絞り込み<input type="text" id="h-filter" autocapitalize="off" placeholder="タイトル・雑誌名で絞り込み"></label>
+      <p class="note"><span id="h-count">${hits.length}</span> 件</p>
+      <div class="section-title">条件に合う論文（${main.length}）</div>
+      ${main.map(hitHTML).join("") || '<p class="note">ありません</p>'}
+      ${weak.length ? `<div class="section-title">条件に弱く一致した論文（${weak.length}）</div>
+        <p class="note">キーワードがアブストラクトに1回出るだけなど、テーマから外れている可能性が高いため要約の候補から外した論文です。</p>
+        ${weak.map(hitHTML).join("")}` : ""}`;
   }
 
   function trendHTML(r) {

@@ -1,0 +1,36 @@
+name: Paper report tests
+
+on:
+  pull_request:
+    paths:
+      - "paper-report/**"
+      - ".github/workflows/paper-report*.yml"
+  push:
+    paths:
+      - "paper-report/scripts/**"
+      - "paper-report/web/**"
+      - "paper-report/worker/**"
+      - "paper-report/tests/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: paper-report
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      # ネットワークも Claude も使わないオフラインテスト
+      - run: python -m unittest discover -s tests -v
+      - run: node --test tests/worker.test.mjs
+      - run: node --check web/app.js && node --check web/sw.js
