@@ -1,11 +1,6 @@
 {
   "theme": "大気汚染",
   "keywords": [
-    "air pollution",
-    "PM2.5",
-    "particulate matter",
-    "nitrogen dioxide",
-    "air quality",
     "respiratory"
   ],
   "lookback_days": 35,
