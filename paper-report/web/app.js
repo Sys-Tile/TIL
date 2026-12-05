@@ -50,9 +50,19 @@
     `https://api.github.com/repos/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}/contents/${BASE_PATH}/${file}` +
     (settings.branch ? `?ref=${encodeURIComponent(settings.branch)}` : "");
 
-  // raw.githubusercontent.com は最大5分ほど古い内容を返すことがあるため、まず GitHub API から最新を読みます。
-  // API は未認証だと1時間60回までなので、制限に当たったときだけ raw にフォールバックします。
-  async function fetchFresh(file) {
+  // 最新を読む順番: 1) 変更用 Worker の /read（GitHub トークンで読むので回数制限にほぼ当たらない）
+  // 2) GitHub API（未認証は1時間60回まで） 3) raw.githubusercontent.com（最大5分ほど古いことがある）
+  // allowStale=false のとき（設定の編集）は、古いかもしれない 3) を使いません。
+  async function fetchFresh(file, allowStale = true) {
+    if (settings.worker) {
+      try {
+        const res = await fetch(`${settings.worker.replace(/\/+$/, "")}/read?file=${encodeURIComponent(file)}`, { cache: "no-store" });
+        if (res.ok) return await res.text();
+        if (res.status === 404) throw new Error(`${file} が見つかりません (HTTP 404)`);
+      } catch (e) {
+        if (String(e.message).includes("404")) throw e;
+      }
+    }
     try {
       const res = await fetch(apiUrl(file), { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
       if (res.ok) return await res.text();
@@ -60,6 +70,7 @@
     } catch (e) {
       if (String(e.message).includes("404")) throw e;
     }
+    if (!allowStale) throw new Error("GitHub の読み込み回数の上限に達しました (HTTP 403)。最大1時間ほどで回復します");
     const res = await fetch(rawUrl(file) + `?t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error(`${file} を取得できませんでした (HTTP ${res.status})`);
     return await res.text();
@@ -404,12 +415,7 @@
       const box = document.getElementById("cfg");
       box.innerHTML = '<p class="note">最新の設定を読み込み中…</p>';
       try {
-        const ref = settings.branch ? `?ref=${encodeURIComponent(settings.branch)}` : "";
-        const res = await fetch(
-          `https://api.github.com/repos/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}/contents/${BASE_PATH}/config.json${ref}`,
-          { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        config = await res.json();
+        config = JSON.parse(await fetchFresh("config.json", false));
         renderConfig();
       } catch (e) {
         config = null;
