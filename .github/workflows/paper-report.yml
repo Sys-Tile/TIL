@@ -21,11 +21,11 @@ jobs:
       run:
         working-directory: paper-report
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           # 待ち行列に入っていた間に保存された最新の設定で作るため、起動時の SHA ではなくブランチの先頭を取る
           ref: ${{ github.ref_name }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip

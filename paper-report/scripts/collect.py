@@ -858,10 +858,25 @@ def paper_dict(p: Paper) -> dict:
     return d
 
 
-def hit_dict(p: Paper, summarized: bool) -> dict:
-    return {"title": p.title, "journal": p.journal, "published": p.published, "cited_by": p.cited_by,
-            "url": p.url, "pubmed_url": p.pubmed_url, "study_types": p.study_types,
-            "score": round(p.score, 3), "summarized": summarized}
+def hit_dict(p: Paper, summarized: bool, q: Query) -> dict:
+    d = {"title": p.title, "journal": p.journal, "published": p.published, "cited_by": p.cited_by,
+         "url": p.url, "pubmed_url": p.pubmed_url, "study_types": p.study_types,
+         "score": round(p.score, 3), "summarized": summarized}
+    # 要約の候補から外した理由（一覧では「条件に弱く一致」として分けて表示します）
+    if not q.on_topic(p):
+        d["excluded"] = "キーワードがアブストラクトに1回出るだけ"
+    elif not q.study_ok(p):
+        d["excluded"] = "研究の種類が条件外"
+    elif is_protocol(p):
+        d["excluded"] = "研究計画（プロトコル）論文"
+    return d
+
+
+def build_hits(papers: list[Paper], top_keys: set[str], q: Query, limit: int = 500) -> list[dict]:
+    """集計に入った取得済みの論文すべてを、条件に合うもの → 弱く一致するものの順に並べます。"""
+    items = [hit_dict(p, p.key in top_keys, q) for p in sorted(papers, key=lambda p: p.score, reverse=True) if p.title]
+    items.sort(key=lambda d: "excluded" in d)  # 安定ソートなので、それぞれの中ではスコア順のまま
+    return items[:limit]
 
 
 def run(args) -> int:
@@ -940,8 +955,8 @@ def run(args) -> int:
         "model": cfg.get("model", "claude-haiku-5-5"),
         "stats": stats,
         "papers": [paper_dict(p) for p in top],
-        # 要約はしないが条件に合った論文の一覧（関連度上位から最大500件。アブストラクトは省略）
-        "hits": [hit_dict(p, p.key in top_keys) for p in sorted(on_topic, key=lambda p: p.score, reverse=True)[:500]],
+        # 取得した論文の一覧（条件に合うもの → 弱く一致するもの、最大500件。アブストラクトは省略）
+        "hits": build_hits(papers, top_keys, q),
         "trend": None,
     }
 
