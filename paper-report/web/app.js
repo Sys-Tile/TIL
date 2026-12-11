@@ -41,6 +41,52 @@
     document.title = title;
   };
 
+  // ---------------------------------------------------------------- お気に入り
+  // この端末のブラウザ（localStorage）に保存します。端末どうしでは同期しません。
+  const FAV_KEY = "favorites";
+  const loadFavs = () => {
+    try { return JSON.parse(localStorage.getItem(FAV_KEY) || "{}"); } catch { return {}; }
+  };
+  const saveFavs = (f) => localStorage.setItem(FAV_KEY, JSON.stringify(f));
+  const favKey = (p) => p.key || p.url || p.title;
+  const isFav = (p) => favKey(p) in loadFavs();
+  // 一覧にある情報だけで後から開けるよう、タイトル・URL・要約の冒頭などを一緒に保存します
+  const favEntry = (p, reportId, index) => ({
+    key: favKey(p), title: p.title, title_ja: p.summary?.title_ja || "", url: p.url,
+    pubmed_url: p.pubmed_url || null, journal: p.journal, published: p.published,
+    summary: (p.summary?.summary_ja || "").slice(0, 300),
+    report_id: reportId, index: index ?? null, added_at: new Date().toISOString(),
+  });
+  // カードに付ける☆ボタン。押した論文の情報は data-fav に JSON で持たせます
+  const favButton = (p, reportId, index) => {
+    const on = isFav(p);
+    return `<button class="fav ${on ? "on" : ""}" aria-pressed="${on}" aria-label="お気に入り"
+      data-fav="${esc(JSON.stringify(favEntry(p, reportId, index)))}">${on ? "★" : "☆"}</button>`;
+  };
+  function toggleFav(btn) {
+    const entry = JSON.parse(btn.dataset.fav);
+    const favs = loadFavs();
+    const on = !(entry.key in favs);
+    if (on) favs[entry.key] = entry; else delete favs[entry.key];
+    try { saveFavs(favs); } catch { toast("お気に入りを保存できませんでした", true); return; }
+    // 同じ論文のボタンがほかにもあればそろえる
+    $app.querySelectorAll("[data-fav]").forEach((b) => {
+      if (JSON.parse(b.dataset.fav).key !== entry.key) return;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = b.dataset.label ? (on ? "★ お気に入りから外す" : "☆ お気に入りに追加") : (on ? "★" : "☆");
+    });
+    toast(on ? "お気に入りに追加しました" : "お気に入りから外しました");
+  }
+  // カード（リンク）の中のボタンを押してもリンク先に移動しないよう、まとめて処理します
+  document.getElementById("app").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-fav]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    toggleFav(btn);
+  });
+
   // ---------------------------------------------------------------- データ取得
   const rawUrl = (file) =>
     `https://raw.githubusercontent.com/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}/` +
@@ -240,7 +286,8 @@
     return (r.papers || []).map((p, i) => {
       const s = p.summary;
       return `
-        <a class="card" href="#/r/${encodeURIComponent(r.id)}/p/${i}">
+        <a class="card has-fav" href="#/r/${encodeURIComponent(r.id)}/p/${i}">
+          ${favButton(p, r.id, i)}
           <h2>${i + 1}. ${esc(s?.title_ja || p.title)}</h2>
           <div class="meta">${esc(p.journal)} ・ ${esc(p.published || "")} ・ 被引用 ${num(p.cited_by)}</div>
           ${s ? `<p class="clamp">${esc(s.summary_ja)}</p>` : ""}
@@ -249,10 +296,11 @@
   }
 
   const STUDY_SHORT = { animal: "動物実験", human: "ヒト研究", in_vitro: "細胞実験" };
-  function hitHTML(h) {
+  function hitHTML(h, reportId) {
     return `
-        <a class="card hit" href="${safeUrl(h.url)}" target="_blank" rel="noopener"
+        <a class="card hit has-fav" href="${safeUrl(h.url)}" target="_blank" rel="noopener"
            data-hit="${esc(`${h.title} ${h.journal}`.toLowerCase())}">
+          ${favButton(h, reportId, null)}
           <h3>${h.summarized ? "★ " : ""}${esc(h.title)}</h3>
           <div class="meta">${esc([h.journal, h.published, `被引用 ${num(h.cited_by)}`,
             (h.study_types || []).map((t) => STUDY_SHORT[t] || t).join("、")].filter(Boolean).join(" ・ "))}</div>
@@ -272,10 +320,10 @@
       <label>絞り込み<input type="text" id="h-filter" autocapitalize="off" placeholder="タイトル・雑誌名で絞り込み"></label>
       <p class="note"><span id="h-count">${hits.length}</span> 件</p>
       <div class="section-title">条件に合う論文（${main.length}）</div>
-      ${main.map(hitHTML).join("") || '<p class="note">ありません</p>'}
+      ${main.map((h) => hitHTML(h, r.id)).join("") || '<p class="note">ありません</p>'}
       ${weak.length ? `<div class="section-title">条件に弱く一致した論文（${weak.length}）</div>
         <p class="note">キーワードがアブストラクトに1回出るだけなど、テーマから外れている可能性が高いため要約の候補から外した論文です。</p>
-        ${weak.map(hitHTML).join("")}` : ""}`;
+        ${weak.map((h) => hitHTML(h, r.id)).join("")}` : ""}`;
   }
 
   function trendHTML(r) {
@@ -350,6 +398,8 @@
         ${p.authors?.length ? `<div class="row"><span>著者</span><span>${esc(p.authors.join(", "))}</span></div>` : ""}
       </div>
       <a class="btn" href="${safeUrl(p.url)}" target="_blank" rel="noopener">論文を開く</a>
+      <button class="btn secondary fav-wide ${isFav(p) ? "on" : ""}" data-label="1" aria-pressed="${isFav(p)}"
+        data-fav="${esc(JSON.stringify(favEntry(p, id, Number(idx))))}">${isFav(p) ? "★ お気に入りから外す" : "☆ お気に入りに追加"}</button>
       ${p.pubmed_url ? `<a class="btn secondary" href="${safeUrl(p.pubmed_url)}" target="_blank" rel="noopener">PubMed で開く</a>` : ""}
       ${s ? `
         <div class="card"><h3>要約</h3><p>${esc(s.summary_ja)}</p></div>
@@ -571,11 +621,37 @@
     loadConfig();
   }
 
+  // ---------------------------------------------------------------- 画面: お気に入り
+  function viewFavorites() {
+    setHeader("お気に入り", true);
+    const favs = Object.values(loadFavs()).sort((a, b) => String(b.added_at).localeCompare(String(a.added_at)));
+    if (!favs.length) {
+      $app.innerHTML = '<p class="empty">お気に入りはまだありません。<br>論文の ☆ を押すと、ここに集まります。</p>';
+      return;
+    }
+    $app.innerHTML = `
+      <p class="note">お気に入りはこの端末のブラウザに保存しています。別の端末とは共有されません。</p>
+      ${favs.map((f) => {
+        // 要約のある論文はアプリ内の詳細へ、一覧から追加した論文は論文のページへ
+        const inApp = f.report_id && f.index !== null && f.index !== undefined;
+        const href = inApp ? `#/r/${encodeURIComponent(f.report_id)}/p/${f.index}` : safeUrl(f.url);
+        return `
+        <a class="card has-fav" href="${href}" ${inApp ? "" : 'target="_blank" rel="noopener"'}>
+          <button class="fav on" aria-pressed="true" aria-label="お気に入り" data-fav="${esc(JSON.stringify(f))}">★</button>
+          <h2>${esc(f.title_ja || f.title)}</h2>
+          ${f.title_ja ? `<p class="meta"><i>${esc(f.title)}</i></p>` : ""}
+          <div class="meta">${esc([f.journal, f.published].filter(Boolean).join(" ・ "))}</div>
+          ${f.summary ? `<p class="clamp">${esc(f.summary)}</p>` : ""}
+        </a>`;
+      }).join("")}`;
+  }
+
   // ---------------------------------------------------------------- ルーティング
   function route() {
     const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
     window.scrollTo(0, 0);
     if (parts[0] === "settings") return viewSettings();
+    if (parts[0] === "favorites") return viewFavorites();
     if (parts[0] === "r" && parts[1]) {
       if (parts[2] === "p") return viewPaper(parts[1], parts[3]);
       return viewReport(parts[1], parts[2]);
@@ -587,6 +663,7 @@
     if (parts[0] === "r" && parts[2] === "p") location.hash = `#/r/${parts[1]}`;
     else location.hash = "#/";
   });
+  document.getElementById("fav-btn").addEventListener("click", () => { location.hash = "#/favorites"; });
   document.getElementById("settings-btn").addEventListener("click", () => { location.hash = "#/settings"; });
   window.addEventListener("hashchange", route);
   route();
