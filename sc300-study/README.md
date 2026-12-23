@@ -20,7 +20,7 @@ npm run validate:data  # 問題 JSON の整合性チェック
 |---|---|---|---|
 | **A. Web アプリをインストール (PWA)** | iPhone / Android / Windows | ○ | GitHub Pages で公開。ホーム画面・スタートメニューに追加 |
 | **B. 単一 HTML ファイル** | Windows | ○ | `sc300-study.html` をダブルクリック。インストール不要 |
-| C. 開発サーバー | Windows / Mac | — | Node.js 20+ で `npm install && npm run dev` |
+| C. 開発サーバー | Windows / Mac | — | Node.js 20.19+ または 22.12+ で `npm install && npm run dev` |
 
 ### A. GitHub Pages で公開してインストール
 
