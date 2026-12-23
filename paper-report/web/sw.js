@@ -1,6 +1,6 @@
 // アプリ本体（HTML/CSS/JS/アイコン）だけをキャッシュします。レポートのデータは毎回取得し、
 // オフライン時は app.js 側で前回のデータを表示します。
-const CACHE = "paper-report-v11";
+const CACHE = "paper-report-v13";
 const SHELL = ["./", "./index.html", "./style.css", "./app.js", "./manifest.webmanifest",
   "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
@@ -20,8 +20,11 @@ self.addEventListener("fetch", (e) => {
     // ブラウザの HTTP キャッシュ（GitHub Pages は最大10分）を使わず、毎回サーバーに確認する
     fetch(e.request, { cache: "no-cache" })
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
+        // エラー画面をオフライン用に残さない
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+        }
         return res;
       })
       .catch(() => caches.match(e.request).then((r) => r || caches.match("./index.html")))
