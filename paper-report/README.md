@@ -44,7 +44,14 @@ iPhone アプリ（SwiftUI）
 ```bash
 cd paper-report
 python -m unittest discover -s tests
-node --test tests/worker.test.mjs
+node --test tests/worker.test.mjs tests/worker-security.test.mjs
+```
+
+依存パッケージは `requirements.in` に範囲を書き、`requirements.txt` に版とハッシュを固定しています。更新するとき:
+
+```bash
+cd paper-report
+uv pip compile requirements.in --upgrade --generate-hashes --python-version 3.12 --python-platform linux -o requirements.txt
 ```
 
 ローカルで試すとき:

@@ -33,6 +33,16 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? esc(u) : "#");
+  // レポートの ID は YYYY-MM か range_開始_終了 の2種類だけ。URL の # 以降は誰でも作れるので、
+  // "../" などを使って別のリポジトリのファイルを読み込ませるリンクを、ここで断ります
+  const isReportId = (id) => /^(\d{4}-\d{2}|range_\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2})$/.test(id || "");
+  // パスワードの送り先。ページの CSP（index.html）と同じ範囲に絞ります
+  const isWorkerUrl = (u) => {
+    try {
+      const url = new URL(u);
+      return url.protocol === "https:" && url.hostname.endsWith(".workers.dev") && !url.username && !url.password;
+    } catch { return false; }
+  };
   const num = (n) => Number(n || 0).toLocaleString("ja-JP");
   const spinner = () => { $app.innerHTML = '<div class="spinner" role="status" aria-label="読み込み中"></div>'; };
   const setHeader = (title, canBack) => {
@@ -100,7 +110,7 @@
   // 2) GitHub API（未認証は1時間60回まで） 3) raw.githubusercontent.com（最大5分ほど古いことがある）
   // allowStale=false のとき（設定の編集）は、古いかもしれない 3) を使いません。
   async function fetchFresh(file, allowStale = true) {
-    if (settings.worker) {
+    if (isWorkerUrl(settings.worker)) {
       try {
         const res = await fetch(`${settings.worker.replace(/\/+$/, "")}/read?file=${encodeURIComponent(file)}`, { cache: "no-store" });
         if (res.ok) return await res.text();
@@ -138,6 +148,7 @@
   // 同じレポートの画面を行き来するときだけ使う短期キャッシュ（取り直し後に古いものを出さないよう30秒で捨てる）
   const reportCache = new Map();
   async function getReport(id) {
+    if (!isReportId(id)) throw new Error("レポートの指定が正しくありません");
     const hit = reportCache.get(id);
     if (hit && Date.now() - hit.at < 30000) return hit.data;
     const data = await fetchJSON(`reports/${id}.json`);
@@ -147,7 +158,7 @@
 
   // 変更用 Worker（パスワードで認証し、GitHub への反映は Worker が行う）
   async function callWorker(action, payload) {
-    if (!settings.worker) throw new Error("設定画面で「変更用サーバーのURL」を入力してください");
+    if (!isWorkerUrl(settings.worker)) throw new Error("設定画面の「変更用サーバーのURL」を https://〜.workers.dev の形にしてください");
     let res;
     try {
       res = await fetch(`${settings.worker.replace(/\/+$/, "")}/${action}`, {
@@ -266,6 +277,8 @@
       </div>
       ${body}
       ${rerunButtonHTML}`;
+    // CSP で style 属性を禁止しているので、棒の長さはスクリプトから付けます
+    $app.querySelectorAll("[data-width]").forEach((el) => { el.style.width = `${el.dataset.width}%`; });
     bindRerun();
     const filter = document.getElementById("h-filter");
     if (filter) filter.addEventListener("input", () => {
@@ -343,7 +356,7 @@
     const max = Math.max(1, ...pairs.map(([, c]) => c));
     return pairs.map(([name, c]) => `
       <div class="barrow"><span>${esc(name)}</span>
-        <div class="track"><div class="fill" style="width:${(c / max) * 100}%"></div></div>
+        <div class="track"><div class="fill" data-width="${(Number(c) / max) * 100}"></div></div>
         <span class="num">${num(c)}</span></div>`).join("");
   }
   const rows = (pairs) => pairs.map(([n, c]) => `<div class="row"><span>${esc(n)}</span><span>${num(c)}</span></div>`).join("");
@@ -456,8 +469,10 @@
       return askCredentials("キーワードを保存", "登録された人だけが変更できます。");
     };
     document.getElementById("s-save").addEventListener("click", () => {
+      const worker = document.getElementById("s-worker").value.trim();
+      if (worker && !isWorkerUrl(worker)) { msg("変更用サーバーのURLは https://〜.workers.dev の形で入力してください", true); return; }
       settings.save({
-        worker: document.getElementById("s-worker").value,
+        worker,
         owner: document.getElementById("s-owner").value,
         repo: document.getElementById("s-repo").value,
         branch: document.getElementById("s-branch").value,
@@ -572,7 +587,7 @@
         syncFields();
         const kind = b.dataset.add;
         const k = document.getElementById(`c-new-${kind}`).value.trim();
-        if (/["()\[\]]/.test(k)) { msg("引用符と括弧は使えません", true); return; }
+        if (/["()\[\]\\]/.test(k)) { msg("引用符・括弧・バックスラッシュは使えません", true); return; }
         if (k && !config.keywords.includes(k) && !config.required_keywords.includes(k)) listOf(kind).push(k);
         renderConfig();
       }));
@@ -648,7 +663,8 @@
 
   // ---------------------------------------------------------------- ルーティング
   function route() {
-    const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+    let parts;
+    try { parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent); } catch { parts = []; }
     window.scrollTo(0, 0);
     if (parts[0] === "settings") return viewSettings();
     if (parts[0] === "favorites") return viewFavorites();
