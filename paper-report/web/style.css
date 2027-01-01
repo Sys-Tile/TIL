@@ -112,3 +112,9 @@ dialog h2 { margin: 0 0 4px; font-size: 18px; }
 
 .hit h3 { font-size: 14px; color: var(--text); font-weight: 600; }
 [hidden] { display: none !important; }
+
+/* お気に入り */
+.has-fav { position: relative; padding-right: 52px; }
+.fav { position: absolute; top: 6px; right: 6px; min-width: 44px; min-height: 44px; border: 0; background: none;
+  font-size: 24px; line-height: 1; color: var(--muted); cursor: pointer; border-radius: 10px; }
+.fav.on, .fav-wide.on { color: #d97706; }

@@ -859,7 +859,7 @@ def paper_dict(p: Paper) -> dict:
 
 
 def hit_dict(p: Paper, summarized: bool, q: Query) -> dict:
-    d = {"title": p.title, "journal": p.journal, "published": p.published, "cited_by": p.cited_by,
+    d = {"key": p.key, "title": p.title, "journal": p.journal, "published": p.published, "cited_by": p.cited_by,
          "url": p.url, "pubmed_url": p.pubmed_url, "study_types": p.study_types,
          "score": round(p.score, 3), "summarized": summarized}
     # 要約の候補から外した理由（一覧では「条件に弱く一致」として分けて表示します）
