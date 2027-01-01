@@ -44,7 +44,14 @@ iPhone アプリ（SwiftUI）
 ```bash
 cd paper-report
 python -m unittest discover -s tests
-node --test tests/worker.test.mjs
+node --test tests/worker.test.mjs tests/worker-security.test.mjs
+```
+
+依存パッケージは `requirements.in` に範囲を書き、`requirements.txt` に版とハッシュを固定しています。更新するとき:
+
+```bash
+cd paper-report
+uv pip compile requirements.in --upgrade --generate-hashes --python-version 3.12 --python-platform linux -o requirements.txt
 ```
 
 ローカルで試すとき:
@@ -67,7 +74,8 @@ Claude Haiku 5.5（入力 $0.10 / 出力 $0.50 per 1M tokens）で、1回あた�
 1. iPhone の Safari で https://sys-tile.github.io/TIL/paper-report/ を開きます。
 2. 共有ボタン →「ホーム画面に追加」で、アプリのように全画面で使えます。
 3. レポートは開くたびにこのリポジトリから最新を読み込みます。オフライン時は前回のデータを表示します。
-4. キーワードの変更と「今すぐ作成」は、登録された人だけが名前とパスワードで行えます。GitHub のトークンは利用者に渡さず、小さな Cloudflare Worker が持ちます。設定方法は [worker/README.md](./worker/README.md) を参照してください。
+4. 論文カード・論文詳細・一覧の ☆ でお気に入りに追加でき、画面上部の ★ からお気に入りの一覧を見返せます。お気に入りはその端末のブラウザに保存され、端末どうしでは共有されません。
+5. キーワードの変更と「今すぐ作成」は、登録された人だけが名前とパスワードで行えます。GitHub のトークンは利用者に渡さず、小さな Cloudflare Worker が持ちます。設定方法は [worker/README.md](./worker/README.md) を参照してください。
 
 ## iPhone アプリ（ネイティブ版・Mac が必要）
 
