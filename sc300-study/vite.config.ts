@@ -56,12 +56,15 @@ export default defineConfig(({ mode }) => {
     build: single
       ? { outDir: 'dist-single', assetsInlineLimit: 100_000_000, cssCodeSplit: false }
       : {
-          rollupOptions: {
+          rolldownOptions: {
             output: {
-              manualChunks: {
-                react: ['react', 'react-dom', 'react-router-dom'],
-                charts: ['recharts'],
-                motion: ['framer-motion'],
+              // 更新頻度の低いライブラリを別ファイルに分ける。recharts なども react に依存するため、react を優先する
+              codeSplitting: {
+                groups: [
+                  { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/, priority: 2 },
+                  { name: 'charts', test: /node_modules[\\/]recharts[\\/]/, priority: 1 },
+                  { name: 'motion', test: /node_modules[\\/]framer-motion[\\/]/, priority: 1 },
+                ],
               },
             },
           },
