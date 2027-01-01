@@ -1,6 +1,19 @@
 {
  "reports": [
   {
+   "id": "2027-01",
+   "kind": "monthly",
+   "period": {
+    "from": "2026-11-27",
+    "to": "2027-01-01"
+   },
+   "theme": "6PPD-quinone",
+   "generated_at": "2027-01-01T05:41:09+00:00",
+   "paper_count": 2,
+   "analyzed": 2,
+   "headline": ""
+  },
+  {
    "id": "2026-12",
    "theme": "6PPD-quinon",
    "generated_at": "2026-12-05T12:22:29+00:00",

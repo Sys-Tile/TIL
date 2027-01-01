@@ -1,0 +1,611 @@
+{
+ "id": "2027-01",
+ "kind": "monthly",
+ "theme": "6PPD-quinone",
+ "keywords": [
+  "lung",
+  "6PPD-quinone"
+ ],
+ "query": {
+  "any_of": [],
+  "all_of": [
+   "lung",
+   "6PPD-quinone"
+  ],
+  "study_type": "animal",
+  "study_mode": "prefer",
+  "text": "lung AND 6PPD-quinone［動物実験を優先］"
+ },
+ "generated_at": "2027-01-01T05:41:09+00:00",
+ "period": {
+  "from": "2026-11-27",
+  "to": "2027-01-01"
+ },
+ "model": "claude-haiku-5-5",
+ "stats": {
+  "source_hits": {
+   "pubmed": 0,
+   "openalex": 7,
+   "pubmed_fetched": 0,
+   "openalex_fetched": 7
+  },
+  "analyzed": 2,
+  "keyword_counts": {
+   "lung": 2,
+   "6PPD-quinone": 2
+  },
+  "top_terms": [
+   [
+    "6ppd",
+    2
+   ],
+   [
+    "dna damage",
+    2
+   ],
+   [
+    "6ppd-quinone",
+    2
+   ],
+   [
+    "oxidative stress",
+    2
+   ],
+   [
+    "human health risk assessment",
+    1
+   ],
+   [
+    "nucleotide excision repair",
+    1
+   ],
+   [
+    "hydroxylation",
+    1
+   ],
+   [
+    "antioxidant defense",
+    1
+   ],
+   [
+    "phase i metabolites",
+    1
+   ],
+   [
+    "tire wear",
+    1
+   ],
+   [
+    "a549 cells",
+    1
+   ],
+   [
+    "degradation intermediates",
+    1
+   ],
+   [
+    "base excision repair",
+    1
+   ],
+   [
+    "dna damage response",
+    1
+   ],
+   [
+    "dna repair",
+    1
+   ],
+   [
+    "aryl hydrocarbon receptor",
+    1
+   ],
+   [
+    "carcinogens and genotoxicity assessment",
+    1
+   ],
+   [
+    "beas-2b cells",
+    1
+   ],
+   [
+    "vegf signaling",
+    1
+   ],
+   [
+    "cdc25c",
+    1
+   ],
+   [
+    "tumor angiogenesis",
+    1
+   ],
+   [
+    "computational drug discovery methods",
+    1
+   ],
+   [
+    "reactive oxygen species",
+    1
+   ],
+   [
+    "hub genes",
+    1
+   ],
+   [
+    "cell cycle regulation",
+    1
+   ],
+   [
+    "nox4",
+    1
+   ],
+   [
+    "environmental pollutants",
+    1
+   ],
+   [
+    "ca4",
+    1
+   ],
+   [
+    "network toxicology",
+    1
+   ],
+   [
+    "kdr",
+    1
+   ],
+   [
+    "lung cancer progression",
+    1
+   ],
+   [
+    "nqo1",
+    1
+   ]
+  ],
+  "top_journals": [
+   [
+    "Mutation Research/Genetic Toxicology and Environmental Mutagenesis",
+    1
+   ],
+   [
+    "Cell Biology and Toxicology",
+    1
+   ]
+  ],
+  "top_countries": [
+   [
+    "CA",
+    1
+   ],
+   [
+    "TH",
+    1
+   ],
+   [
+    "CN",
+    1
+   ]
+  ],
+  "study_types": {
+   "動物実験": 0,
+   "ヒト研究（疫学・臨床）": 0,
+   "細胞実験（in vitro）": 1
+  },
+  "full": {
+   "keyword_counts_pubmed": {
+    "lung": 0
+   },
+   "keyword_counts_openalex": {
+    "lung": 7
+   },
+   "top_countries": [
+    [
+     "Canada",
+     2
+    ],
+    [
+     "China",
+     2
+    ],
+    [
+     "Angola",
+     1
+    ],
+    [
+     "Brazil",
+     1
+    ],
+    [
+     "Italy",
+     1
+    ],
+    [
+     "Norway",
+     1
+    ],
+    [
+     "Thailand",
+     1
+    ],
+    [
+     "Turkey",
+     1
+    ]
+   ],
+   "top_journals": [
+    [
+     "Environment International",
+     1
+    ],
+    [
+     "Mutation Research/Genetic Toxicology and Environmental Mutagenesis",
+     1
+    ],
+    [
+     "Cell Biology and Toxicology",
+     1
+    ],
+    [
+     "Environmental Chemistry and Ecotoxicology",
+     1
+    ],
+    [
+     "Journal of Environmental Exposure Assessment",
+     1
+    ],
+    [
+     "Selçuk Tıp Dergisi",
+     1
+    ],
+    [
+     "Engineering and Sustainability Journal",
+     1
+    ]
+   ],
+   "top_keywords": [
+    [
+     "6PPD-quinone",
+     4
+    ],
+    [
+     "oxidative stress",
+     4
+    ],
+    [
+     "tire wear",
+     3
+    ],
+    [
+     "6PPD",
+     2
+    ],
+    [
+     "DNA damage",
+     2
+    ],
+    [
+     "exposure assessment",
+     2
+    ],
+    [
+     "non-exhaust emissions",
+     2
+    ],
+    [
+     "A549 cells",
+     1
+    ],
+    [
+     "acetylcholinesterase",
+     1
+    ],
+    [
+     "adsorption",
+     1
+    ],
+    [
+     "air pollution exposure",
+     1
+    ],
+    [
+     "antioxidant activity",
+     1
+    ],
+    [
+     "antioxidant defense",
+     1
+    ],
+    [
+     "aryl hydrocarbon receptor",
+     1
+    ],
+    [
+     "asphalt mixtures",
+     1
+    ],
+    [
+     "base excision repair",
+     1
+    ],
+    [
+     "BEAS-2B cells",
+     1
+    ],
+    [
+     "coagulation",
+     1
+    ],
+    [
+     "brake wear particles",
+     1
+    ],
+    [
+     "CA4",
+     1
+    ],
+    [
+     "Cdc25C",
+     1
+    ],
+    [
+     "cell cycle regulation",
+     1
+    ],
+    [
+     "childhood asthma",
+     1
+    ],
+    [
+     "climate stress",
+     1
+    ],
+    [
+     "combined exposure",
+     1
+    ],
+    [
+     "detoxification enzymes",
+     1
+    ],
+    [
+     "dietary exposure",
+     1
+    ],
+    [
+     "diphenylguanidine",
+     1
+    ],
+    [
+     "DNA damage response",
+     1
+    ],
+    [
+     "DNA repair",
+     1
+    ]
+   ]
+  }
+ },
+ "papers": [
+  {
+   "title": "Integrating network toxicology, machine learning and molecular dynamics simulation: Revealing the dynamic molecular mechanism by which 6PPD regulates lung cancer progression",
+   "abstract": "The antioxidant N-(1,3-dimethylbutyl)-N'-phenyl-p-phenylenediamine (6PPD), widely used in tire rubber production, and its oxidative transformation product 6PPD-quinone (6PPD-Q), have become emerging urban environmental pollutants distributed worldwide, which can cause respiratory exposure in humans through atmospheric particulate matter and aerosols, potentially damaging the respiratory system; moreover, studies have suggested that such exposure is associated with the occurrence and development of lung cancer. In this study, a multidimensional computational research framework integrating network toxicology, weighted gene co-expression network analysis (WGCNA), machine learning, molecular docking, and molecular dynamics simulation was constructed to systematically decipher the dynamic molecular mechanisms by which 6PPD regulates lung cancer progression. Through cross-screening of multiple databases, 35 common interaction targets between 6PPD and lung cancer were identified, and candidate hub genes were screened out. GO and KEGG analyses showed that the targets were enriched in cancer-related pathways such as chemical carcinogenesis-reactive oxygen species and VEGF, suggesting that oxidative stress may be the core regulatory direction. The Ridge machine learning prediction model achieved an accuracy of 1.000 (AUC = 0.985) in the training set, and also exhibited good generalization ability in two independent validation datasets, and further screened out CA4, CDC25C, and NQO1 as core biomarkers; all three were significantly overexpressed in lung cancer tissues and exhibited good diagnostic efficacy for lung cancer. Molecular docking and 100 ns molecular dynamics simulation showed that 6PPD possessed strong spontaneous binding ability toward NOX4 (−8.0 kcal/mol), NQO1 (−7.9 kcal/mol), KDR, CA4, and CDC25C, and the complexes formed with the core targets remained generally stable throughout the simulations, suggesting that 6PPD can persistently bind to target proteins through stable intermolecular interactions. Trajectory hierarchical clustering analysis further showed that the conformational dynamic characteristics of each complex differed; among them, the KDR conformation was the most stable, whereas NQO1 and CA4 showed higher conformational diversity. In summary, the results of this study suggest that 6PPD may participate in oxidative stress pathway activation, DNA damage, cell cycle regulation, and tumor angiogenesis through multi-target synergistic effects, and be associated with lung cancer progression; this provides a computational pathway for deciphering the carcinogenic molecular mechanisms of environmental pollutants and assessing respiratory carcinogenic risk, and the core targets may provide candidate molecular markers for early warning and intervention of lung cancer.",
+   "doi": "10.1007/s10565-026-10317-6",
+   "pmid": null,
+   "openalex_id": "https://openalex.org/W7223470107",
+   "journal": "Cell Biology and Toxicology",
+   "published": "2026-12-30",
+   "cited_by": 0,
+   "authors": [
+    "Hui Zhen",
+    "Xin Liu",
+    "An Li",
+    "Shiyu Lin",
+    "Ke Liu"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "terms": [
+    "6PPD",
+    "6PPD-quinone",
+    "lung cancer progression",
+    "network toxicology",
+    "oxidative stress",
+    "reactive oxygen species",
+    "VEGF signaling",
+    "NQO1",
+    "NOX4",
+    "KDR",
+    "Cdc25C",
+    "CA4",
+    "hub genes",
+    "environmental pollutants",
+    "tumor angiogenesis",
+    "DNA damage",
+    "cell cycle regulation",
+    "Computational Drug Discovery Methods"
+   ],
+   "sources": [
+    "openalex"
+   ],
+   "study_types": [],
+   "score": 0.6964285714285714,
+   "score_detail": {
+    "recency": 0.943,
+    "keyword": 0.75,
+    "citations": 0.0,
+    "matched_keywords": [
+     "lung",
+     "6PPD-quinone"
+    ],
+    "study_type": 0.0
+   },
+   "key": "doi:10.1007/s10565-026-10317-6",
+   "url": "https://doi.org/10.1007/s10565-026-10317-6",
+   "pubmed_url": null,
+   "summary": null
+  },
+  {
+   "title": "Comparative toxicological profiles of 6PPD-Quinone and its phase I metabolites in human lung cells",
+   "abstract": "N -(1,3-Dimethylbutyl)- N ′-phenyl- p -phenylenediamine quinone (6PPD-Q), a transformation product of tire antioxidant 6PPD, has emerged as an environmental contaminant of increasing concern. However, the toxicological significance of its own biotransformation products remains poorly understood, especially in a human health context. Here, we comparatively evaluated 6PPD-Q and 6PPD-Q-phenyl-OH in A549 and BEAS-2B cells, together with 6PPD-Q-4-OH in A549 cells. Cell viability, oxidative stress, DNA damage, transcriptional response associated with antioxidant defenses, DNA damage response (DDR), base excision repair (BER), nucleotide excision repair (NER), and aryl hydrocarbon receptor (AhR)-mediated metabolism was investigated. Both hydroxylated metabolites remained biologically active but exhibited metabolite- and cell-specific toxicological profiles. In A549 cells, 6PPD-Q-4-OH induced substantial DNA damage while activating coordinated antioxidant, DDR, BER, and NER responses. 6PPD-Q-phenyl-OH showed cell-type-dependent transcriptional effects, with suppression of antioxidant and DNA repair responses in A549 cells and activation followed by attenuation of these responses in BEAS-2B cells. AhR modulation altered the cellular disposition of 6PPD-Q and its metabolites, whereas the absence of detectable phase II conjugates raised the possibility that phase I metabolites may persist as bioactive compounds. Together, these findings indicate that, under the present in vitro conditions, 6PPD-Q biotransformation does not uniformly attenuate toxicity and can generate metabolites with distinct, cell-context-dependent toxicological profiles, with adaptive stress-response capacity contributing to cellular outcome. This study provides new mechanistic insights into the potential human health implications of exposure to tire wear-derived contaminants and highlights the importance of considering both parent compounds and transformation products in future human health risk assessment.",
+   "doi": "10.1016/j.mrgentox.2026.503973",
+   "pmid": null,
+   "openalex_id": "https://openalex.org/W7252699378",
+   "journal": "Mutation Research/Genetic Toxicology and Environmental Mutagenesis",
+   "published": "2026-12-17",
+   "cited_by": 0,
+   "authors": [
+    "Francisco C. da Silva Junior",
+    "Blake E. Hunnie",
+    "Pennapa Takam",
+    "Ivana Gulati",
+    "Julie Borsa"
+   ],
+   "countries": [
+    "CA",
+    "TH"
+   ],
+   "terms": [
+    "6PPD-quinone",
+    "6PPD",
+    "tire wear",
+    "degradation intermediates",
+    "phase I metabolites",
+    "hydroxylation",
+    "DNA damage",
+    "oxidative stress",
+    "DNA repair",
+    "base excision repair",
+    "nucleotide excision repair",
+    "DNA damage response",
+    "aryl hydrocarbon receptor",
+    "antioxidant defense",
+    "A549 cells",
+    "BEAS-2B cells",
+    "human health risk assessment",
+    "Carcinogens and Genotoxicity Assessment"
+   ],
+   "sources": [
+    "openalex"
+   ],
+   "study_types": [
+    "in_vitro"
+   ],
+   "score": 0.5857142857142856,
+   "score_detail": {
+    "recency": 0.571,
+    "keyword": 1.0,
+    "citations": 0.0,
+    "matched_keywords": [
+     "lung",
+     "6PPD-quinone"
+    ],
+    "study_type": 0.0
+   },
+   "key": "doi:10.1016/j.mrgentox.2026.503973",
+   "url": "https://doi.org/10.1016/j.mrgentox.2026.503973",
+   "pubmed_url": null,
+   "summary": null
+  }
+ ],
+ "hits": [
+  {
+   "title": "Integrating network toxicology, machine learning and molecular dynamics simulation: Revealing the dynamic molecular mechanism by which 6PPD regulates lung cancer progression",
+   "journal": "Cell Biology and Toxicology",
+   "published": "2026-12-30",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1007/s10565-026-10317-6",
+   "pubmed_url": null,
+   "study_types": [],
+   "score": 0.696,
+   "summarized": true
+  },
+  {
+   "title": "Comparative toxicological profiles of 6PPD-Quinone and its phase I metabolites in human lung cells",
+   "journal": "Mutation Research/Genetic Toxicology and Environmental Mutagenesis",
+   "published": "2026-12-17",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1016/j.mrgentox.2026.503973",
+   "pubmed_url": null,
+   "study_types": [
+    "in_vitro"
+   ],
+   "score": 0.586,
+   "summarized": true
+  },
+  {
+   "title": "Tire Road Wear Particles from conventional and rubberized asphalt mixtures: an ecotoxicological comparison",
+   "journal": "Environmental Chemistry and Ecotoxicology",
+   "published": "2026-12-01",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1016/j.enceco.2026.12.006",
+   "pubmed_url": null,
+   "study_types": [
+    "animal"
+   ],
+   "score": 0.357,
+   "summarized": false,
+   "excluded": "キーワードがアブストラクトに1回出るだけ"
+  },
+  {
+   "title": "Breathing, drinking and eating nanoplastics: An integrated review of an emerging invisible yet not invincible threat",
+   "journal": "Engineering and Sustainability Journal",
+   "published": "2026-12-14",
+   "cited_by": 0,
+   "url": "https://doi.org/10.68418/ke37t954",
+   "pubmed_url": null,
+   "study_types": [],
+   "score": 0.318,
+   "summarized": false,
+   "excluded": "キーワードがアブストラクトに1回出るだけ"
+  },
+  {
+   "title": "Traffic Hotspots and Non-Exhaust Emissions: An Overlooked Risk Setting for Children's Respiratory Health?",
+   "journal": "Selçuk Tıp Dergisi",
+   "published": "2026-12-10",
+   "cited_by": 0,
+   "url": "https://doi.org/10.30733/std.2026.02027",
+   "pubmed_url": null,
+   "study_types": [
+    "human"
+   ],
+   "score": 0.186,
+   "summarized": false,
+   "excluded": "キーワードがアブストラクトに1回出るだけ"
+  },
+  {
+   "title": "Non-exhaust emissions under climate stress: from physicochemical evolution to health risks",
+   "journal": "Journal of Environmental Exposure Assessment",
+   "published": "2026-12-02",
+   "cited_by": 0,
+   "url": "https://doi.org/10.20517/jeea.2026.56",
+   "pubmed_url": null,
+   "study_types": [],
+   "score": 0.146,
+   "summarized": false,
+   "excluded": "キーワードがアブストラクトに1回出るだけ"
+  },
+  {
+   "title": "Contribution of tire wear particles to urban PM10 during autumn-winter transition: A case study from Oslo (Norway)",
+   "journal": "Environment International",
+   "published": "2026-12-01",
+   "cited_by": 0,
+   "url": "https://doi.org/10.1016/j.envint.2026.110651",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43153751/",
+   "study_types": [],
+   "score": 0.132,
+   "summarized": false,
+   "excluded": "キーワードがアブストラクトに1回出るだけ"
+  }
+ ],
+ "trend": null,
+ "trend_error": "401 invalid x-api-key (request_id: req_011CibAKQ8GUMu9r4qYud74R, path: /v1/messages, type: authentication_error)",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "used_fallback_model": false
+}
